@@ -138,9 +138,6 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
           <div style={{ position: 'absolute', left: rx - 150, top: ry + hang - (desk ? 190 : 220) - 6 + cardY, width: 300, display: 'grid', placeItems: 'center', opacity: clamp(drop * 4) }}>{slab}</div>
           {panLabel(lx, ly + hang + panBottom * 0.2, 'Gold', '1 gram: worth less', goldIn)}
           {panLabel(rx, ry + hang + panBottom * 0.2, 'A rare card', '1 gram: worth more', clamp(drop * 3))}
-          <div style={{ position: 'absolute', left: rx - 130, top: ry + hang + panBottom * 0.2 + (desk ? 120 : 130), width: 260, textAlign: 'center', opacity: clamp(more), transform: `scale(${0.7 + 0.3 * more})` }}>
-            <span style={{ display: 'inline-block', background: '#4f46e5', borderRadius: 999, padding: '8px 22px', fontSize: desk ? 28 : 30, fontWeight: 700, boxShadow: '0 10px 30px rgba(79,70,229,.5)' }}>Thieves noticed</span>
-          </div>
         </div>
       )}
       {t >= C.tag - 0.1 && (

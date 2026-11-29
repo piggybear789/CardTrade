@@ -35,20 +35,21 @@ export function shots(fmt: Fmt): Shot[] {
   const P = fmt === 'phone';
   const list: Shot[] = [
     { kind: 'mg', id: 'hook', mg: 'hook', from: 0, to: A('reveal', "That's", -0.5) },
-    { kind: 'mg', id: 'logo', mg: 'logo', from: A('reveal', "That's", -0.5), to: A('reveal', 'A', -0.25) },
+    { kind: 'mg', id: 'logo', mg: 'logo', from: A('reveal', "That's", -0.5), to: A('reveal', 'where', -0.35) },
     {
-      kind: 'ui', id: 'reveal', from: A('reveal', 'A', -0.25), to: A('sell', 'Before', -0.3), chapter: 'The marketplace', strip: 'Anyone browsing', url: 'noditto.app',
-      beats: [{ img: 'catalog', at: A('reveal', 'A', -0.25), rings: [{ box: 'held', at: A('reveal', 'protected', -0.15), label: 'Payment held until you accept the card' }] }],
+      kind: 'ui', id: 'reveal', from: A('reveal', 'where', -0.35), to: A('sell', 'Before', -0.3), chapter: 'The marketplace', strip: 'Anyone browsing', url: 'noditto.app',
+      beats: [{ img: 'catalog', at: A('reveal', 'where', -0.35), rings: [{ box: 'held', at: A('reveal', 'protected', -0.15), label: 'Payment held until you accept the card' }] }],
     },
     { kind: 'mg', id: 'idcheck', mg: 'idcheck', from: A('sell', 'Before', -0.3), to: A('buy', 'When', -0.3), chapter: 'Selling' },
     {
       kind: 'ui', id: 'buy', from: A('buy', 'When', -0.3), to: A('meet', 'Meeting', -0.35), chapter: 'Buying', url: 'noditto.app/sales',
       beats: [
         { img: 'listing', at: A('buy', 'When', -0.3), tap: { box: 'buy', at: A('buy', 'buys,', 0.15) } },
-        { img: 'paid', at: A('buy', 'the', -0.05), rings: [{ box: 'held', at: A('buy', 'held', -0.1), label: 'Held by NoDitto, not the seller' }] },
-        { img: 'shipped', at: A('buy', 'The', -0.2, 2), rings: [{ box: 'shipped', at: A('buy', 'tracking.', -0.2), label: 'Tracked, so you both see it' }] },
-        { img: 'inspect', at: A('buy', 'You', -0.25), rings: [{ box: 'inspect', at: A('buy', 'week', -0.1), label: '7 days to check it' }] },
-        { img: 'seller_paid', at: A('buy', 'they', -0.2), rings: [{ box: 'receive', at: A('buy', 'paid', -0.1), label: 'Paid once you accept, or the 7 days run out' }] },
+        { img: 'paid', at: A('buy', 'not', -0.3), rings: [{ box: 'held', at: A('buy', 'not', -0.1), label: 'Held by NoDitto, not the seller' }] },
+        { img: 'inspect', at: A('buy', 'You', -0.25), rings: [
+          { box: 'inspect', at: A('buy', 'week', -0.1), until: A('buy', 'and', -0.2), label: '7 days to check it' },
+          { box: 'complete', at: A('buy', 'paid', -0.1), label: 'Paid once you accept, or the 7 days run out' },
+        ] },
       ],
     },
     {
@@ -70,31 +71,27 @@ export function shots(fmt: Fmt): Shot[] {
         { img: 'trade_fraud', at: A('trade', 'If', -0.3), rings: [{ box: 'fraud', at: A('trade', 'rob', -0.1), label: 'Robbed or handed a fake? Their hold can cover you' }] },
       ],
     },
-    { kind: 'mg', id: 'dm', mg: 'dm', from: A('deal', 'Already', -0.35), to: A('deal', 'Make', -0.3), chapter: 'Private deals' },
+    // Private deal: three numbered steps (1 chat, 2 price, 3 link), each with a long hold.
+    { kind: 'mg', id: 'dm', mg: 'dm', from: A('deal', 'Already', -0.35), to: A('deal', 'Make', -0.1), chapter: 'Private deals' },
     {
-      kind: 'ui', id: 'deal', from: A('deal', 'Make', -0.3), to: A('refs', 'And', -0.35), chapter: 'Private deals', strip: 'Seller', url: 'noditto.app/deals',
+      kind: 'ui', id: 'deal', from: A('deal', 'Make', -0.1), to: A('refs', 'And', -0.35), chapter: 'Private deals', strip: 'Seller', url: 'noditto.app/deals',
       beats: [
-        { img: 'deal_terms', at: A('deal', 'Make', -0.3), rings: [{ box: 'price', at: A('deal', 'price,', -0.3), label: 'Your price' }], tap: { box: 'getlink', at: A('deal', 'send', -0.15) } },
-        { img: 'deal_link', at: A('deal', 'them', -0.05), rings: [{ box: 'link', at: A('deal', 'link.', -0.2), label: P ? 'Never listed. Only your buyer sees it.' : 'Send them the link' }] },
-        { img: 'deal_buyer', at: A('deal', 'They', -0.25), rings: [{ box: 'protect', at: A('deal', 'same', -0.1), label: 'Same protection as any sale' }] },
-        ...(P ? [] : [{ img: 'deal_private', at: A('deal', 'and', -0.2, 2), rings: [{ box: 'private', at: A('deal', 'never', -0.2), label: 'Never listed. Only your buyer sees it.' }] }]),
+        { img: 'deal_terms', at: A('deal', 'Make', -0.1), rings: [{ box: 'price', at: A('deal', 'price,', -0.3), until: A('deal', 'and', -0.1), label: 'Your price' }], tap: { box: 'getlink', at: A('deal', 'link.', -0.25) } },
+        { img: 'deal_link', at: A('deal', 'link.', 0.1), rings: [
+          { box: 'link', at: A('deal', 'link.', 0.3), until: A('deal', 'your', -0.2, 2), label: 'Send them the link' },
+          { box: 'link', at: A('deal', 'never', -0.2), label: 'Never listed. Only your buyer sees it.' },
+        ] },
       ],
     },
     {
       kind: 'ui', id: 'refs', from: A('refs', 'And', -0.35), to: A('dispute', 'If', -0.3), chapter: 'References', strip: 'Anyone', url: 'noditto.app/references',
-      beats: [
-        { img: 'refs_search', at: A('refs', 'And', -0.35), tap: { box: 'option', at: A('refs', 'anyone,', 0.2) } },
-        { img: 'refs_page', at: A('refs', 'you', 0.1, 2), rings: [{ box: 'refs', at: A('refs', 'verified', -0.2), label: 'Written by ID-verified collectors' }] },
-      ],
+      beats: [{ img: 'refs_page', at: A('refs', 'And', -0.35), rings: [{ box: 'refs', at: A('refs', 'verified', -0.2), label: 'Written by ID-verified collectors' }] }],
     },
     {
-      kind: 'ui', id: 'dispute', from: A('dispute', 'If', -0.3), to: A('dispute', 'it', -0.25), chapter: 'If it goes wrong', strip: 'Buyer', url: 'noditto.app/sales',
-      beats: [
-        { img: 'report', at: A('dispute', 'If', -0.3), tap: { box: 'raise', at: A('dispute', 'paid', 0) } },
-        { img: 'disputed', at: A('dispute', 'for,', -0.1), rings: [{ box: 'dispute', at: A('dispute', 'for,', 0.05), label: 'Payment stays held' }] },
-      ],
+      kind: 'ui', id: 'dispute', from: A('dispute', 'If', -0.3), to: A('dispute', 'goes', -0.3), chapter: 'If it goes wrong', strip: 'Buyer', url: 'noditto.app/sales',
+      beats: [{ img: 'report', at: A('dispute', 'If', -0.3), tap: { box: 'raise', at: A('dispute', 'paid', 0.1) } }],
     },
-    { kind: 'mg', id: 'flow', mg: 'flow', from: A('dispute', 'it', -0.25), to: A('ban', 'We', -0.35), chapter: 'If it goes wrong' },
+    { kind: 'mg', id: 'flow', mg: 'flow', from: A('dispute', 'goes', -0.3), to: A('ban', 'We', -0.35), chapter: 'If it goes wrong' },
     { kind: 'mg', id: 'ban', mg: 'ban', from: A('ban', 'We', -0.35), to: A('close', 'Buy,', -0.45), chapter: 'If it goes wrong' },
     { kind: 'mg', id: 'close', mg: 'close', from: A('close', 'Buy,', -0.45), to: DURATION },
   ];
@@ -104,17 +101,18 @@ export function shots(fmt: Fmt): Shot[] {
 // ------------------------------------------------------------------ motion-graphic cues
 export const CUES = {
   hook: {
-    gold: 1.2, card: A('hook', 'more', -0.1), thieves: A('hook', 'thieves.', -0.05),
+    head: 0.15, gold: 0.5, worth: A('hook', 'worth', -0.2), card: A('hook', 'more', -0.1), thieves: A('hook', 'thieves.', -0.05),
     profile: A('hook', 'small', -0.25), vouches: A('hook', 'vouches.', -0.25), photos: A('hook', 'Random', -0.1),
-    gone: A('hook', 'disappear.', 0),
+    then: A('hook', 'Then', -0.1), gone: A('hook', 'disappear.', 0),
   },
-  logo: { icon: A('reveal', "That's", -0.4), word: A('reveal', 'NoDitto.', -0.2) },
+  logo: { icon: A('reveal', "That's", -0.4), word: A('reveal', 'NoDitto.', -0.2), tag: A('reveal', 'marketplace', -0.1) },
   idcheck: {
     id: A('sell', 'ID', -0.1), stripe: A('sell', 'Stripe', -0.1), minute: A('sell', 'minute:', -0.25),
     photo: A('sell', 'photo', -0.1), selfie: A('sell', 'selfie', -0.1), match: A('sell', 'match', -0.05),
     impostor: A('sell', 'Impostors', -0.15), refused: A('sell', 'through,', -0.1), banned: A('sell', 'anyone', -0.1, 2),
   },
   dm: { ask: A('deal', 'Already', 0.1), reply: A('deal', 'Instagram?', 0.15) },
+  deal: { s1: A('deal', 'Already', -0.35), s2: A('deal', 'Make', -0.1), s3: A('deal', 'link.', 0.1), end: A('refs', 'And', -0.35) },
   flow: { s1: A('dispute', 'goes', -0.1), s2: A('dispute', 'first,', 0.1), s3: A('dispute', 'money', -0.15) },
   ban: {
     card: A('ban', 'We', -0.1), stamp: A('ban', 'banned.', 0), forgood: A('ban', 'For', 0),

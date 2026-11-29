@@ -3,7 +3,7 @@
 import React, { useMemo } from 'react';
 import { AbsoluteFill, useCurrentFrame, continueRender, delayRender, staticFile } from 'remotion';
 import { Fmt, FPS, shots as makeShots, captions, MgShot, CUES } from './edit';
-import { AppFrame, Captions, Chips, LAYOUT, clamp, p } from './ui';
+import { AppFrame, Captions, Chips, DealRail, LAYOUT, clamp, p } from './ui';
 import { Hook, Logo, IdCheck, Dm, Flow, Ban, Close } from './mg';
 
 // Inter, loaded before the first frame is drawn
@@ -34,6 +34,7 @@ export const Film: React.FC<{ fmt: Fmt }> = ({ fmt }) => {
       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,.35) 100%)' }} />
       <AppFrame fmt={fmt} shots={shots} t={t} />
       {shots.filter((s): s is MgShot => s.kind === 'mg').map((s) => { const C = MG[s.mg]; return <C key={s.id} fmt={fmt} t={t} shot={s} />; })}
+      <DealRail fmt={fmt} t={t} from={CUES.deal.s1} s2={CUES.deal.s2} s3={CUES.deal.s3} to={CUES.deal.end} />
       <Chips fmt={fmt} shots={shots} t={t} />
       <Captions fmt={fmt} caps={caps} t={t} hideAfter={close.from + 0.2} />
     </AbsoluteFill>

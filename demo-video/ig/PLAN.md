@@ -80,3 +80,13 @@ cd ..; ffmpeg -i comp/out/desk_video.mp4 -i audio/out/desk_mix.wav -map 0:v -map
 Script `script.json` (v3 edit), voice Mike (Voice Library `zfc8CJQpe8Kqyl0vvCzo`), eleven_v4, stability 0.35, take 1, no time-stretch; cuts only in measured silence (`vo/assemble.py`).
 Picture: `capture/capture.cjs <fmt>` drives the sandbox app to each state and saves a still only once the page has stopped changing (no live recording, so no flicker); `remotion/` animates everything over the stills (`npx remotion studio src/index.ts` to preview, `npx remotion render build desk|phone`). Audio `audio/mix2.py`. Mux as before into `out/noditto-desktop.mp4` / `noditto-mobile.mp4` (2:06).
 The older `comp/` HTML compositor and Chris voice-over are superseded.
+
+## v3 (pacing pass)
+Same voice-over and timeline (126.308 s); picture only. Feedback on v2: weak intro and gold animation, scam profile not explained, private deal too fast, too many cuts.
+- Cuts: 25 boundaries (24 phone) down to 19. Buy 5 beats to 3, refs 2 to 1, dispute 2 to 1, deal 4 to 2 plus the DM scene. Shortest still hold is about 2.6 s (was 0.4 s). Beat crossfade 0.4 s to 0.7 s. The logo scene now runs through "A marketplace just for cards" with that line on screen.
+- Intro: "Rare cards now outweigh gold, per gram" headline over a balance. The gold bar sits on the left pan, the slab card drops onto the right pan on "more" and the beam swings with a damped spring.
+- Scam profile: red "WHAT A SCAM LOOKS LIKE" tag, numbered red flags that appear on the VO words (vouches, family photos, then it vanishes), then the profile greys out with an "ACCOUNT DELETED" stamp and "You paid. Nothing arrives."
+- Private deal: numbered rail (1 Chat, 2 Price, 3 Link) replaces the chapter chip, longer holds, rings stay up for the whole phrase.
+- Stills for the Remotion project: copy `capture/<fmt>/*.png` (not manifest.json) to `remotion/public/stills/<fmt>/` before rendering (that folder is git-ignored). Review frames are in `out/v3-stills/`; `remotion/stills.sh` renders more.
+- Not re-rendered here: Remotion's bundled ffmpeg needs glibc 2.35 and the build sandbox has 2.34, so `out/noditto-*.mp4` are still v2. Render and mux on a normal machine with the commands above (render:desk / render:phone, then mix and mux).
+- Sandbox fonts have no emoji, so emoji in the profile mock render as boxes in the review stills. They render normally on a machine with an emoji font.

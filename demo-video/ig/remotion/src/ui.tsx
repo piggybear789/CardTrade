@@ -53,7 +53,7 @@ const Chrome: React.FC<{ url: string; w: number; h: number }> = ({ url, w, h }) 
 function beatAt(shot: UiShot, t: number): { cur: number; prev: number; mix: number } {
   let cur = 0;
   shot.beats.forEach((b, i) => { if (t >= b.at) cur = i; });
-  const mix = cur > 0 ? E.inOut(p(t, shot.beats[cur].at, 0.4)) : 1;
+  const mix = cur > 0 ? E.inOut(p(t, shot.beats[cur].at, 0.7)) : 1;
   return { cur, prev: Math.max(0, cur - 1), mix };
 }
 
@@ -209,7 +209,7 @@ export const Chips: React.FC<{ fmt: Fmt; shots: Shot[]; t: number }> = ({ fmt, s
   const s = shots[i];
   if (!s) return null;
   const chapter = s.kind === 'ui' ? s.chapter : s.chapter;
-  if (!chapter) return null;
+  if (!chapter || chapter === 'Private deals') return null;
   const strip = s.kind === 'ui' ? s.strip : undefined;
   let since = s.from;
   for (let k = i - 1; k >= 0; k--) { const c = shots[k].kind === 'ui' ? (shots[k] as UiShot).chapter : (shots[k] as { chapter?: string }).chapter; if (c === chapter) since = shots[k].from; else break; }
@@ -222,6 +222,29 @@ export const Chips: React.FC<{ fmt: Fmt; shots: Shot[]; t: number }> = ({ fmt, s
         <i style={{ display: 'inline-block', width: 9, height: 9, borderRadius: 5, background: '#818cf8', boxShadow: '0 0 12px #818cf8' }} />{chapter}
       </div>
       {strip && <div style={{ background: 'rgba(12,12,20,.88)', color: '#fff', borderRadius: 999, font: `600 ${f}px Inter`, padding: fmt === 'desk' ? '6px 14px' : '8px 18px', border: '1px solid rgba(255,255,255,.08)' }}>{strip}</div>}
+    </div>
+  );
+};
+
+/** Numbered steps for the private deal: 1 chat, 2 price, 3 link. */
+export const DealRail: React.FC<{ fmt: Fmt; t: number; from: number; s2: number; s3: number; to: number }> = ({ fmt, t, from, s2, s3, to }) => {
+  if (t < from - 0.05 || t > to + 0.3) return null;
+  const desk = fmt === 'desk';
+  const o = Math.min(E.out(p(t, from, 0.5)), 1 - E.out(p(t, to - 0.2, 0.4)));
+  const cur = t >= s3 ? 2 : t >= s2 ? 1 : 0;
+  const f = desk ? 24 : 32, dot = desk ? 40 : 54;
+  const items = ['Chat', 'Price', 'Link'];
+  const L = LAYOUT[fmt].chip;
+  return (
+    <div style={{ position: 'absolute', top: desk ? 14 : 196, left: 0, right: 0, display: 'flex', justifyContent: desk ? 'flex-start' : 'center', paddingLeft: desk ? L.x : 0, gap: desk ? 14 : 22, opacity: o, zIndex: 20 }}>
+      {items.map((ti, i) => {
+        const on = i === cur, done = i < cur;
+        return (
+          <div key={ti} style={{ display: 'flex', alignItems: 'center', gap: 12, padding: desk ? '4px 18px 4px 6px' : '6px 24px 6px 8px', borderRadius: 999, background: on ? '#4f46e5' : 'rgba(255,255,255,.08)', opacity: on ? 1 : done ? 0.75 : 0.5, font: `700 ${f}px Inter`, boxShadow: on ? '0 8px 26px rgba(79,70,229,.5)' : undefined, transform: `scale(${on ? 1.06 : 1})` }}>
+            <div style={{ width: dot, height: dot, borderRadius: '50%', background: on ? '#fff' : 'rgba(255,255,255,.16)', color: on ? '#4f46e5' : '#fff', display: 'grid', placeItems: 'center' }}>{done ? '\u2713' : i + 1}</div>{ti}
+          </div>
+        );
+      })}
     </div>
   );
 };

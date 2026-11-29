@@ -100,3 +100,9 @@ Feedback on v3: say that the scam profile is what buying on Instagram looks like
 - Music: the intro must reach the groove on the logo; with a hook over 16 s, `mix2.py` starts on whole repeats of the intro's first 2 bars so the bar phase holds.
 - Picture: an Instagram-coloured "BUYING A CARD ON INSTAGRAM TODAY" tag on "Right now"; the profile card, avatar, name and stats, then bio build on "Instagram", "you're" and "profile"; highlight circles pop on "Tons of vouches" (Vouches, Vouches 2, Legit) and "Random family photos" (Family, Dog), each set in focus while the rest of the profile dims. No photo grid. Flags: vouches, family photos, "You pay up front", then "Then they disappear" with ACCOUNT DELETED.
 - Focus on app stills (`ui.tsx` Overlays): the screen dims to 62% around the box, the box is lifted (same still cropped, 2.5% larger, drop shadow), and a white label sits centred on the box. No coloured rings.
+
+## v5 (the story told inside Instagram)
+Feedback on v4: no numbered flag boxes, tell it on the profile itself; add a tongue-in-cheek "sometimes, the card you buy is fake"; focus areas a little wider.
+- Hook ends: "You pay. Sometimes, the card you buy is fake. Other times, they just disappear." Take `vo/hook5` (seed 3005, pitch 136 Hz), spliced with `splice_hook.py`; film 136.3 s.
+- One Instagram panel (600 x 640, scaled 1.12 desk / 1.4 phone) changes screen with the voice: profile builds (card, name, stats, bio, Follow/Message, highlights) -> Vouches highlight opens as a story of vouch screenshots and a "100% LEGIT" sticker -> swipes to the Family story -> DM: "Still got the Charizard?", "$1,200, bank transfer only", "Transfer sent A$1,200" -> "Delivered", the slab, FAKE stamp -> "Sorry, this page isn't available." with a shake on "disappear".
+- Focus margin 34 px desk / 22 px phone (was 10), dim 55%, lift 1.5%.

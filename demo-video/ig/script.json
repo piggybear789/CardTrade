@@ -2,7 +2,7 @@
   "voice": { "voice_id": "zfc8CJQpe8Kqyl0vvCzo", "name": "Mike - 2D & 3D POV/Storytime (Voice Library)", "model": "eleven_v4",
              "settings": { "stability": 0.35, "similarity_boost": 0.8 } },
   "paragraphs": [
-    { "id": "hook", "text": "The best cards are now worth more per gram than gold. And that's made this the era of thieves. Right now, if you buy a card on Instagram, you're trusting a profile like this. Tons of vouches. Random family photos. You pay. Then they disappear." },
+    { "id": "hook", "text": "The best cards are now worth more per gram than gold. And that's made this the era of thieves. Right now, if you buy a card on Instagram, you're trusting a profile like this. Tons of vouches. Random family photos. You pay. Sometimes, the card you buy is fake. Other times, they just disappear." },
     { "id": "reveal", "text": "That's why we built NoDitto. A marketplace just for cards, where your money is protected from the moment you pay." },
     { "id": "sell", "text": "Before anyone can sell, they have to pass an ID check through Stripe Identity. It takes about a minute: a photo ID and a selfie that has to match it. Impostors don't get through, and neither does anyone we've already banned." },
     { "id": "buy", "text": "When someone buys, the money is held by NoDitto, not sent to the seller. The seller posts it with tracking. You get a week to check the card, and they only get paid once you're happy, or the week runs out." },

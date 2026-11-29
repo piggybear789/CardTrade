@@ -146,21 +146,23 @@ const Overlays: React.FC<{ fmt: Fmt; shot: UiShot; t: number; k: number; cur: nu
     if (t < t0 || t > t1) return;
     const a = E.out(p(t, t0, 0.4));
     const o = Math.min(E.out(p(t, t0, 0.35)), 1 - E.inOut(p(t, t1 - 0.3, 0.3)));
-    const pad = 10;
-    const x = bx[0] * k - pad, y = bx[1] * k - pad, w = bx[2] * k + pad * 2, h = bx[3] * k + pad * 2;
+    // a generous margin so the box keeps its context, kept inside the screen
+    const pad = fmt === 'desk' ? 34 : 22;
+    const x = Math.max(6, bx[0] * k - pad), y = Math.max(6, bx[1] * k - pad);
+    const w = Math.min(L.screen.w - 6, bx[0] * k + bx[2] * k + pad) - x, h = Math.min(L.screen.h - 6, bx[1] * k + bx[3] * k + pad) - y;
     const f = fmt === 'desk' ? 24 : 26;
     const labelH = f * 1.25 + 24;
     const lines = fmt === 'phone' && r.label.length > 30 ? 2 : 1;
     const lh = lines === 2 ? labelH + f * 1.25 : labelH;
     const above = r.place === 'below' ? false : r.place === 'above' ? true : y - lh - 14 > 8;
     const ly = above ? y - lh - 14 : Math.min(L.screen.h - lh - 10, y + h + 14);
-    const lift = 1 + 0.025 * a;
+    const lift = 1 + 0.015 * a;
     const labelW = Math.min(L.screen.w - 36, fmt === 'desk' ? 760 : 500);
     els.push(
       // the dim: a huge spread shadow around the box leaves only the box clear
-      <div key={`d${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 14, boxShadow: `0 0 0 4000px rgba(9,9,16,${0.62 * o})` }} />,
+      <div key={`d${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 18, boxShadow: `0 0 0 4000px rgba(9,9,16,${0.55 * o})` }} />,
       // the lift: the same still, cropped to the box, a touch larger and casting a shadow
-      <div key={`f${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 14, overflow: 'hidden', opacity: o, transform: `scale(${lift})`, boxShadow: `0 ${18 * a}px ${48 * a}px rgba(0,0,0,.5)`, background: '#fff' }}>
+      <div key={`f${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 18, overflow: 'hidden', opacity: o, transform: `scale(${lift})`, boxShadow: `0 ${18 * a}px ${48 * a}px rgba(0,0,0,.5)`, background: '#fff' }}>
         <Img src={staticFile(`stills/${fmt}/${beat.img}.png`)} style={{ position: 'absolute', left: -x, top: -y, width: L.screen.w, height: L.screen.h }} />
       </div>,
       // the label is centred on the box, kept inside the screen

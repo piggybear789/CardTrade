@@ -134,7 +134,7 @@ def fx(name):
 
 
 CUES = [
-    ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches.', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3),
+    ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches.', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3), ('stamp', A('hook', 'fake.', -0.05), 0.5),
     ('glitch', A('hook', 'disappear.'), 0.5), ('swoosh', LOGO - 0.05, 0.32),
     ('chime', A('sell', 'match', -0.05), 0.3), ('glitch', A('sell', 'through,', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
     ('lock', A('buy', 'held', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),

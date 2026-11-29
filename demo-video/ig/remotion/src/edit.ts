@@ -104,8 +104,9 @@ export const CUES = {
     head: 0.15, gold: 0.5, worth: A('hook', 'worth', -0.2), card: A('hook', 'more', -0.1), thieves: A('hook', 'thieves.', -0.05),
     // "Right now, if you buy a card on Instagram, you're trusting a profile like this."
     tag: A('hook', 'Right', -0.15), card0: A('hook', 'Instagram,', -0.2), name: A('hook', "you're", -0.1),
-    bio: A('hook', 'profile', -0.1), vouches: A('hook', 'Tons', -0.1), photos: A('hook', 'Random', -0.1),
-    pay: A('hook', 'pay.', -0.3), gone: A('hook', 'disappear.', 0),
+    bio: A('hook', 'profile', -0.1), vouches: A('hook', 'Tons', -0.15), photos: A('hook', 'Random', -0.15),
+    pay: A('hook', 'pay.', -0.3), fake: A('hook', 'Sometimes,', -0.1), stamp: A('hook', 'fake.', -0.05),
+    gone: A('hook', 'Other', -0.1), vanish: A('hook', 'disappear.', 0),
   },
   logo: { icon: A('reveal', "That's", -0.4), word: A('reveal', 'NoDitto.', -0.2), tag: A('reveal', 'marketplace', -0.1) },
   idcheck: {

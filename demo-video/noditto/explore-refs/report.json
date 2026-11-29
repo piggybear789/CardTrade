@@ -1,0 +1,186 @@
+{
+ "url": "http://localhost:3001/references",
+ "title": "References · NoDitto",
+ "description": "Search a handle and view their cross-platform reference graph from ID-verified traders.",
+ "headings": [
+  "H1: References, all in one place"
+ ],
+ "copy": "NoDitto\nMarketplace\nReferences\nPrivate Deal\nSign in\nGet started\nebay\nReferences, all in one place\nLook up any handle, eBay seller, or Facebook Marketplace name to check references and see if they’re real.\nID-verified references only\nGood and bad experiences shown\nMOST REFERENCED\nEF\nErin Frost\nebay\nOther\nAustralia\n8 positive\nAN\n@noditto.demo.alice\nebay\nOther\nAlice Nguyen · Australia\n7 positive\nBC\n@noditto.demo.bob\nebay\nOther\nBob Carter · Australia\n7 positive\nMarketplace\nTrades\nHow it works\nStaying safe\nHelp\nTerms\nPrivacy",
+ "elements": [
+  {
+   "tag": "a",
+   "text": "NoDitto",
+   "selector": {
+    "text": "NoDitto"
+   },
+   "href": "/",
+   "y": 10,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Marketplace",
+   "selector": {
+    "text": "Marketplace"
+   },
+   "href": "/",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "References",
+   "selector": {
+    "text": "References"
+   },
+   "href": "/references",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Private Deal",
+   "selector": {
+    "text": "Private Deal"
+   },
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "input",
+   "type": "search",
+   "text": "Search listings and references",
+   "selector": "input[name=\"q\"]",
+   "y": 14,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Help",
+   "selector": "#radix-_R_el6lb_",
+   "y": 12,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Sign in",
+   "selector": {
+    "text": "Sign in"
+   },
+   "href": "/sign-in?redirectTo=%2Freferences",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Get started",
+   "selector": {
+    "text": "Get started"
+   },
+   "href": "/sign-up?redirectTo=%2Freferences",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "input",
+   "type": "text",
+   "text": "Paste a profile link, handle, or name",
+   "selector": "input[aria-label=\"Paste a profile link, handle, or name\"]",
+   "y": 332,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Marketplace",
+   "selector": {
+    "text": "Marketplace"
+   },
+   "href": "/",
+   "y": 647,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Trades",
+   "selector": {
+    "text": "Trades"
+   },
+   "href": "/trades",
+   "y": 647,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "How it works",
+   "selector": {
+    "text": "How it works"
+   },
+   "href": "/help#holds",
+   "y": 647,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Staying safe",
+   "selector": {
+    "text": "Staying safe"
+   },
+   "href": "/safety",
+   "y": 647,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Help",
+   "selector": {
+    "text": "Help"
+   },
+   "href": "/help",
+   "y": 647,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Terms",
+   "selector": {
+    "text": "Terms"
+   },
+   "href": "/terms",
+   "y": 647,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Privacy",
+   "selector": {
+    "text": "Privacy"
+   },
+   "href": "/privacy",
+   "y": 647,
+   "in_first_screen": true
+  }
+ ],
+ "internal_links": [
+  "http://localhost:3001/",
+  "http://localhost:3001/references",
+  "http://localhost:3001/sign-in?redirectTo=%2Freferences",
+  "http://localhost:3001/sign-up?redirectTo=%2Freferences",
+  "http://localhost:3001/trades",
+  "http://localhost:3001/help#holds",
+  "http://localhost:3001/safety",
+  "http://localhost:3001/help",
+  "http://localhost:3001/terms",
+  "http://localhost:3001/privacy",
+  "http://localhost:3001/?search=1",
+  "http://localhost:3001/sign-in?redirectTo=%2Flistings%2Fnew"
+ ],
+ "page_height": 720,
+ "inner_scroller": true,
+ "robots": {
+  "found": true,
+  "allowed": true,
+  "rule": "allow: /"
+ }
+}

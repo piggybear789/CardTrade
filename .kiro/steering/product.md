@@ -248,7 +248,7 @@ Routes: `/references` (search), `/references/[handle]?on=<platform>` (one person
 
 Staff actions: hide/unhide item, clear avatar, report status, clear trade recon flag, retry cash-sale payout, resolve cash-sale return, resolve cash-sale dispute, resolve trade condition dispute, resolve trade fraud, custody position, drain payouts.
 
-There is deliberately **no identity dossier**. The Police Evidence Pack stays retired.
+There is deliberately **no identity dossier** in the app, and nothing hands a member's identity to another member. **Police referral is manual (2026-11-28):** on a staff-confirmed fraud, staff send the offender's verified legal name (`identity_check_name`), the document and selfie from the Stripe Dashboard, and the contract evidence to police, in reply to a police report or request. Privacy Policy section 5 covers it ("to law enforcement where we reasonably believe it is needed to prevent or investigate fraud or harm"). Member copy may say "we give the scammer's verified identity and the evidence to the police"; never that a member receives it. There is no in-app pack: do not build one without asking.
 
 ### Marketing and policy
 

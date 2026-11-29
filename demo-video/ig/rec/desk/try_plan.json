@@ -1,0 +1,1658 @@
+{
+ "url": "http://localhost:3001/",
+ "viewport": [
+  1280,
+  720
+ ],
+ "scale": 2,
+ "fps": 30,
+ "draft": false,
+ "dry": true,
+ "every": true,
+ "is_mobile": false,
+ "has_touch": false,
+ "outdir": "C:\\dev\\Marketplace\\demo-video\\ig\\rec\\desk\\scenes",
+ "hide": [
+  "nextjs-portal",
+  "[data-sonner-toaster]"
+ ],
+ "css": "",
+ "locale": "en-AU",
+ "timezone": "Australia/Sydney",
+ "color_scheme": "light",
+ "brand": "#4f46e5",
+ "storage_state": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json",
+ "scenes": [
+  {
+   "id": "reveal",
+   "dur": 5.535,
+   "pre": 0,
+   "words": [
+    [
+     "It's",
+     0.25,
+     0.556
+    ],
+    [
+     "a",
+     0.597,
+     0.639
+    ],
+    [
+     "marketplace",
+     0.688,
+     1.222
+    ],
+    [
+     "for",
+     1.243,
+     1.306
+    ],
+    [
+     "cards,",
+     1.375,
+     1.806
+    ],
+    [
+     "and",
+     1.91,
+     2.097
+    ],
+    [
+     "nobody",
+     2.157,
+     2.514
+    ],
+    [
+     "can",
+     2.576,
+     2.764
+    ],
+    [
+     "sell",
+     2.814,
+     3.014
+    ],
+    [
+     "until",
+     3.069,
+     3.347
+    ],
+    [
+     "Stripe",
+     3.419,
+     3.847
+    ],
+    [
+     "has",
+     3.941,
+     4.316
+    ],
+    [
+     "checked",
+     4.358,
+     4.649
+    ],
+    [
+     "their",
+     4.677,
+     4.816
+    ],
+    [
+     "ID.",
+     4.927,
+     5.233
+    ]
+   ],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/guest.json"
+    },
+    {
+     "goto": "/"
+    },
+    {
+     "wait_for": {
+      "text": "All listings"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "cursor": [
+      1010,
+      640
+     ]
+    },
+    {
+     "hover": {
+      "text": "1999 Pokémon Base Set Charizard"
+     },
+     "at": "cards",
+     "sec": 0.9,
+     "hold": 0.2
+    },
+    {
+     "mark": "trust",
+     "js": "(() => { const want = [\"Every seller ID-checked by Stripe\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "hover": {
+      "text": "Every seller ID-checked by Stripe"
+     },
+     "at": "nobody",
+     "sec": 0.8,
+     "hold": 0.2
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy1",
+   "dur": 1.171,
+   "pre": 0,
+   "words": [
+    [
+     "When",
+     0.3,
+     0.567
+    ],
+    [
+     "you",
+     0.608,
+     0.733
+    ],
+    [
+     "buy,",
+     0.817,
+     1.317
+    ]
+   ],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json"
+    },
+    {
+     "goto": "/listings/aaaaaaa1-0000-0000-0000-000000000001"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Buy now"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "cursor": [
+      1080,
+      600
+     ]
+    },
+    {
+     "pause": 0.15
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Buy now"
+     },
+     "sec": 0.35
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Reserve item and agree terms"
+     },
+     "timeout_ms": 60000
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy2_setup",
+   "dur": 0.1,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "goto": "/sales/ed692453-781d-47e2-a5b1-69454a4c6423"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Accept terms and pay",
+      "exact": true
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Accept terms and pay",
+      "exact": true
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": {
+      "role": "dialog"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": {
+      "text": "Visa"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 2500
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy2",
+   "dur": 2.717,
+   "pre": 0,
+   "words": [
+    [
+     "your",
+     0.25,
+     0.383
+    ],
+    [
+     "money",
+     0.411,
+     0.55
+    ],
+    [
+     "comes",
+     0.592,
+     0.8
+    ],
+    [
+     "to",
+     0.855,
+     0.967
+    ],
+    [
+     "us,",
+     1.105,
+     1.675
+    ],
+    [
+     "not",
+     1.748,
+     1.967
+    ],
+    [
+     "the",
+     1.987,
+     2.05
+    ],
+    [
+     "seller.",
+     2.109,
+     2.55
+    ]
+   ],
+   "actions": [
+    {
+     "pause": 0.15
+    },
+    {
+     "click": {
+      "css": "[role=dialog] button",
+      "has_text": "Accept terms and pay "
+     },
+     "sec": 0.45
+    },
+    {
+     "wait_for": {
+      "text": "Payment held"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "mark": "held",
+     "js": "(() => { const want = [\"Payment held\",\"Payment confirmed\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "sfx": "lock"
+    },
+    {
+     "hover": {
+      "text": "Payment held"
+     },
+     "sec": 0.6,
+     "hold": 0.1
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy3_setup",
+   "dur": 0.1,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/alice.json"
+    },
+    {
+     "reload": true
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Add tracking"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Add tracking"
+     },
+     "sec": 0.3
+    },
+    {
+     "click": "#ship-carrier",
+     "sec": 0.3
+    },
+    {
+     "click": {
+      "role": "option",
+      "name": "Australia Post"
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": 500
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy3",
+   "dur": 2.204,
+   "pre": 0,
+   "words": [
+    [
+     "They",
+     0.25,
+     0.85
+    ],
+    [
+     "post",
+     0.916,
+     1.183
+    ],
+    [
+     "it",
+     1.211,
+     1.266
+    ],
+    [
+     "with",
+     1.283,
+     1.35
+    ],
+    [
+     "tracking,",
+     1.414,
+     2.35
+    ]
+   ],
+   "actions": [
+    {
+     "type": "36LDN9413696",
+     "into": "#ship-tracking",
+     "cps": 22,
+     "sec": 0.35
+    },
+    {
+     "wait_for": 900
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Record shipment"
+     },
+     "sec": 0.4
+    },
+    {
+     "wait_for": {
+      "text": "Shipped"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "mark": "shipped",
+     "js": "(() => { const want = [\"Shipped\",\"marked the item as shipped\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy4_setup",
+   "dur": 0.1,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json"
+    },
+    {
+     "reload": true
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Confirm delivery"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Confirm delivery"
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": {
+      "role": "dialog"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 900
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy4",
+   "dur": 1.562,
+   "pre": 0,
+   "words": [
+    [
+     "you",
+     0.25,
+     0.375
+    ],
+    [
+     "get",
+     0.396,
+     0.458
+    ],
+    [
+     "a",
+     0.5,
+     0.541
+    ],
+    [
+     "week",
+     0.575,
+     0.708
+    ],
+    [
+     "to",
+     0.736,
+     0.791
+    ],
+    [
+     "check",
+     0.847,
+     1.125
+    ],
+    [
+     "it,",
+     1.153,
+     1.708
+    ]
+   ],
+   "actions": [
+    {
+     "click": {
+      "css": "[role=dialog] button",
+      "has_text": "Confirm delivery"
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Complete purchase"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "mark": "inspect",
+     "js": "(() => { const want = [\"Inspect\",\"Step 5 of 5\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy5",
+   "dur": 2.417,
+   "pre": 0,
+   "words": [
+    [
+     "and",
+     0.25,
+     0.313
+    ],
+    [
+     "they",
+     0.346,
+     0.479
+    ],
+    [
+     "only",
+     0.529,
+     0.729
+    ],
+    [
+     "get",
+     0.771,
+     0.896
+    ],
+    [
+     "paid",
+     0.929,
+     1.063
+    ],
+    [
+     "once",
+     1.113,
+     1.313
+    ],
+    [
+     "you",
+     1.354,
+     1.479
+    ],
+    [
+     "sign",
+     1.513,
+     1.646
+    ],
+    [
+     "off,",
+     1.729,
+     2.563
+    ]
+   ],
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Complete purchase"
+     },
+     "sec": 0.45
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Complete without evidence"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 0.3
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Complete without evidence"
+     },
+     "sec": 0.4
+    },
+    {
+     "wait_for": {
+      "text": "This contract is finished"
+     },
+     "timeout_ms": 60000
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "buy6",
+   "dur": 1.647,
+   "pre": 0,
+   "words": [
+    [
+     "or",
+     0.25,
+     0.361
+    ],
+    [
+     "the",
+     0.382,
+     0.445
+    ],
+    [
+     "week",
+     0.478,
+     0.611
+    ],
+    [
+     "runs",
+     0.661,
+     0.861
+    ],
+    [
+     "out.",
+     0.924,
+     1.195
+    ]
+   ],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/alice.json"
+    },
+    {
+     "reload": true
+    },
+    {
+     "wait_for": {
+      "text": "You receive"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "mark": "receive",
+     "js": "(() => { const want = [\"Buyer pays\",\"You receive\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "hover": {
+      "text": "You receive"
+     },
+     "sec": 0.6
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "tr1",
+   "dur": 1.959,
+   "pre": 0,
+   "words": [
+    [
+     "Swaps",
+     0.3,
+     0.772
+    ],
+    [
+     "work",
+     0.822,
+     1.022
+    ],
+    [
+     "differently.",
+     1.056,
+     1.814
+    ]
+   ],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/carol.json"
+    },
+    {
+     "goto": "/trades/92364d9a-85f4-46e6-bed0-f91388995be3"
+    },
+    {
+     "wait_for": "[aria-label^=\"Trade state: \"]",
+     "timeout_ms": 60000
+    },
+    {
+     "cursor": [
+      760,
+      520
+     ]
+    },
+    {
+     "hover": {
+      "text": "You get"
+     },
+     "sec": 0.7,
+     "hold": 0.2
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "tr2",
+   "dur": 4.977,
+   "pre": 0,
+   "words": [
+    [
+     "Before",
+     0.25,
+     0.572
+    ],
+    [
+     "you",
+     0.614,
+     0.739
+    ],
+    [
+     "meet",
+     0.772,
+     0.906
+    ],
+    [
+     "up,",
+     0.961,
+     1.406
+    ],
+    [
+     "you",
+     1.51,
+     1.572
+    ],
+    [
+     "both",
+     1.622,
+     1.822
+    ],
+    [
+     "put",
+     1.864,
+     1.989
+    ],
+    [
+     "a",
+     2.031,
+     2.072
+    ],
+    [
+     "hold",
+     2.106,
+     2.239
+    ],
+    [
+     "on",
+     2.294,
+     2.406
+    ],
+    [
+     "your",
+     2.439,
+     2.572
+    ],
+    [
+     "card,",
+     2.622,
+     3.239
+    ],
+    [
+     "like",
+     3.343,
+     3.477
+    ],
+    [
+     "a",
+     3.518,
+     3.56
+    ],
+    [
+     "hotel",
+     3.63,
+     3.977
+    ],
+    [
+     "does",
+     4.01,
+     4.143
+    ],
+    [
+     "at",
+     4.198,
+     4.31
+    ],
+    [
+     "check-in.",
+     4.352,
+     4.81
+    ]
+   ],
+   "actions": [
+    {
+     "click": {
+      "role": "tab",
+      "name": "Collateral"
+     },
+     "at": "meet",
+     "sec": 0.5
+    },
+    {
+     "wait_for": 700
+    },
+    {
+     "mark": "holds",
+     "js": "(() => { const want = [\"Your hold\",\"Dave Ellis’ hold\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "mark": "onhold",
+     "js": "(() => { const want = [\"On hold on your card\",\"Nothing is charged\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "sfx": "lock",
+     "at": "put"
+    },
+    {
+     "sfx": "lock",
+     "at": "card"
+    },
+    {
+     "hover": {
+      "text": "On hold on your card"
+     },
+     "at": "hotel",
+     "sec": 0.6
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "tr3",
+   "dur": 3.797,
+   "pre": 0,
+   "words": [
+    [
+     "If",
+     0.25,
+     0.805
+    ],
+    [
+     "they",
+     0.838,
+     0.971
+    ],
+    [
+     "hand",
+     1.021,
+     1.221
+    ],
+    [
+     "you",
+     1.242,
+     1.305
+    ],
+    [
+     "a",
+     1.388,
+     1.471
+    ],
+    [
+     "fake,",
+     1.521,
+     1.888
+    ],
+    [
+     "their",
+     1.992,
+     2.131
+    ],
+    [
+     "hold",
+     2.197,
+     2.464
+    ],
+    [
+     "can",
+     2.506,
+     2.631
+    ],
+    [
+     "cover",
+     2.672,
+     2.881
+    ],
+    [
+     "you.",
+     2.922,
+     3.631
+    ]
+   ],
+   "actions": [
+    {
+     "mark": "fraud",
+     "js": "(() => { const want = [\"Support finds fraud by you\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "hover": {
+      "text": "Support finds fraud by you"
+     },
+     "at": "hand",
+     "sec": 0.7
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "tr4",
+   "dur": 3.445,
+   "pre": 0,
+   "words": [
+    [
+     "If",
+     0.25,
+     0.306
+    ],
+    [
+     "it",
+     0.334,
+     0.389
+    ],
+    [
+     "all",
+     0.431,
+     0.556
+    ],
+    [
+     "goes",
+     0.606,
+     0.806
+    ],
+    [
+     "fine,",
+     0.872,
+     1.556
+    ],
+    [
+     "it",
+     1.66,
+     1.771
+    ],
+    [
+     "just",
+     1.805,
+     1.938
+    ],
+    [
+     "drops",
+     1.993,
+     2.271
+    ],
+    [
+     "off.",
+     2.355,
+     2.993
+    ]
+   ],
+   "actions": [
+    {
+     "goto": "/trades/87891af7-baf2-4e19-92e7-6619ec5e7c84"
+    },
+    {
+     "wait_for": "[aria-label^=\"Trade state: \"]",
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "tab",
+      "name": "Collateral"
+     },
+     "sec": 0.5
+    },
+    {
+     "wait_for": 700
+    },
+    {
+     "mark": "released",
+     "js": "(() => { const want = [\"Your hold\",\"Released\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "hover": {
+      "text": "Released"
+     },
+     "at": "drops",
+     "sec": 0.6
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "d2_setup",
+   "dur": 0.1,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/alice.json"
+    },
+    {
+     "goto": "/deals"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Next"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "upload": "c:/dev/Marketplace/demo-video/assets/charizard.png"
+    },
+    {
+     "type": "Charizard PSA 9",
+     "into": {
+      "role": "textbox",
+      "name": "Title"
+     },
+     "cps": 40
+    },
+    {
+     "type": "The Charizard from our chat.",
+     "into": {
+      "role": "textbox",
+      "name": "What are you selling?"
+     },
+     "cps": 60
+    },
+    {
+     "click": {
+      "role": "combobox",
+      "name": "Category"
+     },
+     "sec": 0.25
+    },
+    {
+     "click": {
+      "role": "option",
+      "name": "Pokémon"
+     },
+     "sec": 0.25
+    },
+    {
+     "click": {
+      "role": "combobox",
+      "name": "Condition"
+     },
+     "sec": 0.25
+    },
+    {
+     "click": {
+      "role": "option",
+      "name": "Graded"
+     },
+     "sec": 0.25
+    },
+    {
+     "wait_for": 500
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "d2",
+   "dur": 2.563,
+   "pre": 0,
+   "words": [
+    [
+     "Set",
+     0.25,
+     0.563
+    ],
+    [
+     "up",
+     0.591,
+     0.646
+    ],
+    [
+     "a",
+     0.688,
+     0.729
+    ],
+    [
+     "private",
+     0.781,
+     1.146
+    ],
+    [
+     "deal,",
+     1.196,
+     1.479
+    ],
+    [
+     "add",
+     1.583,
+     1.708
+    ],
+    [
+     "your",
+     1.742,
+     1.875
+    ],
+    [
+     "price,",
+     1.945,
+     2.708
+    ]
+   ],
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Next"
+     },
+     "at": "private",
+     "sec": 0.4
+    },
+    {
+     "wait_for": {
+      "role": "spinbutton",
+      "name": "Price"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "type": "180",
+     "into": {
+      "role": "spinbutton",
+      "name": "Price"
+     },
+     "cps": 7,
+     "at": "price",
+     "sec": 0.4
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "d3",
+   "dur": 3.783,
+   "pre": 0,
+   "words": [
+    [
+     "and",
+     0.25,
+     0.312
+    ],
+    [
+     "send",
+     0.379,
+     0.645
+    ],
+    [
+     "them",
+     0.679,
+     0.812
+    ],
+    [
+     "the",
+     0.833,
+     0.895
+    ],
+    [
+     "link.",
+     0.962,
+     1.395
+    ],
+    [
+     "They",
+     1.812,
+     2.345
+    ],
+    [
+     "get",
+     2.366,
+     2.429
+    ],
+    [
+     "the",
+     2.45,
+     2.512
+    ],
+    [
+     "same",
+     2.579,
+     2.845
+    ],
+    [
+     "protection,",
+     2.906,
+     3.929
+    ]
+   ],
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Get link"
+     },
+     "sec": 0.35
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Copy"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "hover": {
+      "role": "button",
+      "name": "Copy"
+     },
+     "sec": 0.5
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "d5",
+   "dur": -2.221,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "scroll": {
+      "text": "Only people with the link can open it"
+     },
+     "offset": 260
+    },
+    {
+     "mark": "private",
+     "js": "(() => { const want = [\"Only people with the link can open it\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    },
+    {
+     "hover": {
+      "text": "Only people with the link can open it"
+     },
+     "sec": 0.7
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "d4",
+   "dur": 5.169,
+   "pre": 0,
+   "words": [
+    [
+     "They",
+     0.25,
+     0.783
+    ],
+    [
+     "get",
+     0.804,
+     0.867
+    ],
+    [
+     "the",
+     0.888,
+     0.95
+    ],
+    [
+     "same",
+     1.017,
+     1.283
+    ],
+    [
+     "protection,",
+     1.344,
+     2.367
+    ],
+    [
+     "and",
+     2.471,
+     2.533
+    ],
+    [
+     "your",
+     2.567,
+     2.7
+    ],
+    [
+     "card",
+     2.767,
+     3.033
+    ],
+    [
+     "never",
+     3.103,
+     3.45
+    ],
+    [
+     "shows",
+     3.492,
+     3.7
+    ],
+    [
+     "up",
+     3.755,
+     3.867
+    ],
+    [
+     "in",
+     3.895,
+     3.95
+    ],
+    [
+     "public.",
+     4.022,
+     4.867
+    ]
+   ],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json"
+    },
+    {
+     "eval": "location.href = '/t/' + new URLSearchParams(location.search).get('link')",
+     "settle_ms": 300
+    },
+    {
+     "wait_for": {
+      "css": "button",
+      "has_text": "Join"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "cursor": [
+      900,
+      560
+     ]
+    },
+    {
+     "click": {
+      "css": "button",
+      "has_text": "Join"
+     },
+     "sec": 0.35
+    },
+    {
+     "wait_for": "[aria-label^=\"Sale status: \"]",
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 600
+    },
+    {
+     "mark": "protect",
+     "js": "(() => { const want = [\"Held by NoDitto until you accept\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "refs",
+   "dur": 5.149,
+   "pre": 0,
+   "words": [
+    [
+     "Before",
+     0.3,
+     0.633
+    ],
+    [
+     "you",
+     0.654,
+     0.717
+    ],
+    [
+     "deal",
+     0.75,
+     0.883
+    ],
+    [
+     "with",
+     0.917,
+     1.05
+    ],
+    [
+     "anyone,",
+     1.098,
+     1.967
+    ],
+    [
+     "see",
+     2.071,
+     2.258
+    ],
+    [
+     "what",
+     2.308,
+     2.508
+    ],
+    [
+     "other",
+     2.55,
+     2.758
+    ],
+    [
+     "verified",
+     2.814,
+     3.258
+    ],
+    [
+     "collectors",
+     3.304,
+     3.758
+    ],
+    [
+     "have",
+     3.792,
+     3.925
+    ],
+    [
+     "said",
+     3.958,
+     4.092
+    ],
+    [
+     "about",
+     4.147,
+     4.425
+    ],
+    [
+     "them.",
+     4.458,
+     4.897
+    ]
+   ],
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json"
+    },
+    {
+     "goto": "/references"
+    },
+    {
+     "wait_for": "input[aria-label=\"Paste a profile link, handle, or name\"]",
+     "timeout_ms": 60000
+    },
+    {
+     "cursor": [
+      720,
+      420
+     ]
+    },
+    {
+     "type": "Carol",
+     "into": "input[aria-label=\"Paste a profile link, handle, or name\"]",
+     "cps": 9,
+     "at": "deal",
+     "sec": 0.4
+    },
+    {
+     "wait_for": {
+      "role": "option"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 0.25
+    },
+    {
+     "click": {
+      "css": "[role=option]",
+      "has_text": "Carol",
+      "nth": 0
+     },
+     "sec": 0.4
+    },
+    {
+     "wait_for": {
+      "text": "Positive"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 800
+    },
+    {
+     "mark": "refs",
+     "js": "(() => { const want = [\"References\",\"Positive\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "x1_setup",
+   "dur": 0.1,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "goto": "/sales/b70c73bc-2655-49b7-a3a3-71bdedae7350"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Complete purchase"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "css": "button[aria-label=\"More actions\"]",
+      "nth": -1
+     },
+     "sec": 0.3
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Report a problem"
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": "[role=dialog] textarea",
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 500
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "x1",
+   "dur": 2.821,
+   "pre": 0,
+   "words": [
+    [
+     "If",
+     0.3,
+     0.55
+    ],
+    [
+     "a",
+     0.592,
+     0.633
+    ],
+    [
+     "card",
+     0.683,
+     0.883
+    ],
+    [
+     "turns",
+     0.939,
+     1.217
+    ],
+    [
+     "up",
+     1.272,
+     1.383
+    ],
+    [
+     "and",
+     1.404,
+     1.467
+    ],
+    [
+     "it's",
+     1.522,
+     1.717
+    ],
+    [
+     "not",
+     1.738,
+     1.8
+    ],
+    [
+     "what",
+     1.833,
+     1.967
+    ],
+    [
+     "you",
+     2.008,
+     2.133
+    ],
+    [
+     "paid",
+     2.183,
+     2.383
+    ],
+    [
+     "for,",
+     2.425,
+     2.967
+    ]
+   ],
+   "actions": [
+    {
+     "type": "Cert number doesn't match the slab.",
+     "into": "[role=dialog] textarea",
+     "cps": 34,
+     "at": "turns",
+     "sec": 0.35
+    },
+    {
+     "click": {
+      "css": "[role=dialog] button",
+      "has_text": "Raise dispute"
+     },
+     "sec": 0.4
+    },
+    {
+     "wait_for": {
+      "text": "Dispute raised"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 400
+    },
+    {
+     "mark": "dispute",
+     "js": "(() => { const want = [\"Dispute raised\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    }
+   ],
+   "card": null
+  }
+ ]
+}

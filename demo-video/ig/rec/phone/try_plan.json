@@ -1,0 +1,173 @@
+{
+ "url": "http://localhost:3001/",
+ "viewport": [
+  390,
+  780
+ ],
+ "scale": 2,
+ "fps": 30,
+ "draft": false,
+ "dry": true,
+ "every": true,
+ "is_mobile": true,
+ "has_touch": true,
+ "outdir": "C:\\dev\\Marketplace\\demo-video\\ig\\rec\\phone\\scenes",
+ "hide": [
+  "nextjs-portal",
+  "[data-sonner-toaster]"
+ ],
+ "css": "[role=dialog] .flex-row > button:first-child:not(:only-child){flex:0 0 auto !important}",
+ "locale": "en-AU",
+ "timezone": "Australia/Sydney",
+ "color_scheme": "light",
+ "brand": "#4f46e5",
+ "storage_state": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json",
+ "scenes": [
+  {
+   "id": "x1_setup",
+   "dur": 0.1,
+   "pre": 0,
+   "words": [],
+   "actions": [
+    {
+     "goto": "/sales/6b390392-3409-4176-a3e2-d44da39f38cb"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Inspect Step"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Inspect Step"
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Report a problem"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 500
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Report a problem"
+     },
+     "sec": 0.3
+    },
+    {
+     "wait_for": "[role=dialog] textarea",
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 500
+    }
+   ],
+   "card": null
+  },
+  {
+   "id": "x1",
+   "dur": 2.821,
+   "pre": 0,
+   "words": [
+    [
+     "If",
+     0.3,
+     0.55
+    ],
+    [
+     "a",
+     0.592,
+     0.633
+    ],
+    [
+     "card",
+     0.683,
+     0.883
+    ],
+    [
+     "turns",
+     0.939,
+     1.217
+    ],
+    [
+     "up",
+     1.272,
+     1.383
+    ],
+    [
+     "and",
+     1.404,
+     1.467
+    ],
+    [
+     "it's",
+     1.522,
+     1.717
+    ],
+    [
+     "not",
+     1.738,
+     1.8
+    ],
+    [
+     "what",
+     1.833,
+     1.967
+    ],
+    [
+     "you",
+     2.008,
+     2.133
+    ],
+    [
+     "paid",
+     2.183,
+     2.383
+    ],
+    [
+     "for,",
+     2.425,
+     2.967
+    ]
+   ],
+   "actions": [
+    {
+     "type": "Cert number doesn't match.",
+     "into": "[role=dialog] textarea",
+     "cps": 40,
+     "sec": 0.3
+    },
+    {
+     "click": {
+      "css": "[role=dialog] button",
+      "has_text": "Raise dispute"
+     },
+     "sec": 0.35
+    },
+    {
+     "wait_for": {
+      "text": "Dispute raised"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "wait_for": 400
+    },
+    {
+     "mark": "dispute",
+     "js": "(() => { const want = [\"Dispute raised\"];\n    const els = [...document.querySelectorAll(\"body *\")].filter((e) => {\n      const t = e.innerText || ''; if (!want.every((w) => t.includes(w))) return false;\n      const r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.bottom > 0 && r.top < innerHeight && getComputedStyle(e).visibility !== 'hidden'; });\n    if (!els.length) return null;\n    els.sort((a, b) => { const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return ra.width * ra.height - rb.width * rb.height; });\n    const r = els[0].getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; })()"
+    }
+   ],
+   "card": null
+  }
+ ]
+}

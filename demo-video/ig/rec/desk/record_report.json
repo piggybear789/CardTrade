@@ -1,0 +1,227 @@
+{
+ "scenes": [
+  {
+   "id": "reveal",
+   "planned": 5.535,
+   "actual": 5.53,
+   "action_time": 3.33,
+   "overrun": 0,
+   "warnings": [
+    "\"at\": \"nobody\" wanted at 2.01s, actions only got there at 2.33s"
+   ],
+   "error": null,
+   "wall_s": 14.8
+  },
+  {
+   "id": "buy1",
+   "planned": 1.171,
+   "actual": 1.27,
+   "action_time": 0.9,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.4
+  },
+  {
+   "id": "buy2_setup",
+   "planned": 0.1,
+   "actual": 1.03,
+   "action_time": 0.67,
+   "overrun": 0.5666666666666667,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.8
+  },
+  {
+   "id": "buy2",
+   "planned": 2.717,
+   "actual": 2.73,
+   "action_time": 1.7,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 9.9
+  },
+  {
+   "id": "buy3_setup",
+   "planned": 0.1,
+   "actual": 2.37,
+   "action_time": 2,
+   "overrun": 1.9,
+   "warnings": [],
+   "error": null,
+   "wall_s": 9.2
+  },
+  {
+   "id": "buy3",
+   "planned": 2.204,
+   "actual": 2.3,
+   "action_time": 1.93,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.3
+  },
+  {
+   "id": "buy4_setup",
+   "planned": 0.1,
+   "actual": 1.03,
+   "action_time": 0.67,
+   "overrun": 0.5666666666666667,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.2
+  },
+  {
+   "id": "buy4",
+   "planned": 1.562,
+   "actual": 1.57,
+   "action_time": 0.67,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 13.9
+  },
+  {
+   "id": "buy5",
+   "planned": 2.417,
+   "actual": 2.43,
+   "action_time": 1.9,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6
+  },
+  {
+   "id": "buy6",
+   "planned": 1.647,
+   "actual": 1.63,
+   "action_time": 0.9,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.4
+  },
+  {
+   "id": "tr1",
+   "planned": 1.959,
+   "actual": 1.97,
+   "action_time": 0.9,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 7.1
+  },
+  {
+   "id": "tr2",
+   "planned": 4.977,
+   "actual": 4.97,
+   "action_time": 4.37,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.7
+  },
+  {
+   "id": "tr3",
+   "planned": 3.797,
+   "actual": 3.8,
+   "action_time": 2.57,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.3
+  },
+  {
+   "id": "tr4",
+   "planned": 3.445,
+   "actual": 3.43,
+   "action_time": 2.73,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 9.9
+  },
+  {
+   "id": "d2_setup",
+   "planned": 0.1,
+   "actual": 7.07,
+   "action_time": 6.7,
+   "overrun": 6.6,
+   "warnings": [],
+   "error": null,
+   "wall_s": 16.3
+  },
+  {
+   "id": "d2",
+   "planned": 2.563,
+   "actual": 3.13,
+   "action_time": 2.77,
+   "overrun": 0.2,
+   "warnings": [],
+   "error": null,
+   "wall_s": 5.5
+  },
+  {
+   "id": "d3",
+   "planned": 1.562,
+   "actual": 1.9,
+   "action_time": 1.53,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6
+  },
+  {
+   "id": "d5",
+   "planned": 2.948,
+   "actual": 2.93,
+   "action_time": 1.1,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 5
+  },
+  {
+   "id": "d4",
+   "planned": 2.221,
+   "actual": 2.23,
+   "action_time": 1.4,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 7.3
+  },
+  {
+   "id": "refs",
+   "planned": 5.149,
+   "actual": 5.13,
+   "action_time": 2.73,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 13.5
+  },
+  {
+   "id": "x1_setup",
+   "planned": 0.1,
+   "actual": 1.67,
+   "action_time": 1.33,
+   "overrun": 1.2333333333333334,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8
+  },
+  {
+   "id": "x1",
+   "planned": 2.821,
+   "actual": 2.9,
+   "action_time": 2.53,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 7.2
+  }
+ ],
+ "ok": true
+}

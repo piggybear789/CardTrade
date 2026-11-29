@@ -1,0 +1,529 @@
+{
+ "url": "http://localhost:3001/",
+ "brand": "#4f46e5",
+ "storage_state": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json",
+ "hide": [
+  "nextjs-portal",
+  "[data-sonner-toaster]"
+ ],
+ "camera": {
+  "click_zoom": 1,
+  "type_zoom": 1,
+  "max_zoom": 1
+ },
+ "scenes": [
+  {
+   "id": "intro",
+   "voice": "Buying a card on NoDitto. You pay, we hold the money, and the seller is paid only once you accept the card.",
+   "card": {
+    "title": "Buying a card",
+    "subtitle": "Your money is held until you accept the card.",
+    "url": "noditto.app"
+   }
+  },
+  {
+   "id": "browse",
+   "voice": "Start in the marketplace. Every listing comes from a seller whose ID has been checked by Stripe.",
+   "min": 6,
+   "actions": [
+    {
+     "goto": "/"
+    },
+    {
+     "wait_for": {
+      "text": "All listings"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1
+    },
+    {
+     "hover": {
+      "text": "1999 Pokémon Base Set Charizard"
+     },
+     "hold": 1.2
+    }
+   ]
+  },
+  {
+   "id": "filter",
+   "voice": "Pick a game to narrow things down. Here, Pokémon.",
+   "min": 5,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Pokémon"
+     },
+     "at": "Pokémon"
+    },
+    {
+     "wait_for": 1200
+    },
+    {
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "id": "listing",
+   "voice": "Open a listing to see the photos, the condition, and who is selling it. The price already includes the service fee.",
+   "min": 8,
+   "actions": [
+    {
+     "click": "a[href=\"/listings/aaaaaaa1-0000-0000-0000-000000000001\"] >> nth=0",
+     "at": "listing"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Buy now"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1.5
+    },
+    {
+     "pause": 3
+    },
+    {
+     "pause": 2
+    }
+   ]
+  },
+  {
+   "id": "buy",
+   "voice": "Press Buy now. You see exactly what you will pay, and the card you will pay with.",
+   "min": 7,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Buy now"
+     },
+     "at": "Buy"
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Reserve item and agree terms"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "id": "reserve",
+   "voice": "Reserving takes the card off the marketplace and opens your sale room with the seller.",
+   "min": 7,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Reserve item and agree terms"
+     },
+     "at": "Reserving"
+    },
+    {
+     "wait_for": "[aria-label^=\"Sale status: \"]",
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "id": "address",
+   "voice": "In the sale room, Bob says where to post it. Only Bob and the seller ever see the address.",
+   "min": 9,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Set delivery details"
+     },
+     "at": "room"
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Ship the item"
+     }
+    },
+    {
+     "wait_for": {
+      "role": "dialog",
+      "name": "Handover terms"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "type": "1 Martin Place Sydney",
+     "into": {
+      "label": "Your delivery address"
+     }
+    },
+    {
+     "wait_for": {
+      "role": "option"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "css": "[role=option]",
+      "nth": 0,
+      "has_text": "NSW"
+     }
+    },
+    {
+     "pause": 1.2
+    }
+   ]
+  },
+  {
+   "id": "propose",
+   "voice": "He sends that to the seller as the handover terms.",
+   "min": 5,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Propose terms"
+     },
+     "at": "sends"
+    },
+    {
+     "wait_for": 1500
+    },
+    {
+     "pause": 1.5
+    }
+   ]
+  },
+  {
+   "id": "seller",
+   "voice": "Alice, the seller, sees the same room. The address stays hidden from her until Bob has paid.",
+   "min": 8,
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/alice.json"
+    },
+    {
+     "goto": "/sales"
+    },
+    {
+     "wait_for": {
+      "text": "1999 Pokémon Base Set Charizard"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "text": "1999 Pokémon Base Set Charizard"
+     }
+    },
+    {
+     "wait_for": "[aria-label^=\"Sale status: \"]",
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1
+    },
+    {
+     "pause": 3.5
+    }
+   ]
+  },
+  {
+   "id": "pay",
+   "voice": "Back to Bob. He pays by card. The money goes to NoDitto, not to Alice.",
+   "min": 8,
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json"
+    },
+    {
+     "goto": "/purchases"
+    },
+    {
+     "wait_for": {
+      "text": "1999 Pokémon Base Set Charizard"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "text": "1999 Pokémon Base Set Charizard"
+     }
+    },
+    {
+     "wait_for": "[aria-label^=\"Sale status: \"]",
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Accept terms and pay",
+      "exact": true
+     },
+     "at": "pays"
+    },
+    {
+     "wait_for": {
+      "role": "dialog"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 2.5
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "voice": "Payment confirmed. NoDitto holds the money until Bob accepts the card.",
+   "min": 7,
+   "actions": [
+    {
+     "click": {
+      "css": "[role=dialog] button",
+      "has_text": "Accept terms and pay "
+     }
+    },
+    {
+     "wait_for": {
+      "text": "Payment held"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1
+    },
+    {
+     "pause": 3
+    }
+   ]
+  },
+  {
+   "id": "ship",
+   "voice": "Alice is told to post it. She sends it with tracking and adds the tracking number.",
+   "min": 9,
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/alice.json"
+    },
+    {
+     "goto": "/sales"
+    },
+    {
+     "wait_for": {
+      "text": "1999 Pokémon Base Set Charizard"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "text": "1999 Pokémon Base Set Charizard"
+     }
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Add tracking"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Add tracking"
+     },
+     "at": "tracking"
+    },
+    {
+     "click": "#ship-carrier"
+    },
+    {
+     "click": {
+      "role": "option",
+      "name": "Australia Post"
+     }
+    },
+    {
+     "type": "36LDN5012345",
+     "into": "#ship-tracking"
+    },
+    {
+     "pause": 0.6
+    }
+   ]
+  },
+  {
+   "id": "shipped",
+   "voice": "Recorded. Bob can follow the parcel from his room.",
+   "min": 5,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Record shipment"
+     },
+     "at": "Recorded"
+    },
+    {
+     "wait_for": 2000
+    },
+    {
+     "pause": 1.5
+    }
+   ]
+  },
+  {
+   "id": "receive",
+   "voice": "When the parcel arrives, Bob confirms delivery.",
+   "min": 6,
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json"
+    },
+    {
+     "goto": "/purchases"
+    },
+    {
+     "wait_for": {
+      "text": "1999 Pokémon Base Set Charizard"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "text": "1999 Pokémon Base Set Charizard"
+     }
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Confirm delivery"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Confirm delivery"
+     },
+     "at": "confirms"
+    },
+    {
+     "pause": 2
+    }
+   ]
+  },
+  {
+   "id": "inspect",
+   "voice": "That starts a seven day inspection window. Bob checks the card is what he paid for.",
+   "min": 8,
+   "actions": [
+    {
+     "click": {
+      "css": "[role=dialog] button",
+      "has_text": "Confirm delivery"
+     }
+    },
+    {
+     "wait_for": {
+      "role": "button",
+      "name": "Complete purchase"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1
+    },
+    {
+     "pause": 3
+    },
+    {
+     "pause": 1.5
+    }
+   ]
+  },
+  {
+   "id": "accept",
+   "voice": "Happy with it, he completes the purchase.",
+   "min": 6,
+   "actions": [
+    {
+     "click": {
+      "role": "button",
+      "name": "Complete purchase"
+     },
+     "at": "completes"
+    },
+    {
+     "wait_for": {
+      "role": "dialog"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1.2
+    },
+    {
+     "click": {
+      "role": "button",
+      "name": "Complete without evidence"
+     }
+    },
+    {
+     "wait_for": 2500
+    },
+    {
+     "pause": 1
+    }
+   ]
+  },
+  {
+   "id": "released",
+   "voice": "Only now is Alice paid. She receives her full price, and NoDitto sends it to her bank.",
+   "min": 9,
+   "actions": [
+    {
+     "as": "c:/dev/Marketplace/demo-video/noditto/auth/alice.json"
+    },
+    {
+     "eval": "location.reload()",
+     "settle_ms": 500
+    },
+    {
+     "wait_for": {
+      "text": "You receive"
+     },
+     "timeout_ms": 60000
+    },
+    {
+     "pause": 1
+    },
+    {
+     "pause": 4
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "voice": "NoDitto. Buy cards from verified sellers, with your money held until you accept the card.",
+   "card": {
+    "title": "NoDitto",
+    "subtitle": "Your money is held until you accept the card.",
+    "url": "noditto.app"
+   }
+  }
+ ]
+}

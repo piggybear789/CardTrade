@@ -1,0 +1,25 @@
+{
+ "scenes": [
+  {
+   "id": "x1_setup",
+   "planned": 0.1,
+   "actual": 1.67,
+   "action_time": 1.33,
+   "overrun": 1.2333333333333334,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.9
+  },
+  {
+   "id": "x1",
+   "planned": 2.821,
+   "actual": 2.87,
+   "action_time": 2.5,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 3.9
+  }
+ ],
+ "ok": true
+}

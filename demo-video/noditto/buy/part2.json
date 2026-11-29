@@ -1,0 +1,22 @@
+{
+  "url": "http://localhost:3001/",
+  "brand": "#4f46e5",
+  "storage_state": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json",
+  "hide": ["nextjs-portal", "[data-sonner-toaster]"],
+  "scenes": [
+    {
+      "id": "room",
+      "voice": "Bob says where to post it.",
+      "actions": [
+        {"goto": "/purchases"},
+        {"wait_for": {"text": "1999 Pok\u00e9mon Base Set Charizard"}},
+        {"click": {"text": "1999 Pok\u00e9mon Base Set Charizard"}},
+        {"wait_for": "[aria-label^=\"Sale status: \"]"},
+        {"click": {"role": "button", "name": "Set delivery details"}},
+        {"click": {"role": "button", "name": "Ship the item"}},
+        {"wait_for": {"role": "dialog", "name": "Handover terms"}},
+        {"pause": 1}
+      ]
+    }
+  ]
+}

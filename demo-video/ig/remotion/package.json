@@ -1,0 +1,18 @@
+{
+  "name": "noditto-film",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render:desk": "remotion render src/index.ts desk out/desk_video.mp4 --muted --concurrency=4",
+    "render:phone": "remotion render src/index.ts phone out/phone_video.mp4 --muted --concurrency=4"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.547",
+    "@types/react": "^19.3.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.547",
+    "typescript": "^7.0.2"
+  }
+}

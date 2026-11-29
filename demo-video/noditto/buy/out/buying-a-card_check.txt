@@ -1,0 +1,7 @@
+OK   duration 129.70s (limit 1800 s), 26.6 MB
+OK   video h264 1920x1080 yuv420p 30/1
+OK   audio aac 48000 Hz 2 ch
+OK   loudness -20.0 LUFS (target -20)
+WARN scene intro: the picture does not change (static page? check the sheet)
+WARN scene browse: the picture does not change (static page? check the sheet)
+OK   contact sheets: C:\dev\Marketplace\demo-video\noditto\buy\out\buying-a-card_sheet.png and C:\dev\Marketplace\demo-video\noditto\buy\out\buying-a-card_scenes.png (look at them)

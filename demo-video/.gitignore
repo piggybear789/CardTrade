@@ -1,0 +1,28 @@
+# Film work files: regenerable, and far too big for git.
+# Kept: scripts, sources, the voice-over, music/SFX, still captures and the finished films.
+node_modules/
+**/frames/
+**/scenes/
+**/raw.mp4
+**/stills/
+**/chk/
+**/try_*.mp3
+**/*.f32
+**/*.log
+ig/rec/**/*.png
+ig/rec/phone-probe/
+ig/remotion/public/stills/
+ig/remotion/out/
+ig/comp/out/
+ig/audio/out/*.wav
+ig/audio/out/*.png
+ig/vo/chris/
+ig/vo/take*.mp3
+ig/vo/tests/*.mp3
+!ig/vo/tests/all_four_A-B-C-D.mp3
+ig/capture/o.txt
+ig/capture/e.txt
+noditto/**/out/*.mp4
+!noditto/buy/out/buying-a-card.mp4
+yc/
+voice-test/

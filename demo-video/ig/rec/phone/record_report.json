@@ -1,0 +1,235 @@
+{
+ "scenes": [
+  {
+   "id": "reveal",
+   "planned": 5.535,
+   "actual": 5.53,
+   "action_time": 0.4,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 9
+  },
+  {
+   "id": "buy1",
+   "planned": 1.171,
+   "actual": 1.2,
+   "action_time": 0.83,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 5.1
+  },
+  {
+   "id": "buy2_setup",
+   "planned": 0.1,
+   "actual": 1.03,
+   "action_time": 0.67,
+   "overrun": 0.5666666666666667,
+   "warnings": [],
+   "error": null,
+   "wall_s": 10
+  },
+  {
+   "id": "buy2",
+   "planned": 2.717,
+   "actual": 2.73,
+   "action_time": 1.33,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.1
+  },
+  {
+   "id": "buy3_setup",
+   "planned": 0.1,
+   "actual": 2.37,
+   "action_time": 2,
+   "overrun": 1.9,
+   "warnings": [],
+   "error": null,
+   "wall_s": 7.1
+  },
+  {
+   "id": "buy3",
+   "planned": 2.204,
+   "actual": 2.2,
+   "action_time": 1.8,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 4
+  },
+  {
+   "id": "buy4_setup",
+   "planned": 0.1,
+   "actual": 1.03,
+   "action_time": 0.67,
+   "overrun": 0.5666666666666667,
+   "warnings": [],
+   "error": null,
+   "wall_s": 5.8
+  },
+  {
+   "id": "buy4",
+   "planned": 1.562,
+   "actual": 1.57,
+   "action_time": 0.67,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.5
+  },
+  {
+   "id": "buy5",
+   "planned": 2.417,
+   "actual": 2.43,
+   "action_time": 1.8,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 4
+  },
+  {
+   "id": "buy6",
+   "planned": 1.647,
+   "actual": 1.63,
+   "action_time": 0.67,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.3
+  },
+  {
+   "id": "tr1_setup",
+   "planned": 0.1,
+   "actual": 1.03,
+   "action_time": 0.67,
+   "overrun": 0.5666666666666667,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.1
+  },
+  {
+   "id": "tr1",
+   "planned": 1.959,
+   "actual": 1.97,
+   "action_time": 0.3,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 2
+  },
+  {
+   "id": "tr2",
+   "planned": 4.977,
+   "actual": 4.97,
+   "action_time": 2.47,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 5
+  },
+  {
+   "id": "tr3",
+   "planned": 3.797,
+   "actual": 3.8,
+   "action_time": 0,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 2.7
+  },
+  {
+   "id": "tr4",
+   "planned": 3.445,
+   "actual": 3.43,
+   "action_time": 1.43,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.1
+  },
+  {
+   "id": "d2_setup",
+   "planned": 0.1,
+   "actual": 7.13,
+   "action_time": 6.77,
+   "overrun": 6.666666666666667,
+   "warnings": [],
+   "error": null,
+   "wall_s": 11.1
+  },
+  {
+   "id": "d2",
+   "planned": 2.563,
+   "actual": 3.1,
+   "action_time": 2.73,
+   "overrun": 0.16666666666666666,
+   "warnings": [],
+   "error": null,
+   "wall_s": 2.9
+  },
+  {
+   "id": "d3",
+   "planned": 1.562,
+   "actual": 2.87,
+   "action_time": 2.5,
+   "overrun": 0.9333333333333333,
+   "warnings": [],
+   "error": null,
+   "wall_s": 5.6
+  },
+  {
+   "id": "d5",
+   "planned": 2.948,
+   "actual": 2.93,
+   "action_time": 0,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 2.4
+  },
+  {
+   "id": "d4",
+   "planned": 2.221,
+   "actual": 2.43,
+   "action_time": 2.07,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 7.9
+  },
+  {
+   "id": "refs",
+   "planned": 5.149,
+   "actual": 5.13,
+   "action_time": 2.67,
+   "overrun": 0,
+   "warnings": [],
+   "error": null,
+   "wall_s": 8.4
+  },
+  {
+   "id": "x1_setup",
+   "planned": 0.1,
+   "actual": 1.67,
+   "action_time": 1.33,
+   "overrun": 1.2333333333333334,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6.9
+  },
+  {
+   "id": "x1",
+   "planned": 2.821,
+   "actual": 3.53,
+   "action_time": 3.17,
+   "overrun": 0.3333333333333333,
+   "warnings": [],
+   "error": null,
+   "wall_s": 6
+  }
+ ],
+ "ok": true
+}

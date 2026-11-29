@@ -1,0 +1,433 @@
+{
+ "url": "http://localhost:3001/",
+ "title": "NoDitto",
+ "description": "Browse trading cards for sale or trade. Sellers verify with Stripe Identity, payments stay Stripe, and swaps are backed by collateral from both traders.",
+ "headings": [
+  "H1: Marketplace",
+  "H2: Buy, sell and trade cards with verified collectors",
+  "H2: All listings",
+  "H3: 1993 Magic Unlimited Shivan Dragon PSA 7",
+  "H3: 1909-1911 T206 Ty Cobb (Red Portrait) SGC 3",
+  "H3: 2000 Pokémon Neo Genesis Lugia #9 Holo PSA 8",
+  "H3: 1999 Pokémon Base Set Charizard #4 PSA 8"
+ ],
+ "copy": "NoDitto\nMarketplace\nReferences\nPrivate Deal\nSign in\nGet started\nMarketplace\nSign up to sell\nMARKETPLACE\nBrowse all\nFILTERS\nCategory\nAll\nCondition\nAny\nPrice\nAny\nShowing\nAvailable\nBuy, sell and trade cards with verified collectors\nEvery seller ID-checked by Stripe\nPayment held until you accept the card\nDisputes reviewed by our case team\nAll listings\n4 listings\nRecently listed\nAll\nPokémon\nOne Piece\nYu-Gi-Oh!\nMagic: The Gathering\nRiftbound\nDisney Lorcana\nGundam\nFlesh and Blood\nStar Wars: Unlimited\nDigimon\nDragon Ball Super\nWeiss Schwarz\nCardfight!! Vanguard\nUnion Arena\nSports Cards\nOther TCG\nView 1993 Magic Unlimited Shivan Dragon PSA 7\n1993 Magic Unlimited Shivan Dragon PSA 7\nMagic: The Gathering\n$260 AUD\nBC\nBob Carter\nView 1909-1911 T206 Ty Cobb (Red Portrait) SGC 3\n1909-1911 T206 Ty Cobb (Red Portrait) SGC 3\nSports Cards\n$1,248 AUD\nCD\nCarol Diaz\nView 2000 Pokémon Neo Genesis Lugia #9 Holo PSA 8\n2000 Pokémon Neo Genesis Lugia #9 Holo PSA 8\nPokémon\n$1,248 AUD\nDE\nDave Ellis\nView 1999 Pokémon Base Set Charizard #4 PSA 8\n1999 Pokémon Base Set Charizard #4 PSA 8\nPokémon\n$260 AUD\nAN\nAlice Nguyen",
+ "elements": [
+  {
+   "tag": "a",
+   "text": "NoDitto",
+   "selector": "a[aria-label=\"NoDitto home\"]",
+   "href": "/",
+   "y": 10,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Marketplace",
+   "selector": {
+    "text": "Marketplace"
+   },
+   "href": "/",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "References",
+   "selector": {
+    "text": "References"
+   },
+   "href": "/references",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Private Deal",
+   "selector": {
+    "text": "Private Deal"
+   },
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "input",
+   "type": "search",
+   "text": "Search listings and references",
+   "selector": "input[aria-label=\"Search listings and references\"]",
+   "y": 14,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Help",
+   "selector": "#radix-_R_el6lb_",
+   "y": 12,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Sign in",
+   "selector": {
+    "text": "Sign in"
+   },
+   "href": "/sign-in?redirectTo=%2F",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Get started",
+   "selector": {
+    "text": "Get started"
+   },
+   "href": "/sign-up?redirectTo=%2F",
+   "y": 15,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Sign up to sell",
+   "selector": {
+    "text": "Sign up to sell"
+   },
+   "href": "/sign-up?redirectTo=%2Flistings%2Fnew",
+   "y": 120,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "Browse all",
+   "selector": {
+    "text": "Browse all"
+   },
+   "href": "/",
+   "y": 206,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Category All",
+   "selector": {
+    "text": "Category All"
+   },
+   "y": 281,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Condition Any",
+   "selector": {
+    "text": "Condition Any"
+   },
+   "y": 324,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Price Any",
+   "selector": {
+    "text": "Price Any"
+   },
+   "y": 366,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Showing Available",
+   "selector": {
+    "text": "Showing Available"
+   },
+   "y": 409,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Recently listed",
+   "selector": "button[aria-label=\"Sort listings\"]",
+   "y": 171,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "All",
+   "selector": {
+    "text": "All"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Pokémon",
+   "selector": {
+    "text": "Pokémon"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "One Piece",
+   "selector": {
+    "text": "One Piece"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Yu-Gi-Oh!",
+   "selector": {
+    "text": "Yu-Gi-Oh!"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Magic: The Gathering",
+   "selector": {
+    "text": "Magic: The Gathering"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Riftbound",
+   "selector": {
+    "text": "Riftbound"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Disney Lorcana",
+   "selector": {
+    "text": "Disney Lorcana"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Gundam",
+   "selector": {
+    "text": "Gundam"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Flesh and Blood",
+   "selector": {
+    "text": "Flesh and Blood"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Star Wars: Unlimited",
+   "selector": {
+    "text": "Star Wars: Unlimited"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Digimon",
+   "selector": {
+    "text": "Digimon"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Dragon Ball Super",
+   "selector": {
+    "text": "Dragon Ball Super"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Weiss Schwarz",
+   "selector": {
+    "text": "Weiss Schwarz"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Cardfight!! Vanguard",
+   "selector": {
+    "text": "Cardfight!! Vanguard"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Union Arena",
+   "selector": {
+    "text": "Union Arena"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Sports Cards",
+   "selector": {
+    "text": "Sports Cards"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "Other TCG",
+   "selector": {
+    "text": "Other TCG"
+   },
+   "y": 218,
+   "in_first_screen": true
+  },
+  {
+   "tag": "button",
+   "type": "button",
+   "text": "More categories",
+   "selector": "button[aria-label=\"More categories\"]",
+   "y": 222,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "View 1993 Magic Unlimited Shivan Dragon PSA 7",
+   "selector": null,
+   "href": "/listings/aaaaaaa2-0000-0000-0000-000000000002",
+   "y": 292,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "BC Bob Carter",
+   "selector": {
+    "text": "BC Bob Carter"
+   },
+   "href": "/sellers/22222222-2222-2222-2222-222222222222",
+   "y": 586,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "View 1909-1911 T206 Ty Cobb (Red Portrait) SGC 3",
+   "selector": null,
+   "href": "/listings/bbbbbbb1-0000-0000-0000-000000000001",
+   "y": 292,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "CD Carol Diaz",
+   "selector": {
+    "text": "CD Carol Diaz"
+   },
+   "href": "/sellers/33333333-3333-3333-3333-333333333333",
+   "y": 586,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "View 2000 Pokémon Neo Genesis Lugia #9 Holo PSA 8",
+   "selector": null,
+   "href": "/listings/bbbbbbb2-0000-0000-0000-000000000002",
+   "y": 292,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "DE Dave Ellis",
+   "selector": {
+    "text": "DE Dave Ellis"
+   },
+   "href": "/sellers/44444444-4444-4444-4444-444444444444",
+   "y": 586,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "View 1999 Pokémon Base Set Charizard #4 PSA 8",
+   "selector": null,
+   "href": "/listings/aaaaaaa1-0000-0000-0000-000000000001",
+   "y": 292,
+   "in_first_screen": true
+  },
+  {
+   "tag": "a",
+   "text": "AN Alice Nguyen",
+   "selector": {
+    "text": "AN Alice Nguyen"
+   },
+   "href": "/sellers/11111111-1111-1111-1111-111111111111",
+   "y": 586,
+   "in_first_screen": true
+  }
+ ],
+ "internal_links": [
+  "http://localhost:3001/",
+  "http://localhost:3001/references",
+  "http://localhost:3001/sign-in?redirectTo=%2F",
+  "http://localhost:3001/sign-up?redirectTo=%2F",
+  "http://localhost:3001/sign-up?redirectTo=%2Flistings%2Fnew",
+  "http://localhost:3001/listings/aaaaaaa2-0000-0000-0000-000000000002",
+  "http://localhost:3001/sellers/22222222-2222-2222-2222-222222222222",
+  "http://localhost:3001/listings/bbbbbbb1-0000-0000-0000-000000000001",
+  "http://localhost:3001/sellers/33333333-3333-3333-3333-333333333333",
+  "http://localhost:3001/listings/bbbbbbb2-0000-0000-0000-000000000002",
+  "http://localhost:3001/sellers/44444444-4444-4444-4444-444444444444",
+  "http://localhost:3001/listings/aaaaaaa1-0000-0000-0000-000000000001",
+  "http://localhost:3001/sellers/11111111-1111-1111-1111-111111111111",
+  "http://localhost:3001/?search=1",
+  "http://localhost:3001/sign-in?redirectTo=%2Flistings%2Fnew"
+ ],
+ "page_height": 720,
+ "inner_scroller": true,
+ "robots": {
+  "found": true,
+  "allowed": true,
+  "rule": "allow: /"
+ }
+}

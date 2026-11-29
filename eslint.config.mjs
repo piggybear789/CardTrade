@@ -41,6 +41,8 @@ export default [
       'playwright-report/**',
       'test-results/**',
       'node_modules/**',
+      // marketing film work (its own Remotion project and scripts, not app code)
+      'demo-video/**',
       'next-env.d.ts',
       'supabase/**',
       '.agents/**',

@@ -63,7 +63,5 @@
     ".next-devcheck/types/**/*.ts",
     ".next-devcheck/dev/types/**/*.ts"
   ],
-  "exclude": [
-    "node_modules"
-  ]
+  "exclude": ["node_modules", "demo-video"]
 }

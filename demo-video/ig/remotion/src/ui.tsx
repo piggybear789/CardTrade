@@ -101,8 +101,27 @@ export const AppFrame: React.FC<{ fmt: Fmt; shots: Shot[]; t: number }> = ({ fmt
 };
 
 // ------------------------------------------------------------------ cursor, finger, rings
+// Hand-measured boxes (CSS px of the capture viewport) where the recorded element box is
+// only a label line or a hidden element, so the focus would miss the thing being described.
+const BOX_FIX: Record<Fmt, Record<string, Record<string, number[]>>> = {
+  desk: {
+    inspect: { inspect: [236, 90, 1012, 60] },                 // the Inspect step card at the top
+    meet: { window: [224, 176, 1042, 58] },                    // the whole inspection-window banner
+    trade: { verified: [862, 256, 390, 42] },                  // Dave Ellis, ID verified
+    trade_holds: { onhold: [240, 343, 584, 80], window: [224, 176, 1042, 58] },
+    trade_fraud: { fraud: [239, 617, 585, 26] },               // the whole "fraud by you" row
+    deal_link: { link: [650, 146, 590, 98] },                  // link ready, URL and Copy link
+  },
+  phone: {
+    inspect: { inspect: [16, 58, 358, 64] },                   // the Inspect step strip
+    trade: { verified: [96, 6, 210, 46] },                     // Dave Ellis, ID verified
+    meet: { place: [16, 494, 358, 110], inspect: [16, 112, 358, 48] },
+    trade_holds: { onhold: [16, 268, 358, 72], window: [16, 112, 358, 48] },
+    trade_fraud: { fraud: [10, 600, 370, 28] },
+  },
+};
 function boxOf(fmt: Fmt, img: string, name: string): number[] | null {
-  return MANIFEST[fmt][img]?.boxes?.[name] ?? null;
+  return BOX_FIX[fmt][img]?.[name] ?? MANIFEST[fmt][img]?.boxes?.[name] ?? null;
 }
 const center = (b: number[]) => [b[0] + b[2] / 2, b[1] + b[3] / 2];
 

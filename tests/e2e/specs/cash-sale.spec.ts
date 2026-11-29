@@ -102,9 +102,9 @@ const PRICE_MINOR = 4_500;
 const PAID_TIMEOUT = 360_000;
 const UNPAID_TIMEOUT = 180_000;
 
-/** The 7-day inspection window of a posted sale, and the 24-hour in-person one, in hours. */
+/** The 7-day inspection window of a posted sale, and the 72-hour in-person one, in hours. */
 const POSTED_WINDOW_HOURS = 7 * 24;
-const IN_PERSON_WINDOW_HOURS = 24;
+const IN_PERSON_WINDOW_HOURS = 72;
 
 /** `formatMoney(cents, 'aud')` as the room prints it, e.g. "$55.00 AUD". */
 function aud(cents: number): string {
@@ -866,7 +866,7 @@ async function reserveMeetAndPay(
 pathway(
   {
     id: 'cash-sale.in-person.handover-24h',
-    title: 'Both confirming an in-person handover opens a 24-hour inspection window',
+    title: 'Both confirming an in-person handover opens a 72-hour inspection window',
     area: 'cash-sale',
     kind: 'happy',
     provider: 'stripe',
@@ -899,7 +899,7 @@ pathway(
       await confirmHandover(page);
     });
 
-    await assertState('Both confirmations open a 24-hour inspection window', {
+    await assertState('Both confirmations open a 72-hour inspection window', {
       member: 'buyer',
       db: async () => {
         const sale = await saleRow(saleId);

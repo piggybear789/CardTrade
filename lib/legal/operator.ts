@@ -24,7 +24,7 @@ export const LEGAL = {
   /** Where privacy requests go. Must be a monitored inbox. */
   privacyEmail: 'privacy@noditto.app',
   /** When this version of both documents took effect. */
-  effectiveDate: '27 November 2026',
+  effectiveDate: '30 November 2026',
   /** Flip to true once a lawyer has reviewed both documents. */
   reviewedByCounsel: false,
   /**

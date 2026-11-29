@@ -58,10 +58,11 @@ export const CASH_SALE_INSPECTION_DAYS = 7;
 
 /**
  * The in-person Cash_Sale buyer inspection, in hours (ESC-20). The second handover
- * confirmation opens it instead of completing on the spot. Matches
- * `cardtrade.in_person_inspection_hours()` (0138), pinned by tradeClockAgreement.
+ * confirmation opens it instead of completing on the spot. 72 since 0180 (was 24):
+ * the same as a trade, so a cert number can be checked after the meeting. Matches
+ * `cardtrade.in_person_inspection_hours()` (0180), pinned by tradeClockAgreement.
  */
-export const IN_PERSON_INSPECTION_HOURS = 24;
+export const IN_PERSON_INSPECTION_HOURS = 72;
 
 /**
  * The Seller's window to inspect a delivered RETURN, in hours (ESC-11). Carrier

@@ -169,7 +169,7 @@ export default function TermsPage() {
           confirms delivery, or when the buyer confirms receipt if earlier.
         </li>
         <li>
-          <strong>In person:</strong> the buyer has 24 hours to inspect, starting when both of
+          <strong>In person:</strong> the buyer has 72 hours to inspect, starting when both of
           you confirm the handover.
         </li>
         <li>

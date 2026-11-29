@@ -2067,8 +2067,8 @@ function CashSaleRoom({
         title="Confirm the handover happened?"
         description={
           theirHandoverConfirmed
-            ? `${them.name} has confirmed. Once you confirm, the buyer has 24 hours to raise a problem, then the seller is paid. Only confirm once you have met and swapped.`
-            : 'Only confirm once you have met and swapped. After you both confirm, the buyer has 24 hours to raise a problem before the seller is paid.'
+            ? `${them.name} has confirmed. Once you confirm, the buyer has 72 hours to raise a problem, then the seller is paid. Only confirm once you have met and swapped.`
+            : 'Only confirm once you have met and swapped. After you both confirm, the buyer has 72 hours to raise a problem before the seller is paid.'
         }
         confirmLabel={
           iAmBuyer ? 'We met and I have the item' : 'We met and I handed it over'

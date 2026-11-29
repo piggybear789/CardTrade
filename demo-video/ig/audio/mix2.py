@@ -13,6 +13,7 @@ music2.mp3 is exactly 120 bpm with downbeats at 0.012 + 2n s and a clean stop at
 Writes audio/out/film_mix.wav at -14 LUFS, peaks under -1.5 dBFS.
 """
 import json
+import math
 import re
 import subprocess
 import wave
@@ -79,7 +80,15 @@ def lay(v0, v1, m0, fi=0.004, fo=0.012, loop=None):
     bed[a:b] += seg * env[:, None]
 
 
-lay(0.0, LOGO, 0.012, fi=0.3, fo=0.03)
+# The intro has to reach the groove (16.012) on the logo. A hook longer than 16 s starts
+# with whole 2-bar repeats of the intro's opening (4 s, same bar phase) to make up the time.
+pre = LOGO - 16.0
+if pre > 0:
+    wrap = 4.0 * math.ceil(pre / 4.0)
+    lay(0.0, pre, 0.012 + wrap - pre, fi=0.3, fo=0.03, loop=(4.012, 0.012))
+    lay(pre, LOGO, 0.012, fi=0.03, fo=0.03)
+else:
+    lay(0.0, LOGO, 0.012 - pre, fi=0.3, fo=0.03)
 lay(LOGO, STAMP, 16.012, loop=(86.012, 32.012))
 lay(STAMP, CLOSE + 0.04, 32.012, fo=0.04)
 lay(CLOSE, DUR, 79.012, fi=0.04, fo=0.6)
@@ -125,7 +134,7 @@ def fx(name):
 
 
 CUES = [
-    ('pop', A('hook', 'small', -0.25), 0.3), ('pop', A('hook', 'vouches.', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3),
+    ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches.', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3),
     ('glitch', A('hook', 'disappear.'), 0.5), ('swoosh', LOGO - 0.05, 0.32),
     ('chime', A('sell', 'match', -0.05), 0.3), ('glitch', A('sell', 'through,', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
     ('lock', A('buy', 'held', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),

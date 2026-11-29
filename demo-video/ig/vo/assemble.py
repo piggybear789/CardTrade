@@ -19,13 +19,14 @@ SR = 48000
 
 # Mike (Voice Library), eleven_v4, stability 0.35. One take throughout: splicing takes
 # changes his pitch by up to 25 Hz between paragraphs.
-CHOICE = {p: "take1" for p in ["hook", "reveal", "sell", "buy", "meet", "trade", "deal", "refs", "dispute", "ban", "close"]}
+CHOICE = {p: "take1" for p in ["reveal", "sell", "buy", "meet", "trade", "deal", "refs", "dispute", "ban", "close"]}
+CHOICE["hook"] = "hook1"   # v3 hook (Instagram deals today), recorded alone by make-para.mjs with the script around it as context
 TEMPO = 1.0                       # no time-stretch: it adds artefacts that read as synthetic
 SENTENCE_GAP = 0.40               # pause after . ? ! (only ever lengthened)
 COMMA_GAP = 0.0                   # leave commas as spoken
 # Pauses after specific words (paragraph id, word as written incl. punctuation) -> seconds
 BEATS = {
-    ("hook", "gold."): 0.45, ("hook", "thieves."): 0.75, ("hook", "vouches."): 0.40, ("hook", "photos."): 0.65,
+    ("hook", "gold."): 0.45, ("hook", "thieves."): 0.75, ("hook", "this."): 0.55, ("hook", "vouches."): 0.40, ("hook", "photos."): 0.45, ("hook", "pay."): 0.50,
     ("reveal", "NoDitto."): 0.40,
     ("sell", "Identity."): 0.40, ("sell", "it."): 0.45,
     ("meet", "instead?"): 0.38, ("meet", "deal."): 0.38,
@@ -97,6 +98,102 @@ def fade(n, up=True):
 EDITS = []
 
 
+def cut_paragraph(audio, allw, pi, pid):
+    """Cut paragraph `pi` out of a take and re-time its pauses.
+    Returns (audio clip, [(word, t0, t1)] relative to the clip start)."""
+    pw = [w for w in allw if w["p"] == pi]
+    nxt = [w for w in allw if w["p"] == pi + 1]
+    # Paragraph edges sit in the quietest spot between the last word of one paragraph
+    # and the first of the next, searched a little past both (the alignment drifts).
+    prv = [w for w in allw if w["p"] == pi - 1]
+    if prv:
+        ia, dba = cut_point(audio, prv[-1]["t1"] - 0.12, pw[0]["t0"] + 0.10)
+        a = ia / SR
+        EDITS.append(f"{pid}: starts at {a:.3f} ({dba:.0f} dB)" + ("  NOT SILENT" if dba > QUIET_DB else ""))
+    else:
+        a = max(0.0, pw[0]["t0"] - 0.08)
+    if nxt:
+        ib, dbb = cut_point(audio, pw[-1]["t1"] - 0.12, nxt[0]["t0"] + 0.10)
+        b = ib / SR
+        EDITS.append(f"{pid}: ends at {b:.3f} ({dbb:.0f} dB)" + ("  NOT SILENT" if dbb > QUIET_DB else ""))
+    else:
+        b = min(len(audio) / SR, pw[-1]["t1"] + 0.6)
+    # Re-time every gap between words: open sentence ends and the named beats,
+    # close hesitations inside a phrase and over-long comma pauses. Silence is only
+    # ever removed where the audio really is quiet.
+    cuts = []  # (sample index in take, delta seconds: + insert silence, - remove, word index)
+    for k in range(len(pw) - 1):
+        w = pw[k]["w"]
+        gap = pw[k + 1]["t0"] - pw[k]["t1"]
+        want = BEATS.get((pid, w))
+        if want is None:
+            if w.endswith("...") or w[-1:] in ".?!":
+                want = min(max(gap, SENTENCE_GAP), 0.62)
+            elif w[-1:] in ",;:":
+                want = min(max(gap, 0.10), 0.30)
+            else:
+                want = min(gap, 0.09)
+        delta = want - gap
+        if abs(delta) < 0.03:
+            continue
+        mid, mdb = cut_point(audio, pw[k]["t1"] - 0.08, pw[k + 1]["t0"] + 0.08, 0.012)
+        if not (a * SR < mid < b * SR):
+            continue
+        if delta > 0 and mdb > QUIET_DB:
+            EDITS.append(f"{pid}:{w} gap {gap:.2f} keep (no silence to open, {mdb:.0f} dB)")
+            continue
+        if delta < 0:
+            half = int(-delta * SR / 2)
+            lo, hi = mid - half, mid + half
+            seg = audio[max(lo, 0):hi]
+            rms_db = 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-9) if len(seg) else -99
+            if rms_db > -42:
+                EDITS.append(f"{pid}:{w} gap {gap:.2f} keep (not quiet, {rms_db:.0f} dB)")
+                continue
+            EDITS.append(f"{pid}:{w} gap {gap:.2f} -> {want:.2f}")
+            cuts.append((mid, delta, k))
+        else:
+            EDITS.append(f"{pid}:{w} gap {gap:.2f} -> {want:.2f}")
+            cuts.append((mid, delta, k))
+    pieces, start = [], int(a * SR)
+    shift_after = []  # (word index boundary, cumulative delta)
+    extra_total = 0.0
+    n_f = int(0.006 * SR)
+    for idx, delta, k in cuts:
+        if delta > 0:
+            seg = audio[start:idx].copy()
+            seg[:n_f] *= fade(n_f, True)
+            seg[-n_f:] *= fade(n_f, False)
+            pieces.append(seg)
+            pieces.append(np.zeros(int(delta * SR)))
+            start = idx
+        else:
+            half = int(-delta * SR / 2)
+            seg = audio[start:idx - half].copy()
+            seg[:n_f] *= fade(n_f, True)
+            seg[-n_f:] *= fade(n_f, False)
+            pieces.append(seg)
+            start = idx + half
+        extra_total += delta
+        shift_after.append((k, extra_total))
+    tail = audio[start:int(b * SR)].copy()
+    n = int(0.006 * SR)
+    tail[:n] *= fade(n, True)
+    nt = int(0.012 * SR)
+    tail[-nt:] *= fade(nt, False)
+    pieces.append(tail)
+    para_audio = np.concatenate(pieces)
+    # word times relative to the paragraph clip, before stretching
+    rel = []
+    for k, w in enumerate(pw):
+        sh = 0.0
+        for kk, tot in shift_after:
+            if k > kk:
+                sh = tot
+        rel.append((w["w"], w["t0"] - a + sh, w["t1"] - a + sh))
+    return para_audio, rel
+
+
 def build():
     script = json.loads((HERE.parent / "script.json").read_text(encoding="utf-8"))
     out = [np.zeros(int(LEAD_IN * SR))]
@@ -109,96 +206,7 @@ def build():
         if tk not in takes:
             takes[tk] = (load(HERE / f"{tk}.mp3"), json.loads((HERE / f"{tk}.words.json").read_text()))
         audio, allw = takes[tk]
-        pw = [w for w in allw if w["p"] == pi]
-        nxt = [w for w in allw if w["p"] == pi + 1]
-        # Paragraph edges sit in the quietest spot between the last word of one paragraph
-        # and the first of the next, searched a little past both (the alignment drifts).
-        prv = [w for w in allw if w["p"] == pi - 1]
-        if prv:
-            ia, dba = cut_point(audio, prv[-1]["t1"] - 0.12, pw[0]["t0"] + 0.10)
-            a = ia / SR
-            EDITS.append(f"{pid}: starts at {a:.3f} ({dba:.0f} dB)" + ("  NOT SILENT" if dba > QUIET_DB else ""))
-        else:
-            a = max(0.0, pw[0]["t0"] - 0.08)
-        if nxt:
-            ib, dbb = cut_point(audio, pw[-1]["t1"] - 0.12, nxt[0]["t0"] + 0.10)
-            b = ib / SR
-            EDITS.append(f"{pid}: ends at {b:.3f} ({dbb:.0f} dB)" + ("  NOT SILENT" if dbb > QUIET_DB else ""))
-        else:
-            b = min(len(audio) / SR, pw[-1]["t1"] + 0.6)
-        # Re-time every gap between words: open sentence ends and the named beats,
-        # close hesitations inside a phrase and over-long comma pauses. Silence is only
-        # ever removed where the audio really is quiet.
-        cuts = []  # (sample index in take, delta seconds: + insert silence, - remove, word index)
-        for k in range(len(pw) - 1):
-            w = pw[k]["w"]
-            gap = pw[k + 1]["t0"] - pw[k]["t1"]
-            want = BEATS.get((pid, w))
-            if want is None:
-                if w.endswith("...") or w[-1:] in ".?!":
-                    want = min(max(gap, SENTENCE_GAP), 0.62)
-                elif w[-1:] in ",;:":
-                    want = min(max(gap, 0.10), 0.30)
-                else:
-                    want = min(gap, 0.09)
-            delta = want - gap
-            if abs(delta) < 0.03:
-                continue
-            mid, mdb = cut_point(audio, pw[k]["t1"] - 0.08, pw[k + 1]["t0"] + 0.08, 0.012)
-            if not (a * SR < mid < b * SR):
-                continue
-            if delta > 0 and mdb > QUIET_DB:
-                EDITS.append(f"{pid}:{w} gap {gap:.2f} keep (no silence to open, {mdb:.0f} dB)")
-                continue
-            if delta < 0:
-                half = int(-delta * SR / 2)
-                lo, hi = mid - half, mid + half
-                seg = audio[max(lo, 0):hi]
-                rms_db = 20 * np.log10(np.sqrt(np.mean(seg ** 2)) + 1e-9) if len(seg) else -99
-                if rms_db > -42:
-                    EDITS.append(f"{pid}:{w} gap {gap:.2f} keep (not quiet, {rms_db:.0f} dB)")
-                    continue
-                EDITS.append(f"{pid}:{w} gap {gap:.2f} -> {want:.2f}")
-                cuts.append((mid, delta, k))
-            else:
-                EDITS.append(f"{pid}:{w} gap {gap:.2f} -> {want:.2f}")
-                cuts.append((mid, delta, k))
-        pieces, start = [], int(a * SR)
-        shift_after = []  # (word index boundary, cumulative delta)
-        extra_total = 0.0
-        n_f = int(0.006 * SR)
-        for idx, delta, k in cuts:
-            if delta > 0:
-                seg = audio[start:idx].copy()
-                seg[:n_f] *= fade(n_f, True)
-                seg[-n_f:] *= fade(n_f, False)
-                pieces.append(seg)
-                pieces.append(np.zeros(int(delta * SR)))
-                start = idx
-            else:
-                half = int(-delta * SR / 2)
-                seg = audio[start:idx - half].copy()
-                seg[:n_f] *= fade(n_f, True)
-                seg[-n_f:] *= fade(n_f, False)
-                pieces.append(seg)
-                start = idx + half
-            extra_total += delta
-            shift_after.append((k, extra_total))
-        tail = audio[start:int(b * SR)].copy()
-        n = int(0.006 * SR)
-        tail[:n] *= fade(n, True)
-        nt = int(0.012 * SR)
-        tail[-nt:] *= fade(nt, False)
-        pieces.append(tail)
-        para_audio = np.concatenate(pieces)
-        # word times relative to the paragraph clip, before stretching
-        rel = []
-        for k, w in enumerate(pw):
-            sh = 0.0
-            for kk, tot in shift_after:
-                if k > kk:
-                    sh = tot
-            rel.append((w["w"], w["t0"] - a + sh, w["t1"] - a + sh))
+        para_audio, rel = cut_paragraph(audio, allw, pi, pid)
         para_audio = stretch(para_audio, TEMPO)
         scale = 1 / TEMPO
         for w, t0, t1 in rel:

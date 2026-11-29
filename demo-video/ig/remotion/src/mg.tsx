@@ -41,11 +41,6 @@ const stampStyle = (font: number, color: string): React.CSSProperties => ({
 });
 
 // ------------------------------------------------------------------ hook
-const PHOTOS = [
-  ['#fde68a', '#f59e0b', '\u{1F436}'], ['#fbcfe8', '#ec4899', '\u{1F382}'], ['#bfdbfe', '#3b82f6', '\u{1F3D6}\u{FE0F}'],
-  ['#d9f99d', '#65a30d', '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}'], ['#fed7aa', '#ea580c', '\u{1F35D}'], ['#e9d5ff', '#9333ea', '\u{1F408}'],
-  ['#a7f3d0', '#059669', '\u{1F384}'], ['#fecaca', '#dc2626', '\u{1F697}'], ['#c7d2fe', '#4f46e5', '\u{1F476}'],
-];
 /** Damped swing from `from` to `to`, starting at t0. */
 const swing = (t: number, t0: number, from: number, to: number) => {
   const d = Math.max(0, t - t0);
@@ -58,7 +53,7 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
   const end = shot.to;
   if (t > end + 0.1) return null;
   // ---- 1. gold against a card, on a balance
-  const ph1 = 1 - E.inOut(p(t, C.profile - 0.7, 0.7));
+  const ph1 = 1 - E.inOut(p(t, C.tag - 0.6, 0.6));
   const red = clamp(p(t, C.thieves, 0.8)) * ph1;
   const goldIn = E.out5(p(t, C.gold, 0.8));
   const drop = p(t, C.card, 0.45);
@@ -81,42 +76,62 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
   const panBottom = (desk ? 200 : 250);
   const hl = E.out(p(t, C.head, 0.5));
   const more = E.back(p(t, C.card + 0.9, 0.4));
-  // ---- 2. the scam profile
-  const prIn = E.out5(p(t, C.profile - 0.2, 0.7));
+  // ---- 2. buying on Instagram today: the profile builds piece by piece as it is described,
+  // then each warning sign is brought into focus (the rest of the profile dims).
+  const n = Math.round(t * 30);
   const gone = t >= C.gone;
   const gl = gone ? p(t, C.gone, 0.5) : 0;
-  const n = Math.round(t * 30);
-  const pw = desk ? 760 : 900, phh = desk ? 800 : 858;
-  const px0 = desk ? 210 : (W - pw) / 2, py0 = desk ? 150 : 262;
-  const vh = clamp(p(t, C.vouches, 0.3));
-  const tilesN = 8;
-  const tiles = PHOTOS.slice(0, tilesN).map((ph, i) => {
-    const a = E.back(p(t, C.photos + i * 0.12, 0.4));
-    return <div key={i} style={{ aspectRatio: '1', borderRadius: 6, background: `linear-gradient(135deg, ${ph[0]}, ${ph[1]})`, display: 'grid', placeItems: 'center', fontSize: 56, opacity: clamp(a * 1.4), transform: `scale(${0.85 + 0.15 * a})` }}>{ph[2]}</div>;
+  const fadeEnd = 1 - p(t, end - 0.25, 0.25);
+  const pw = desk ? 780 : 900;
+  const phh = desk ? 520 : 540;
+  const px0 = desk ? 190 : (W - pw) / 2, py0 = desk ? 250 : 330;
+  const tagIn = E.out5(p(t, C.tag, 0.5));
+  const cardIn = E.out5(p(t, C.card0, 0.6));
+  const part = (t0: number) => { const a = E.out5(p(t, t0, 0.45)); return { opacity: a, transform: `translateY(${(1 - a) * 18}px)` }; };
+  // what is in focus: 'hl' the vouch highlights, 'fam' the family highlights
+  const focus = (k: 'hl' | 'fam') => {
+    const [t0, t1] = k === 'hl' ? [C.vouches, C.photos] : [C.photos, C.pay];
+    return Math.min(E.out(p(t, t0, 0.35)), 1 - E.out(p(t, t1 - 0.1, 0.35)));
+  };
+  const fHl = focus('hl'), fFam = focus('fam');
+  const dimAll = Math.max(fHl, fFam);
+  const dimOf = (own: number) => 1 - 0.7 * Math.max(0, dimAll - own);
+  const HL: [string, string, number, boolean][] = [
+    ['Vouches', '\u2705', 0, false], ['Vouches 2', '\u2705', 0.12, false], ['Legit', '\u{1F4AF}', 0.24, false],
+    ['Family', '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}', 0, true], ['Dog', '\u{1F436}', 0.12, true],
+  ];
+  const hlEl = HL.map(([label, emo, dly, fam]) => {
+    const c0 = (fam ? C.photos : C.vouches) + dly;
+    const a = E.back(p(t, c0, 0.4));
+    const on = fam ? fFam : fHl;
+    return (
+      <div key={label} style={{ textAlign: 'center', fontSize: 19, fontWeight: 600, opacity: clamp(a * 1.5) * dimOf(on), transform: `scale(${(0.6 + 0.4 * a) * (1 + 0.06 * on)})` }}>
+        <div style={{ width: 92, height: 92, borderRadius: '50%', border: `4px solid ${on > 0.01 && !gone ? `rgba(251,146,60,${on})` : '#2a2a37'}`, display: 'grid', placeItems: 'center', fontSize: 40, background: '#1a1a24', boxShadow: on > 0.01 ? `0 0 ${30 * on}px rgba(251,146,60,.45)` : undefined }}>{emo}</div>
+        <div style={{ marginTop: 8 }}>{label}</div>
+      </div>
+    );
   });
-  const banIn = E.out5(p(t, C.profile - 0.3, 0.6));
   const flags: [number, string, string][] = [
     [C.vouches, 'Tons of vouches', 'Screenshots anyone can fake'],
     [C.photos, 'Random family photos', 'Looks real, proves nothing'],
-    [C.then, 'Then it vanishes', 'Takes the money, then goes quiet'],
+    [C.pay, 'You pay up front', 'Straight to their bank. No way back.'],
   ];
-  const fW = desk ? 700 : 900, fH = desk ? 118 : 62, fGap = desk ? 22 : 6;
-  const fx = desk ? 1010 : px0, fy = desk ? 250 : 1136;
+  const fW = desk ? 720 : 900, fH = desk ? 118 : 104, fGap = desk ? 22 : 16;
+  const fx = desk ? 1010 : px0, fy = desk ? 250 + (phh - (4 * fH + 3 * fGap)) / 2 : py0 + phh + 40;
   const flagEl = (i: number, c: number, ti: string, sub: string, bad: boolean) => {
     const a = E.out5(p(t, c, 0.5));
     const col = bad ? '#f87171' : '#fb923c';
     return (
-      <div key={i} style={{ position: 'absolute', left: fx, top: fy + i * (fH + fGap), width: fW, height: fH, display: 'flex', alignItems: 'center', gap: desk ? 24 : 16, padding: desk ? '0 28px' : '0 18px', borderRadius: 20, background: bad ? 'rgba(127,29,29,.55)' : 'rgba(30,20,20,.88)', border: `2px solid ${col}`, opacity: a * fadeEnd, transform: `translateX(${(1 - a) * (desk ? 60 : 0)}px) translateY(${(1 - a) * (desk ? 0 : 24)}px)`, boxShadow: `0 20px 50px rgba(0,0,0,.45), 0 0 30px ${col}33` }}>
+      <div key={i} style={{ position: 'absolute', left: fx, top: fy + i * (fH + fGap), width: fW, height: fH, display: 'flex', alignItems: 'center', gap: 24, padding: '0 28px', borderRadius: 20, background: bad ? 'rgba(127,29,29,.55)' : 'rgba(30,20,20,.88)', border: `2px solid ${col}`, opacity: a * fadeEnd, transform: `translateX(${(1 - a) * (desk ? 60 : 0)}px) translateY(${(1 - a) * (desk ? 0 : 24)}px)`, boxShadow: `0 20px 50px rgba(0,0,0,.45), 0 0 30px ${col}33` }}>
         <div style={{ flex: 'none', width: fH * 0.5, height: fH * 0.5, borderRadius: '50%', background: col, color: '#1a0505', display: 'grid', placeItems: 'center', fontWeight: 700, fontSize: fH * 0.3 }}>{bad ? '!' : i + 1}</div>
         <div>
-          <div style={{ fontSize: desk ? 36 : 28, fontWeight: 700, lineHeight: 1.1 }}>{ti}</div>
-          <div style={{ ...muted, fontSize: desk ? 25 : 20, marginTop: 0 }}>{sub}</div>
+          <div style={{ fontSize: desk ? 36 : 36, fontWeight: 700, lineHeight: 1.1 }}>{ti}</div>
+          <div style={{ ...muted, fontSize: desk ? 25 : 26, marginTop: 2 }}>{sub}</div>
         </div>
       </div>
     );
   };
   const ac = E.out(p(t, C.gone + 0.15, 0.4));
-  const fadeEnd = 1 - p(t, end - 0.25, 0.25);
   return (
     <div style={{ position: 'absolute', inset: 0 }}>
       <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 55%, rgba(220,38,38,.28), rgba(220,38,38,0) 65%)', opacity: red }} />
@@ -146,49 +161,41 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
           </div>
         </div>
       )}
-      {t >= C.profile - 0.3 && (
+      {t >= C.tag - 0.1 && (
         <>
-          <div style={{ position: 'absolute', left: px0, top: desk ? 46 : 190, width: pw, display: 'flex', justifyContent: 'center', opacity: banIn * fadeEnd }}>
-            <div style={{ background: '#b91c1c', borderRadius: 999, padding: desk ? '10px 30px' : '12px 32px', fontSize: desk ? 30 : 32, fontWeight: 700, letterSpacing: '.1em', boxShadow: '0 10px 40px rgba(220,38,38,.5)', whiteSpace: 'nowrap' }}>WHAT A SCAM LOOKS LIKE</div>
+          <div style={{ position: 'absolute', left: desk ? 0 : 0, right: 0, top: desk ? 120 : 200, display: 'flex', justifyContent: 'center', opacity: tagIn * fadeEnd, transform: `translateY(${(1 - tagIn) * 14}px)` }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 14, background: 'linear-gradient(90deg,#f58529,#dd2a7b 50%,#8134af)', borderRadius: 999, padding: desk ? '10px 30px 10px 14px' : '12px 32px 12px 16px', fontSize: desk ? 30 : 32, fontWeight: 700, letterSpacing: '.08em', boxShadow: '0 10px 40px rgba(221,42,123,.45)', whiteSpace: 'nowrap' }}>
+              <svg width={desk ? 34 : 38} height={desk ? 34 : 38} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none" /></svg>
+              BUYING A CARD ON INSTAGRAM TODAY
+            </div>
           </div>
-          <div style={{ position: 'absolute', left: px0, top: py0, width: pw, height: phh, opacity: prIn * (gone ? 1 - 0.55 * gl : 1) * fadeEnd,
-            transform: `translateY(${(1 - prIn) * 60}px) translateX(${gone && gl < 1 ? (rnd(n) - 0.5) * 22 * (1 - gl) : 0}px)`,
+          <div style={{ position: 'absolute', left: px0, top: py0, width: pw, height: phh - 150 * (1 - E.out5(p(t, C.vouches - 0.25, 0.5))), opacity: cardIn * (gone ? 1 - 0.55 * gl : 1) * fadeEnd,
+            transform: `translateY(${(1 - cardIn) * 50}px) translateX(${gone && gl < 1 ? (rnd(n) - 0.5) * 22 * (1 - gl) : 0}px)`,
             filter: gone ? `grayscale(${gl}) brightness(${1 - 0.3 * gl})` : undefined }}>
-            <div style={{ ...card, inset: 0, position: 'absolute', background: '#0f0f14', padding: 34, overflow: 'hidden', border: `2px solid ${gone ? '#2a2a37' : '#7f1d1d'}` }}>
-              <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
-                <div style={{ width: 124, height: 124, borderRadius: '50%', padding: 5, background: 'linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)' }}>
+            <div style={{ ...card, inset: 0, position: 'absolute', background: '#0f0f14', padding: 34, overflow: 'hidden', border: '2px solid #2a2a37' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 30, opacity: dimOf(0) }}>
+                <div style={{ width: 124, height: 124, borderRadius: '50%', padding: 5, background: 'linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)', ...part(C.card0 + 0.1) }}>
                   <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'linear-gradient(135deg,#334155,#0f172a)', border: '4px solid #0f0f14', display: 'grid', placeItems: 'center', fontSize: 50 }}>{'\u{1F0CF}'}</div>
                 </div>
                 <div style={{ flex: 1 }}>
-                  <div style={{ fontSize: 36, fontWeight: 700 }}>grail.vault.au</div>
-                  <div style={{ display: 'flex', gap: 28, marginTop: 12, fontSize: 24 }}>
+                  <div style={{ fontSize: 36, fontWeight: 700, ...part(C.name) }}>grail.vault.au</div>
+                  <div style={{ display: 'flex', gap: 28, marginTop: 12, fontSize: 24, ...part(C.name + 0.25) }}>
                     {[['38', 'posts'], ['412', 'followers'], ['19', 'following']].map(([a, b]) => <div key={b}><b>{a}</b> <span style={muted}>{b}</span></div>)}
                   </div>
                 </div>
               </div>
-              <div style={{ marginTop: 20, fontSize: 24, lineHeight: 1.4 }}>
+              <div style={{ marginTop: 20, fontSize: 24, lineHeight: 1.4, transform: part(C.bio).transform, opacity: part(C.bio).opacity * dimOf(0) }}>
                 <b>Grail Vault</b><br />Slabs &amp; sealed {'\u{1F525}'} Fast postage<br />Vouches in highlights {'\u{1F447}'}
               </div>
-              <div style={{ display: 'flex', gap: 26, marginTop: 22 }}>
-                {['Vouches', 'Vouches 2', 'Legit', 'Sold'].map((h, i) => {
-                  const pulse = vh * (1 + 0.08 * Math.sin((t - C.vouches) * 6 + i));
-                  return (
-                    <div key={h} style={{ textAlign: 'center', fontSize: 19, fontWeight: 600 }}>
-                      <div style={{ width: 92, height: 92, borderRadius: '50%', border: `4px solid ${vh > 0 && !gone ? `rgba(248,113,113,${vh})` : '#2a2a37'}`, display: 'grid', placeItems: 'center', fontSize: 38, transform: `scale(${vh ? pulse : 1})`, background: '#1a1a24' }}>{i < 2 ? '\u2705' : i === 2 ? '\u{1F4AF}' : '\u{1F4E6}'}</div>
-                      <div style={{ marginTop: 8 }}>{h}</div>
-                    </div>
-                  );
-                })}
-              </div>
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: 5, marginTop: 24 }}>{tiles}</div>
+              <div style={{ display: 'flex', gap: 26, marginTop: 24 }}>{hlEl}</div>
             </div>
           </div>
           {flags.map(([c, ti, sub], i) => flagEl(i, c, ti, sub, false))}
-          {flagEl(3, C.gone + 0.35, 'You paid. Nothing arrives.', 'No card, no refund, no one to ask', true)}
+          {flagEl(3, C.gone + 0.35, 'Then they disappear', 'No card, no refund, no one to ask', true)}
         </>
       )}
       {gone && (
-        <div style={{ position: 'absolute', left: px0, top: py0 + phh * 0.34, width: pw, display: 'grid', placeItems: 'center', opacity: ac * fadeEnd, transform: `rotate(-8deg) scale(${1.25 - 0.25 * ac})` }}>
+        <div style={{ position: 'absolute', left: px0, top: py0 + phh * 0.42, width: pw, display: 'grid', placeItems: 'center', opacity: ac * fadeEnd, transform: `rotate(-8deg) scale(${1.25 - 0.25 * ac})` }}>
           <div style={{ ...stampStyle(desk ? 66 : 64, '#ef4444'), background: 'rgba(15,5,5,.82)' }}>ACCOUNT DELETED</div>
         </div>
       )}

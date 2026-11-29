@@ -136,27 +136,36 @@ const Overlays: React.FC<{ fmt: Fmt; shot: UiShot; t: number; k: number; cur: nu
   const els: React.ReactNode[] = [];
   const beat = shot.beats[cur];
   const beatEnd = cur + 1 < shot.beats.length ? shot.beats[cur + 1].at : shot.to;
-  // rings: only on the beat that owns them, and only once that still is fully on screen
+  // Focus: everything but the box dims, the box itself lifts a little off the page, and a
+  // plain label names it. Only on the beat that owns it, once that still is fully on screen.
   (beat.rings || []).forEach((r, i) => {
     const bx = boxOf(fmt, beat.img, r.box);
     if (!bx) return;
     const t0 = Math.max(r.at, beat.at + 0.4);
     const t1 = Math.min(r.until ?? beatEnd, beatEnd) - 0.05;
     if (t < t0 || t > t1) return;
-    const a = E.back(p(t, t0, 0.35));
-    const o = Math.min(p(t, t0, 0.18), 1 - p(t, t1 - 0.2, 0.2));
-    const pad = 7;
+    const a = E.out(p(t, t0, 0.4));
+    const o = Math.min(E.out(p(t, t0, 0.35)), 1 - E.inOut(p(t, t1 - 0.3, 0.3)));
+    const pad = 10;
     const x = bx[0] * k - pad, y = bx[1] * k - pad, w = bx[2] * k + pad * 2, h = bx[3] * k + pad * 2;
-    const f = fmt === 'desk' ? 22 : 24;
-    const labelH = f * 1.25 + 20;
+    const f = fmt === 'desk' ? 24 : 26;
+    const labelH = f * 1.25 + 24;
     const lines = fmt === 'phone' && r.label.length > 30 ? 2 : 1;
     const lh = lines === 2 ? labelH + f * 1.25 : labelH;
-    const above = r.place === 'below' ? false : r.place === 'above' ? true : y - lh - 12 > 8;
-    const ly = above ? y - lh - 12 : Math.min(L.screen.h - lh - 10, y + h + 12);
+    const above = r.place === 'below' ? false : r.place === 'above' ? true : y - lh - 14 > 8;
+    const ly = above ? y - lh - 14 : Math.min(L.screen.h - lh - 10, y + h + 14);
+    const lift = 1 + 0.025 * a;
+    const labelW = Math.min(L.screen.w - 36, fmt === 'desk' ? 760 : 500);
     els.push(
-      <div key={`r${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 12, border: '3px solid #6366f1', boxShadow: '0 0 0 4px rgba(99,102,241,.22), 0 0 32px rgba(99,102,241,.45)', opacity: o, transform: `scale(${1.06 - 0.06 * a})` }} />,
-      <div key={`l${i}`} style={{ position: 'absolute', left: 0, right: 0, top: ly, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - a) * (above ? 8 : -8)}px)` }}>
-        <div style={{ maxWidth: L.screen.w - 36, background: '#4f46e5', color: '#fff', borderRadius: 999, padding: '10px 20px', font: `700 ${f}px/1.25 Inter`, letterSpacing: '-0.01em', textAlign: 'center', boxShadow: '0 10px 30px rgba(49,46,129,.45)' }}>{r.label}</div>
+      // the dim: a huge spread shadow around the box leaves only the box clear
+      <div key={`d${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 14, boxShadow: `0 0 0 4000px rgba(9,9,16,${0.62 * o})` }} />,
+      // the lift: the same still, cropped to the box, a touch larger and casting a shadow
+      <div key={`f${i}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 14, overflow: 'hidden', opacity: o, transform: `scale(${lift})`, boxShadow: `0 ${18 * a}px ${48 * a}px rgba(0,0,0,.5)`, background: '#fff' }}>
+        <Img src={staticFile(`stills/${fmt}/${beat.img}.png`)} style={{ position: 'absolute', left: -x, top: -y, width: L.screen.w, height: L.screen.h }} />
+      </div>,
+      // the label is centred on the box, kept inside the screen
+      <div key={`l${i}`} style={{ position: 'absolute', left: clamp(x + w / 2 - labelW / 2, 18, L.screen.w - labelW - 18), width: labelW, top: ly, display: 'flex', justifyContent: 'center', opacity: o, transform: `translateY(${(1 - a) * (above ? 10 : -10)}px)` }}>
+        <div style={{ maxWidth: labelW, background: '#fff', color: '#0f0f14', borderRadius: 14, padding: '12px 22px', font: `700 ${f}px/1.25 Inter`, letterSpacing: '-0.01em', textAlign: 'center', boxShadow: '0 12px 34px rgba(0,0,0,.4)' }}>{r.label}</div>
       </div>,
     );
   });

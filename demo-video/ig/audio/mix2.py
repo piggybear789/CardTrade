@@ -57,41 +57,16 @@ vo *= 10 ** ((-16.0 - lufs(vo)) / 20)
 LOGO = A('reveal', "That's", -0.5)
 STAMP = A('ban', 'banned.')
 CLOSE = A('close', 'Buy,', -0.45)
-music = load(HERE / 'music2.mp3')
+# v6: a new ambient bed (ambient1.mp3, make-ambient.mjs), played straight through. It is
+# quiet under the hook, opens up around the logo and peaks under the ban; no cuts needed.
+music = load(HERE / 'ambient1.mp3')
 bed = np.zeros((N, 2))
-
-
-def lay(v0, v1, m0, fi=0.004, fo=0.012, loop=None):
-    a, b = at(v0), min(N, at(v1))
-    n = b - a
-    if loop:  # (end, back): play m0..end, then back..end repeatedly
-        end, back = loop
-        parts, need, pos = [], n, m0
-        while need > 0:
-            take = min(need, at(end) - at(pos))
-            parts.append(music[at(pos):at(pos) + take]); need -= take; pos = back
-        seg = np.concatenate(parts)
-    else:
-        seg = music[at(m0):at(m0) + n]
-    seg = np.pad(seg, ((0, n - len(seg)), (0, 0)))
-    env = np.ones(n)
-    k = at(fi); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
-    k = at(fo); env[n - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
-    bed[a:b] += seg * env[:, None]
-
-
-# The intro has to reach the groove (16.012) on the logo. A hook longer than 16 s starts
-# with whole 2-bar repeats of the intro's opening (4 s, same bar phase) to make up the time.
-pre = LOGO - 16.0
-if pre > 0:
-    wrap = 4.0 * math.ceil(pre / 4.0)
-    lay(0.0, pre, 0.012 + wrap - pre, fi=0.3, fo=0.03, loop=(4.012, 0.012))
-    lay(pre, LOGO, 0.012, fi=0.03, fo=0.03)
-else:
-    lay(0.0, LOGO, 0.012 - pre, fi=0.3, fo=0.03)
-lay(LOGO, STAMP, 16.012, loop=(86.012, 32.012))
-lay(STAMP, CLOSE + 0.04, 32.012, fo=0.04)
-lay(CLOSE, DUR, 79.012, fi=0.04, fo=0.6)
+seg = music[:N]
+seg = np.pad(seg, ((0, N - len(seg)), (0, 0)))
+env = np.ones(N)
+k = at(0.3); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+k = at(2.5); env[N - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+bed += seg * env[:, None]
 # the sweep before the stamp
 s0, s1 = at(STAMP - 2.4), at(STAMP)
 zi = None
@@ -134,10 +109,10 @@ def fx(name):
 
 
 CUES = [
-    ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches.', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3), ('stamp', A('hook', 'fake.', -0.05), 0.5),
+    ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3), ('stamp', A('hook', 'fake,', -0.05), 0.5),
     ('glitch', A('hook', 'disappear.'), 0.5), ('swoosh', LOGO - 0.05, 0.32),
-    ('chime', A('sell', 'match', -0.05), 0.3), ('glitch', A('sell', 'through,', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
-    ('lock', A('buy', 'held', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),
+    ('chime', A('sell', 'matches.', -0.05), 0.3), ('glitch', A('sell', 'through.', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
+    ('lock', A('buy', 'money', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),
     ('pop', A('deal', 'Already', 0.1), 0.3), ('send', A('deal', 'Instagram?', 0.15), 0.36),
     ('chime', A('dispute', 'money', -0.15), 0.32),
     ('riser', STAMP - 2.2, 0.38), ('impact', STAMP, 0.9), ('stamp', STAMP, 0.75), ('stamp', A('ban', 'For'), 0.45),

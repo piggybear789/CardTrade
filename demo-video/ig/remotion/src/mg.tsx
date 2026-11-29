@@ -92,7 +92,7 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
   const famIn = E.inOut(p(t, C.photos, 0.45));
   const dmIn = E.out5(p(t, C.pay - 0.1, 0.45));
   const slabIn = E.back(p(t, C.fake, 0.5));
-  const goneIn = E.inOut(p(t, C.gone, 0.5));
+  const goneIn = E.inOut(p(t, C.gone, 0.5)) * (1 - E.inOut(p(t, C.fake - 0.15, 0.45)));
   const shake = t >= C.vanish && t < C.vanish + 0.45 ? (rnd(n) - 0.5) * 20 * (1 - p(t, C.vanish, 0.45)) : 0;
   const HL: [string, string][] = [['Vouches', '\u2705'], ['Vouches 2', '\u2705'], ['Legit', '\u{1F4AF}'], ['Family', '\u{1F3D6}\uFE0F'], ['Dog', '\u{1F436}']];
   const hlCx = (i: number) => 28 + i * 112 + 42, hlCy = 450;

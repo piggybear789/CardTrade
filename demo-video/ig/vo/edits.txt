@@ -1,94 +1,112 @@
-hook: ends at 13.411 (-91 dB)
-hook:now gap 0.12 keep (not quiet, -23 dB)
-hook:worth gap 0.16 keep (not quiet, -23 dB)
-hook:than gap 0.16 keep (not quiet, -36 dB)
-hook:gold. gap 0.04 -> 0.45
-hook:that's gap 0.12 keep (not quiet, -28 dB)
-hook:made gap 0.16 keep (not quiet, -18 dB)
-hook:this gap 0.16 keep (not quiet, -30 dB)
-hook:thieves. gap 0.40 -> 0.75
-hook:that gap 0.16 keep (not quiet, -41 dB)
-hook:vouches. gap 0.20 -> 0.40
-hook:photos. gap 0.20 -> 0.65
-hook:Then gap 0.24 keep (not quiet, -39 dB)
-reveal: starts at 13.411 (-91 dB)
-reveal: ends at 20.100 (-91 dB)
-reveal:built gap 0.16 keep (not quiet, -27 dB)
-reveal:NoDitto. gap 0.16 -> 0.40
-reveal:A gap 0.16 keep (not quiet, -22 dB)
-reveal:marketplace gap 0.16 keep (not quiet, -33 dB)
+hook: ends at 23.381 (-90 dB)
+hook:when gap 0.16 keep (not quiet, -26 dB)
+hook:than gap 0.16 keep (not quiet, -35 dB)
+hook:gram? gap 0.08 -> 0.45
+hook:The gap 0.12 keep (not quiet, -35 dB)
+hook:bad gap 0.20 keep (not quiet, -24 dB)
+hook:out. gap 0.12 -> 0.85
+hook:profile gap 0.12 keep (not quiet, -35 dB)
+hook:this. gap 0.20 -> 0.55
+hook:vouches gap 0.16 keep (not quiet, -25 dB)
+hook:can gap 0.16 keep (not quiet, -35 dB)
+hook:check. gap 0.16 -> 0.40
+hook:photos. gap 0.04 -> 0.40
+hook:they gap 0.24 keep (not quiet, -26 dB)
+hook:card. gap 0.08 -> 0.70
+hook:pay. gap 0.28 -> 0.60
+hook:disappear. gap 0.08 -> 0.45
+hook:times, gap 0.04 -> 0.10
+hook:fake, gap 0.04 -> 0.10
+reveal: starts at 23.381 (-90 dB)
+reveal: ends at 30.053 (-91 dB)
+reveal:we gap 0.12 keep (not quiet, -26 dB)
+reveal:NoDitto. gap 0.04 -> 0.40
 reveal:the gap 0.16 keep (not quiet, -22 dB)
-sell: starts at 20.100 (-91 dB)
-sell: ends at 32.414 (-91 dB)
-sell:Before gap 0.12 keep (not quiet, -24 dB)
-sell:sell, gap 0.04 -> 0.10
+sell: starts at 30.053 (-91 dB)
+sell: ends at 42.340 (-91 dB)
 sell:Identity. gap 0.04 -> 0.40
-sell:to gap 0.12 -> 0.09
-sell:it. gap 0.12 -> 0.45
-sell:get gap 0.16 keep (not quiet, -39 dB)
-sell:neither gap 0.12 keep (not quiet, -28 dB)
-buy: starts at 32.414 (-91 dB)
-buy: ends at 43.864 (-91 dB)
-buy:buys, gap 0.04 -> 0.10
+sell:It gap 0.12 -> 0.09
+sell:minute. gap 0.04 -> 0.35
+sell:that gap 0.24 keep (not quiet, -23 dB)
+sell:matches. gap 0.24 -> 0.45
+sell:through. gap 0.12 -> 0.30
+sell:we've gap 0.16 keep (not quiet, -26 dB)
+buy: starts at 42.340 (-91 dB)
+buy: ends at 56.905 (-91 dB)
+buy:money gap 0.20 keep (not quiet, -27 dB)
+buy:the gap 0.16 keep (not quiet, -30 dB)
 buy:seller. gap 0.04 -> 0.40
-buy:seller gap 0.16 keep (not quiet, -35 dB)
-buy:tracking. gap 0.04 -> 0.40
-buy:the gap 0.16 keep (not quiet, -40 dB)
-buy:you're gap 0.16 keep (not quiet, -28 dB)
-meet: starts at 43.864 (-91 dB)
-meet: ends at 50.188 (-91 dB)
+buy:seller gap 0.16 keep (not quiet, -33 dB)
+buy:tracking. gap 0.16 -> 0.35
+buy:card, gap 0.04 -> 0.10
+buy:you're gap 0.20 keep (not quiet, -25 dB)
+buy:week gap 0.12 -> 0.09
+buy:out. gap 0.12 -> 0.40
+buy:And gap 0.16 -> 0.09
+buy:they gap 0.16 keep (not quiet, -41 dB)
+buy:their gap 0.16 keep (not quiet, -27 dB)
+buy:full gap 0.16 keep (not quiet, -24 dB)
+meet: starts at 56.905 (-91 dB)
+meet: ends at 64.053 (-87 dB)
 meet:up gap 0.24 keep (not quiet, -18 dB)
-meet:instead? gap 0.08 -> 0.38
-meet:deal. gap 0.08 -> 0.38
+meet:instead? gap 0.16 -> 0.38
+meet:deal. gap 0.16 -> 0.38
+meet:the gap 0.16 keep (not quiet, -19 dB)
 meet:handover, gap 0.04 -> 0.10
-trade: starts at 50.188 (-91 dB)
-trade: ends at 69.069 (-90 dB)
-trade:safely. gap 0.04 -> 0.42
-trade:a gap 0.20 keep (not quiet, -21 dB)
+trade: starts at 64.053 (-87 dB)
+trade: ends at 83.822 (-91 dB)
+trade:safely. gap 0.08 -> 0.42
 trade:ID-verified. gap 0.16 -> 0.42
-trade:a gap 0.20 keep (not quiet, -26 dB)
-trade:check-in. gap 0.04 -> 0.55
-trade:an gap 0.28 keep (not quiet, -19 dB)
-trade:the gap 0.16 keep (not quiet, -25 dB)
+trade:a gap 0.12 keep (not quiet, -41 dB)
+trade:a gap 0.20 keep (not quiet, -24 dB)
+trade:at gap 0.12 -> 0.09
+trade:check-in. gap 0.08 -> 0.55
+trade:The gap 0.16 keep (not quiet, -30 dB)
+trade:an gap 0.24 keep (not quiet, -19 dB)
+trade:inspection gap 0.16 keep (not quiet, -31 dB)
 trade:handover. gap 0.08 -> 0.45
-trade:they gap 0.16 keep (not quiet, -21 dB)
-trade:fake, gap 0.04 -> 0.10
-deal: starts at 69.069 (-90 dB)
-deal: ends at 78.420 (-91 dB)
-deal:Instagram? gap 0.20 -> 0.42
-deal:price, gap 0.04 -> 0.10
-deal:the gap 0.12 keep (not quiet, -30 dB)
-deal:link. gap 0.32 -> 0.40
-deal:protection, gap 0.04 -> 0.10
-deal:card gap 0.16 keep (not quiet, -25 dB)
-refs: starts at 78.420 (-91 dB)
-refs: ends at 83.093 (-91 dB)
-refs:And gap 0.16 keep (not quiet, -26 dB)
-refs:with gap 0.16 keep (not quiet, -31 dB)
-refs:see gap 0.12 -> 0.09
-dispute: starts at 83.093 (-91 dB)
-dispute: ends at 88.660 (-91 dB)
-dispute:back gap 0.16 keep (not quiet, -37 dB)
-dispute:money gap 0.12 -> 0.09
-ban: starts at 88.660 (-91 dB)
-ban: ends at 101.027 (-89 dB)
-ban:you gap 0.12 keep (not quiet, -37 dB)
-ban:do. gap 0.20 -> 0.50
+trade:can gap 0.12 keep (not quiet, -41 dB)
+trade:your gap 0.20 keep (not quiet, -32 dB)
+deal: starts at 83.822 (-91 dB)
+deal: ends at 93.501 (-91 dB)
+deal:a gap 0.16 keep (not quiet, -21 dB)
+deal:Instagram? gap 0.08 -> 0.55
+deal:deal, gap 0.08 -> 0.30
+deal:your gap 0.20 keep (not quiet, -34 dB)
+deal:price, gap 0.08 -> 0.30
+deal:link. gap 0.04 -> 0.50
+deal:market, gap 0.04 -> 0.10
+deal:and gap 0.12 -> 0.09
+refs: starts at 93.501 (-91 dB)
+refs: ends at 98.421 (-91 dB)
+refs:deal gap 0.12 keep (not quiet, -37 dB)
+refs:with gap 0.16 keep (not quiet, -28 dB)
+refs:anyone, gap 0.04 -> 0.10
+refs:can gap 0.16 keep (not quiet, -15 dB)
+refs:what gap 0.12 keep (not quiet, -39 dB)
+refs:said gap 0.16 keep (not quiet, -20 dB)
+dispute: starts at 98.421 (-91 dB)
+dispute: ends at 104.252 (-91 dB)
+dispute:card gap 0.12 keep (not quiet, -32 dB)
+dispute:goes gap 0.12 keep (not quiet, -28 dB)
+dispute:back gap 0.16 keep (not quiet, -42 dB)
+dispute:first. gap 0.08 -> 0.40
+dispute:Then gap 0.24 keep (not quiet, -35 dB)
+ban: starts at 104.252 (-91 dB)
+ban: ends at 118.413 (-91 dB)
+ban:you gap 0.12 keep (not quiet, -36 dB)
+ban:do. gap 0.12 -> 0.50
+ban:So gap 0.24 keep (not quiet, -36 dB)
 ban:banned. gap 0.08 -> 0.50
-ban:For gap 0.16 keep (not quiet, -30 dB)
-ban:good. gap 0.08 -> 0.75
-ban:of gap 0.12 keep (not quiet, -28 dB)
-ban:ID gap 0.12 -> 0.09
-ban:happened. gap 0.03 -> 0.50
-ban:new gap 0.20 keep (not quiet, -26 dB)
-ban:and gap 0.12 keep (not quiet, -38 dB)
-ban:start gap 0.16 keep (not quiet, -29 dB)
-close: starts at 101.027 (-89 dB)
-close:and gap 0.16 keep (not quiet, -24 dB)
-close:swap gap 0.16 keep (not quiet, -36 dB)
-close:with gap 0.16 keep (not quiet, -39 dB)
-close:you've gap 0.16 keep (not quiet, -22 dB)
-close:never gap 0.20 -> 0.09
-close:without gap 0.12 -> 0.09
-close:sweat. gap 0.08 -> 0.60
-close:dot gap 0.16 keep (not quiet, -34 dB)
+ban:For gap 0.16 keep (not quiet, -32 dB)
+ban:good. gap 0.40 -> 0.75
+ban:that, gap 0.04 -> 0.10
+ban:by gap 0.12 keep (not quiet, -41 dB)
+ban:and gap 0.16 -> 0.09
+ban:happened. gap 0.12 -> 0.50
+ban:new gap 0.20 keep (not quiet, -35 dB)
+ban:start gap 0.20 keep (not quiet, -24 dB)
+close: starts at 118.413 (-91 dB)
+close:sell, gap 0.04 keep (no silence to open, -34 dB)
+close:and gap 0.16 keep (not quiet, -23 dB)
+close:sweat. gap 0.12 -> 0.60

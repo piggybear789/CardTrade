@@ -1,18 +1,58 @@
 {
-  "voice": { "voice_id": "zfc8CJQpe8Kqyl0vvCzo", "name": "Mike - 2D & 3D POV/Storytime (Voice Library)", "model": "eleven_v4",
-             "settings": { "stability": 0.35, "similarity_boost": 0.8 } },
+  "voice": {
+    "voice_id": "zfc8CJQpe8Kqyl0vvCzo",
+    "name": "Mike - 2D & 3D POV/Storytime (Voice Library)",
+    "model": "eleven_v4",
+    "settings": {
+      "stability": 0.35,
+      "similarity_boost": 0.8
+    }
+  },
   "paragraphs": [
-    { "id": "hook", "text": "The best cards are now worth more per gram than gold. And that's made this the era of thieves. Right now, if you buy a card on Instagram, you're trusting a profile like this. Tons of vouches. Random family photos. You pay. Sometimes, the card you buy is fake. Other times, they just disappear." },
-    { "id": "reveal", "text": "That's why we built NoDitto. A marketplace just for cards, where your money is protected from the moment you pay." },
-    { "id": "sell", "text": "Before anyone can sell, they have to pass an ID check through Stripe Identity. It takes about a minute: a photo ID and a selfie that has to match it. Impostors don't get through, and neither does anyone we've already banned." },
-    { "id": "buy", "text": "When someone buys, the money is held by NoDitto, not sent to the seller. The seller posts it with tracking. You get a week to check the card, and they only get paid once you're happy, or the week runs out." },
-    { "id": "meet", "text": "Meeting up instead? Same deal. You pay through NoDitto, do the handover, and you've still got three days to check it." },
-    { "id": "trade", "text": "Something new we offer is a way to trade cards safely. In a trade, both sides have to be ID-verified. Before you meet, you both put a hold on your card, like a hotel does at check-in. The hold stays on through an inspection period after the handover. If they rob you or hand you a fake, and we can prove it, their hold can cover you." },
-    { "id": "deal", "text": "Already chatting with a buyer on Instagram? Make a private deal, add your price, and send them the link. They get the same protection, and your card never shows up in public." },
-    { "id": "refs", "text": "And before you deal with anyone, you can see what other verified collectors have said about them." },
-    { "id": "dispute", "text": "If a card turns up and it's not what you paid for, it goes back first, then you get your money back." },
-    { "id": "ban", "text": "We hate scammers more than you do. So they're banned. For good. On top of that, we put together a police evidence pack with their ID and everything that happened. And they can't just open a new account and start again." },
-    { "id": "close", "text": "Buy, sell and swap cards with people you've never met, without breaking a sweat. NoDitto dot app." }
+    {
+      "id": "hook",
+      "text": "What happens when rare cards are worth more than gold, gram for gram? The bad actors come out. Right now, buying a card on Instagram means trusting a profile like this. Tons of vouches nobody can check. Random family photos. And a promise they actually own the card. You pay. Sometimes they just disappear. Other times, you get a fake, and only find out a week later."
+    },
+    {
+      "id": "reveal",
+      "text": "That's why we built NoDitto. A marketplace just for cards, where your money is protected from the moment you pay."
+    },
+    {
+      "id": "sell",
+      "text": "Before anyone can sell, they have to pass an ID check through Stripe Identity. It takes about a minute. A photo ID, and a selfie that matches. Impostors don't get through. Neither does anyone we've already banned."
+    },
+    {
+      "id": "buy",
+      "text": "When someone buys, NoDitto holds the money instead of sending it straight to the seller. The seller posts it with tracking. You get seven days to check the card, and they only get paid once you're happy, or the week runs out. And they keep their full asking price."
+    },
+    {
+      "id": "meet",
+      "text": "Meeting up instead? Same deal. You pay through NoDitto, do the handover, and you still get 72 hours to inspect it."
+    },
+    {
+      "id": "trade",
+      "text": "Something new we offer is a way to trade cards safely. In a trade, both sides have to be ID-verified. Before you meet, you both put a hold on your card, like a hotel does at check-in. The hold stays on through an inspection period after the handover. If they rob you or hand you a fake, and you can prove it, their hold can cover your loss."
+    },
+    {
+      "id": "deal",
+      "text": "Already chatting with a buyer on Instagram? Spin up a private deal, set your price, and send them the link. The card stays off the public market, and you both get full protection."
+    },
+    {
+      "id": "refs",
+      "text": "Before you deal with anyone, you can also check what other verified collectors have said about them."
+    },
+    {
+      "id": "dispute",
+      "text": "If a card turns up and it's not what you paid for, it goes back first. Then you get your money back."
+    },
+    {
+      "id": "ban",
+      "text": "We hate scammers more than you do. So they're banned. For good. On top of that, we can help with legal proceedings by producing a police evidence pack with their ID and everything that happened. And they can't just open a new account and start again."
+    },
+    {
+      "id": "close",
+      "text": "Buy, sell, and swap cards with people you've never met, without breaking a sweat. NoDitto dot app."
+    }
   ],
   "claims": {
     "the best cards are worth more per gram than gold": "a raw card weighs about 1.8 g; any card over a few hundred dollars beats gold per gram",
@@ -31,6 +71,10 @@
     "goes back first, then you get your money back": "return-conditional refunds",
     "banned. For good.": "staff-confirmed fraud ban is permanent",
     "police evidence pack with their ID": "manual staff process on confirmed fraud (product.md)",
-    "can't just open a new account": "person-key blocklist; a new account verifying as them is refused and banned"
+    "can't just open a new account": "person-key blocklist; a new account verifying as them is refused and banned",
+    "they keep their full asking price": "the buyer pays the service fee on top; the seller receives price plus postage (processingFee.ts)",
+    "72 hours to inspect it": "IN_PERSON_INSPECTION_HOURS = 72 (0180)",
+    "you both get full protection": "a private deal opens a normal Cash_Sale; buyer money held, seller Identity at Pay",
+    "help with legal proceedings": "user's wording; process is staff sending the pack to police on a report or request (product.md)"
   }
 }

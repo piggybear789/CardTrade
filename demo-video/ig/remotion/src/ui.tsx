@@ -166,7 +166,7 @@ const Overlays: React.FC<{ fmt: Fmt; shot: UiShot; t: number; k: number; cur: nu
     const a = E.out(p(t, t0, 0.4));
     const o = Math.min(E.out(p(t, t0, 0.35)), 1 - E.inOut(p(t, t1 - 0.3, 0.3)));
     // a generous margin so the box keeps its context, kept inside the screen
-    const pad = fmt === 'desk' ? 34 : 22;
+    const pad = r.pad ?? (fmt === 'desk' ? 34 : 22);
     const x = Math.max(6, bx[0] * k - pad), y = Math.max(6, bx[1] * k - pad);
     const w = Math.min(L.screen.w - 6, bx[0] * k + bx[2] * k + pad) - x, h = Math.min(L.screen.h - 6, bx[1] * k + bx[3] * k + pad) - y;
     const f = fmt === 'desk' ? 24 : 26;

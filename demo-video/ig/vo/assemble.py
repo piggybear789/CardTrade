@@ -19,19 +19,21 @@ SR = 48000
 
 # Mike (Voice Library), eleven_v4, stability 0.35. One take throughout: splicing takes
 # changes his pitch by up to 25 Hz between paragraphs.
-CHOICE = {p: "take1" for p in ["reveal", "sell", "buy", "meet", "trade", "deal", "refs", "dispute", "ban", "close"]}
-CHOICE["hook"] = "hook5"   # v3 hook (Instagram deals today), recorded alone by make-para.mjs with the script around it as context
+CHOICE = {p: "take2" for p in ["hook", "reveal", "sell", "buy", "meet", "trade", "deal", "refs", "dispute", "ban", "close"]}
 TEMPO = 1.0                       # no time-stretch: it adds artefacts that read as synthetic
 SENTENCE_GAP = 0.40               # pause after . ? ! (only ever lengthened)
 COMMA_GAP = 0.0                   # leave commas as spoken
 # Pauses after specific words (paragraph id, word as written incl. punctuation) -> seconds
 BEATS = {
-    ("hook", "gold."): 0.45, ("hook", "thieves."): 0.75, ("hook", "this."): 0.55, ("hook", "vouches."): 0.40, ("hook", "photos."): 0.45, ("hook", "pay."): 0.50, ("hook", "fake."): 0.60,
+    ("hook", "gram?"): 0.45, ("hook", "out."): 0.85, ("hook", "this."): 0.55, ("hook", "check."): 0.40, ("hook", "photos."): 0.40,
+    ("hook", "card."): 0.70, ("hook", "pay."): 0.60, ("hook", "disappear."): 0.45,
     ("reveal", "NoDitto."): 0.40,
-    ("sell", "Identity."): 0.40, ("sell", "it."): 0.45,
+    ("sell", "Identity."): 0.40, ("sell", "minute."): 0.35, ("sell", "matches."): 0.45, ("sell", "through."): 0.30,
+    ("buy", "tracking."): 0.35, ("buy", "out."): 0.40,
     ("meet", "instead?"): 0.38, ("meet", "deal."): 0.38,
     ("trade", "safely."): 0.42, ("trade", "ID-verified."): 0.42, ("trade", "check-in."): 0.55, ("trade", "handover."): 0.45,
-    ("deal", "Instagram?"): 0.42,
+    ("deal", "Instagram?"): 0.55, ("deal", "deal,"): 0.30, ("deal", "price,"): 0.30, ("deal", "link."): 0.50,
+    ("dispute", "first."): 0.40,
     ("ban", "do."): 0.50, ("ban", "banned."): 0.50, ("ban", "good."): 0.75, ("ban", "happened."): 0.50,
     ("close", "sweat."): 0.60,
 }
@@ -88,6 +90,15 @@ def cut_point(x, a, b, w=0.02):
 
 
 QUIET_DB = -48   # a cut or an inserted pause only goes where the take is at least this quiet
+
+
+def edge(seg, n):
+    # fade both ends of a piece, however short
+    m = min(n, len(seg) // 2)
+    if m > 0:
+        seg[:m] *= fade(m, True)
+        seg[-m:] *= fade(m, False)
+    return seg
 
 
 def fade(n, up=True):
@@ -161,26 +172,20 @@ def cut_paragraph(audio, allw, pi, pid):
     n_f = int(0.006 * SR)
     for idx, delta, k in cuts:
         if delta > 0:
-            seg = audio[start:idx].copy()
-            seg[:n_f] *= fade(n_f, True)
-            seg[-n_f:] *= fade(n_f, False)
+            seg = edge(audio[start:idx].copy(), n_f)
             pieces.append(seg)
             pieces.append(np.zeros(int(delta * SR)))
             start = idx
         else:
             half = int(-delta * SR / 2)
-            seg = audio[start:idx - half].copy()
-            seg[:n_f] *= fade(n_f, True)
-            seg[-n_f:] *= fade(n_f, False)
+            seg = edge(audio[start:max(start, idx - half)].copy(), n_f)
             pieces.append(seg)
             start = idx + half
         extra_total += delta
         shift_after.append((k, extra_total))
     tail = audio[start:int(b * SR)].copy()
     n = int(0.006 * SR)
-    tail[:n] *= fade(n, True)
-    nt = int(0.012 * SR)
-    tail[-nt:] *= fade(nt, False)
+    tail = edge(tail, n)
     pieces.append(tail)
     para_audio = np.concatenate(pieces)
     # word times relative to the paragraph clip, before stretching

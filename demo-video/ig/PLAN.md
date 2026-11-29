@@ -80,3 +80,13 @@ cd ..; ffmpeg -i comp/out/desk_video.mp4 -i audio/out/desk_mix.wav -map 0:v -map
 Script `script.json` (v3 edit), voice Mike (Voice Library `zfc8CJQpe8Kqyl0vvCzo`), eleven_v4, stability 0.35, take 1, no time-stretch; cuts only in measured silence (`vo/assemble.py`).
 Picture: `capture/capture.cjs <fmt>` drives the sandbox app to each state and saves a still only once the page has stopped changing (no live recording, so no flicker); `remotion/` animates everything over the stills (`npx remotion studio src/index.ts` to preview, `npx remotion render build desk|phone`). Audio `audio/mix2.py`. Mux as before into `out/noditto-desktop.mp4` / `noditto-mobile.mp4` (2:06).
 The older `comp/` HTML compositor and Chris voice-over are superseded.
+
+## v2.1 (2026-11-29): hook rebuilt, private deals slowed down (2:11)
+Feedback on v2: weak intro, poor gold animation, the scammer profile wasn't explained (are we buying from them?), private deals cut too fast to follow.
+- Voice: same take. `vo/pad.py` opens silent pauses after named words (hook +2.0 s, private deals +3.0 s) and shifts `timeline.json`; it refuses to run twice (restore from git to change the pads).
+- Hook (`remotion/src/hook.tsx`): frame 0 is the graded Charizard full size. It drops onto a balance against a gold bar and outweighs it, then gets snatched off the scale on "thieves". The seller's Instagram has that card as its newest post ("FOR SALE · A$1,200", tagged "Selling the card you want"). A DM follows: you ask, they say bank transfer, you send A$1,200. Then the profile is gone, the chat says "Instagram user", and the card reads "Sent A$1,200. Got nothing."
+- Private deals: one idea per screen, about 2.5 s each. Beat crossfades are 0.55 s (were 0.4). The DM card is bigger on desktop.
+- Emoji are Twemoji SVGs (`public/assets/twemoji`, CC-BY 4.0), because headless Chrome on Linux renders colour-font emoji as blank.
+- Music: `mix2.py` repeats one intro bar (4.012-6.012) so the longer hook still lands the groove on the logo. New SFX for the scale, the snatch and the DM.
+- Rendering on a machine with glibc older than 2.35: render a JPEG sequence (`npx remotion render src/index.ts desk <dir> --sequence --image-format=jpeg --jpeg-quality=95`), then encode it with ffmpeg (`-framerate 30 -i <dir>/element-%04d.jpeg -i audio/out/film_mix.wav -c:v libx264 -preset slow -crf 20 -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart`).
+- `out/noditto-*-cover.jpg` are unchanged from v2.

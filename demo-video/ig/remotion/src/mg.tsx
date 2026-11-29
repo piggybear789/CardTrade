@@ -4,6 +4,7 @@ import React from 'react';
 import { Img, staticFile } from 'remotion';
 import { CUES, Fmt, MgShot } from './edit';
 import { clamp, p, E, fadeWin } from './ui';
+import { Em } from './emoji';
 
 const rnd = (n: number) => { const x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); };
 const card: React.CSSProperties = { position: 'absolute', background: '#12121a', border: '1px solid #2a2a37', borderRadius: 26, boxShadow: '0 40px 100px rgba(0,0,0,.5)' };
@@ -39,106 +40,6 @@ const stampStyle = (font: number, color: string): React.CSSProperties => ({
   color, border: `${Math.round(font * 0.07)}px solid ${color}`, borderRadius: 18, fontWeight: 700, letterSpacing: '.06em', lineHeight: 0.95,
   padding: `${font * 0.12}px ${font * 0.27}px ${font * 0.07}px`, whiteSpace: 'nowrap', textShadow: `0 0 40px ${color}55`, boxShadow: `0 0 60px ${color}40, inset 0 0 40px ${color}1f`, fontSize: font,
 });
-
-// ------------------------------------------------------------------ hook
-const PHOTOS = [
-  ['#fde68a', '#f59e0b', '\u{1F436}'], ['#fbcfe8', '#ec4899', '\u{1F382}'], ['#bfdbfe', '#3b82f6', '\u{1F3D6}\u{FE0F}'],
-  ['#d9f99d', '#65a30d', '\u{1F468}\u200D\u{1F469}\u200D\u{1F467}'], ['#fed7aa', '#ea580c', '\u{1F35D}'], ['#e9d5ff', '#9333ea', '\u{1F408}'],
-  ['#a7f3d0', '#059669', '\u{1F384}'], ['#fecaca', '#dc2626', '\u{1F697}'], ['#c7d2fe', '#4f46e5', '\u{1F476}'],
-];
-export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, shot }) => {
-  const C = CUES.hook;
-  const desk = fmt === 'desk';
-  const W = desk ? 1920 : 1080, H = desk ? 1080 : 1920;
-  const end = shot.to;
-  // 1. worth per gram
-  const ph1 = 1 - E.inOut(p(t, C.profile - 0.55, 0.5));
-  const red = clamp(p(t, C.thieves, 0.6)) * ph1;
-  const goldH = E.out(p(t, C.gold - 0.9, 0.9));
-  const cardH = E.back(p(t, C.card, 1.0));
-  const barW = desk ? 220 : 240, maxH = desk ? 470 : 760, base = desk ? 830 : 1330;
-  const gx = W / 2 - (desk ? 200 : 170), cx = W / 2 + (desk ? 200 : 170);
-  const bar = (x: number, h: number, bg: string, label: string, sub: string, top: React.ReactNode, o: number) => (
-    <>
-      <div style={{ position: 'absolute', left: x - barW / 2, top: base - h, width: barW, height: h, borderRadius: '18px 18px 6px 6px', background: bg, opacity: o, boxShadow: '0 30px 80px rgba(0,0,0,.45)' }} />
-      <div style={{ position: 'absolute', left: x - 200, width: 400, top: base - h - (desk ? 190 : 230), height: desk ? 170 : 210, display: 'grid', placeItems: 'center', opacity: o }}>{top}</div>
-      <div style={{ position: 'absolute', left: x - 200, width: 400, top: base + 24, textAlign: 'center', opacity: o }}>
-        <div style={{ fontSize: desk ? 34 : 42, fontWeight: 700 }}>{label}</div>
-        <div style={{ ...muted, fontSize: desk ? 22 : 28, marginTop: 6 }}>{sub}</div>
-      </div>
-    </>
-  );
-  const goldBar = <div style={{ width: desk ? 190 : 220, height: desk ? 86 : 100, transform: 'perspective(400px) rotateX(24deg)', borderRadius: 10, background: 'linear-gradient(135deg,#fde68a 0%,#f59e0b 45%,#b45309 100%)', boxShadow: 'inset 0 2px 0 rgba(255,255,255,.6), 0 20px 50px rgba(245,158,11,.35)' }} />;
-  const slab = <Img src={asset('charizard.png')} style={{ height: desk ? 170 : 210, borderRadius: 10, border: '5px solid #e5e7eb', boxShadow: '0 20px 50px rgba(0,0,0,.5)', transform: `rotate(${(1 - cardH) * -8}deg)` }} />;
-  // 2. the profile
-  const prIn = E.out5(p(t, C.profile - 0.2, 0.6));
-  const gone = t >= C.gone;
-  const gl = gone ? p(t, C.gone, 0.45) : 0;
-  const n = Math.round(t * 30);
-  const pw = desk ? 820 : 920, phh = desk ? 900 : 1150;
-  const px0 = (W - pw) / 2, py0 = desk ? 80 : 236;
-  const k = desk ? 1 : 1.25;
-  const hl = clamp(p(t, C.vouches, 0.3));
-  const tiles = PHOTOS.map((ph, i) => {
-    const a = E.back(p(t, C.photos + i * 0.09, 0.35));
-    return (
-      <div key={i} style={{ aspectRatio: '1', borderRadius: 6, background: `linear-gradient(135deg, ${ph[0]}, ${ph[1]})`, display: 'grid', placeItems: 'center', fontSize: 64 * k, opacity: clamp(a * 1.4), transform: `scale(${0.85 + 0.15 * a})` }}>{ph[2]}</div>
-    );
-  });
-  return (
-    <div style={{ position: 'absolute', inset: 0 }}>
-      <div style={{ position: 'absolute', inset: 0, background: 'radial-gradient(ellipse at 50% 55%, rgba(220,38,38,.35), rgba(220,38,38,0) 65%)', opacity: red }} />
-      {ph1 > 0.001 && (
-        <div style={{ position: 'absolute', inset: 0, opacity: ph1 * clamp(p(t, 0, 0.3)) }}>
-          <div style={{ position: 'absolute', left: 0, right: 0, top: desk ? 70 : 330, textAlign: 'center', fontSize: desk ? 30 : 38, fontWeight: 700, letterSpacing: '.18em', color: '#c7c9ff' }}>WORTH PER GRAM</div>
-          {bar(gx, maxH * 0.42 * goldH, 'linear-gradient(180deg,#fbbf24,#92400e)', 'Gold', '1 gram', goldBar, clamp(goldH * 2))}
-          {bar(cx, maxH * cardH, 'linear-gradient(180deg,#818cf8,#3730a3)', 'A rare card', '1 gram of it', slab, clamp(p(t, C.card, 0.25)))}
-          <div style={{ position: 'absolute', left: W / 2 - 360, width: 720, top: base, height: 3, background: 'rgba(255,255,255,.18)' }} />
-        </div>
-      )}
-      {t >= C.profile - 0.3 && (
-        <div style={{ position: 'absolute', left: px0, top: py0, width: pw, height: phh, opacity: prIn * (gone ? 1 - p(t, C.gone + 0.25, 0.25) : 1),
-          transform: `translateY(${(1 - prIn) * 60}px) translateX(${gone && gl < 1 ? (rnd(n) - 0.5) * 30 * (1 - gl) : 0}px)`,
-          filter: gone ? `hue-rotate(${gl * 90}deg) contrast(${1 + gl})` : undefined }}>
-          <div style={{ ...card, inset: 0, position: 'absolute', background: '#0f0f14', padding: 36 * k, overflow: 'hidden' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 34 * k }}>
-              <div style={{ width: 130 * k, height: 130 * k, borderRadius: '50%', padding: 5, background: 'linear-gradient(45deg,#f59e0b,#ec4899,#8b5cf6)' }}>
-                <div style={{ width: '100%', height: '100%', borderRadius: '50%', background: 'linear-gradient(135deg,#334155,#0f172a)', border: '4px solid #0f0f14', display: 'grid', placeItems: 'center', fontSize: 54 * k }}>{'\u{1F0CF}'}</div>
-              </div>
-              <div style={{ flex: 1 }}>
-                <div style={{ fontSize: 34 * k, fontWeight: 700 }}>grail.vault.au</div>
-                <div style={{ display: 'flex', gap: 30 * k, marginTop: 14 * k, fontSize: 22 * k }}>
-                  {[['38', 'posts'], ['412', 'followers'], ['19', 'following']].map(([a, b]) => <div key={b}><b>{a}</b> <span style={muted}>{b}</span></div>)}
-                </div>
-              </div>
-            </div>
-            <div style={{ marginTop: 22 * k, fontSize: 22 * k, lineHeight: 1.4 }}>
-              <b>Grail Vault</b><br />Slabs &amp; sealed {'\u{1F525}'} Fast postage<br />Vouches in highlights {'\u{1F447}'}
-            </div>
-            <div style={{ display: 'flex', gap: 26 * k, marginTop: 26 * k }}>
-              {['Vouches', 'Vouches 2', 'Legit', 'Sold'].map((h, i) => {
-                const pulse = hl * (1 + 0.08 * Math.sin((t - C.vouches) * 6 + i));
-                return (
-                  <div key={h} style={{ textAlign: 'center', fontSize: 17 * k, fontWeight: 600 }}>
-                    <div style={{ width: 92 * k, height: 92 * k, borderRadius: '50%', border: `${3 * k}px solid ${hl > 0 ? `rgba(129,140,248,${hl})` : '#2a2a37'}`, display: 'grid', placeItems: 'center', fontSize: 36 * k, transform: `scale(${hl ? pulse : 1})`, background: '#1a1a24' }}>{i < 2 ? '\u2705' : i === 2 ? '\u{1F4AF}' : '\u{1F4E6}'}</div>
-                    <div style={{ marginTop: 8 * k }}>{h}</div>
-                  </div>
-                );
-              })}
-            </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 4, marginTop: 30 * k }}>{tiles}</div>
-          </div>
-        </div>
-      )}
-      {gone && (
-        <div style={{ position: 'absolute', left: 0, right: 0, top: H * 0.4, textAlign: 'center', opacity: E.out(p(t, C.gone + 0.35, 0.4)) * (1 - p(t, end - 0.25, 0.25)) }}>
-          <div style={{ fontSize: desk ? 54 : 60, fontWeight: 700, letterSpacing: '-0.02em' }}>Sorry, this page isn&rsquo;t available.</div>
-          <div style={{ ...muted, fontSize: desk ? 28 : 32, marginTop: 18, padding: '0 60px' }}>The link may be broken, or the profile may have been removed.</div>
-        </div>
-      )}
-    </div>
-  );
-};
 
 // ------------------------------------------------------------------ logo
 export const Logo: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, shot }) => {
@@ -224,10 +125,10 @@ export const Dm: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, sh
   const C = CUES.dm;
   if (t < shot.from - 0.05 || t > shot.to + 0.35) return null;
   const desk = fmt === 'desk';
-  const k = desk ? 1.25 : 2;
-  const w = desk ? 520 : 920, h = desk ? 600 : 900, x = ((desk ? 1920 : 1080) - w) / 2, y = desk ? 200 : 300;
+  const k = desk ? 1.7 : 2;
+  const w = desk ? 720 : 920, h = desk ? 640 : 900, x = ((desk ? 1920 : 1080) - w) / 2, y = desk ? 160 : 300;
   const a = E.out5(p(t, shot.from - 0.05, 0.5)), out = E.inOut(p(t, shot.to - 0.15, 0.4));
-  const bub = (cue: number, side: 'in' | 'out', text: string, top: number) => {
+  const bub = (cue: number, side: 'in' | 'out', text: React.ReactNode, top: number) => {
     const e = E.back(p(t, cue, 0.3));
     return t < cue ? null : (
       <div style={{ position: 'absolute', top, [side === 'in' ? 'left' : 'right']: 20 * k, maxWidth: '78%', background: side === 'in' ? '#26262f' : '#4f46e5', borderRadius: 22 * k, padding: `${11 * k}px ${15 * k}px`, fontSize: 17 * k, fontWeight: 500, opacity: clamp(e * 1.6), transform: `translateY(${(1 - e) * 16}px) scale(${0.88 + 0.12 * e})`, transformOrigin: `${side === 'in' ? 'left' : 'right'} bottom` }}>{text}</div>
@@ -240,8 +141,8 @@ export const Dm: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, sh
           <div style={{ width: 44 * k, height: 44 * k, borderRadius: '50%', background: 'linear-gradient(135deg,#22c55e,#0ea5e9)' }} />
           <div><div style={{ fontSize: 18 * k, fontWeight: 700 }}>jess.collects</div><div style={{ ...muted, fontSize: 13 * k }}>Active now</div></div>
         </div>
-        {bub(C.ask, 'in', 'Is the Charizard still available? \u{1F64C}', 110 * k)}
-        {bub(C.reply, 'out', 'Yep! Sending you a NoDitto link \u{1F517}', 180 * k)}
+        {bub(C.ask, 'in', <>Is the Charizard still available? <Em c={'\u{1F64C}'} /></>, 110 * k)}
+        {bub(C.reply, 'out', <>Yep! Sending you a NoDitto link <Em c={'\u{1F517}'} /></>, 180 * k)}
       </div>
     </div>
   );
@@ -330,7 +231,7 @@ export const Ban: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, s
         <div style={{ position: 'absolute', inset: 0, transformOrigin: '50% 45%', transform: `scale(${1 - 0.05 * rec})`, opacity: 1 - 0.25 * rec, filter: rec > 0.001 ? `blur(${6 * rec * (1 - 0.5 * link)}px) brightness(${1 - 0.62 * rec + 0.4 * link})` : undefined }}>
           <div style={{ position: 'absolute', left: 0, top: 0, transformOrigin: '0 0', transform: `translate(${gx}px, ${gy + (1 - profIn) * 120}px) scale(${gs})`, opacity: clamp(p(t, C.card, 0.25)) }}>
             <div style={{ ...card, left: -G.cardW / 2, top: -G.cardH / 2, width: G.cardW, height: G.cardH, padding: 40, display: 'flex', alignItems: 'center', gap: 36, filter: gray ? `grayscale(${gray}) brightness(${1 - 0.6 * gray}) blur(${1.4 * gray}px)` : undefined }}>
-              <div style={{ flex: 'none', width: G.av, height: G.av, borderRadius: '50%', background: 'linear-gradient(135deg,#334155,#0f172a)', display: 'grid', placeItems: 'center', fontSize: G.av * 0.42 }}>{'\u{1F0CF}'}</div>
+              <div style={{ flex: 'none', width: G.av, height: G.av, borderRadius: '50%', background: 'linear-gradient(135deg,#334155,#0f172a)', display: 'grid', placeItems: 'center', fontSize: G.av * 0.42 }}><Em c={'\u{1F0CF}'} /></div>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div style={{ fontSize: G.name, fontWeight: 700, letterSpacing: '-0.03em', whiteSpace: 'nowrap' }}>grail.vault.au</div>
                 <div style={{ ...muted, fontSize: G.sub, marginTop: 8 }}>412 followers {'\u00b7'} &ldquo;tons of vouches&rdquo;</div>

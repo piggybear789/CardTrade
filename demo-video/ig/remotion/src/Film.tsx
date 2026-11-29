@@ -4,7 +4,8 @@ import React, { useMemo } from 'react';
 import { AbsoluteFill, useCurrentFrame, continueRender, delayRender, staticFile } from 'remotion';
 import { Fmt, FPS, shots as makeShots, captions, MgShot, CUES } from './edit';
 import { AppFrame, Captions, Chips, LAYOUT, clamp, p } from './ui';
-import { Hook, Logo, IdCheck, Dm, Flow, Ban, Close } from './mg';
+import { Logo, IdCheck, Dm, Flow, Ban, Close } from './mg';
+import { Hook } from './hook';
 
 // Inter, loaded before the first frame is drawn
 const fontHandle = delayRender('fonts');

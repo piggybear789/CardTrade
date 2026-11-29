@@ -79,7 +79,14 @@ def lay(v0, v1, m0, fi=0.004, fo=0.012, loop=None):
     bed[a:b] += seg * env[:, None]
 
 
-lay(0.0, LOGO, 0.012, fi=0.3, fo=0.03)
+# The hook was 15.909 s when the music was cut; vo/pad.py made it 2.0 s longer. Repeat one bar
+# of the intro (4.012-6.012) so the intro still reaches 15.921 on the logo.
+EXTRA = LOGO - 15.909
+if EXTRA > 0.01:
+    lay(0.0, 6.012, 0.012, fi=0.3, fo=0.012)
+    lay(6.012, LOGO, 6.024 - EXTRA, fi=0.012, fo=0.03)
+else:
+    lay(0.0, LOGO, 0.012, fi=0.3, fo=0.03)
 lay(LOGO, STAMP, 16.012, loop=(86.012, 32.012))
 lay(STAMP, CLOSE + 0.04, 32.012, fo=0.04)
 lay(CLOSE, DUR, 79.012, fi=0.04, fo=0.6)
@@ -125,8 +132,12 @@ def fx(name):
 
 
 CUES = [
+    # hook (times as CUES.hook in remotion/src/edit.ts)
+    ('thud', A('hook', 'worth', -0.1) + 0.35, 0.35), ('thud', A('hook', 'worth', -0.1) + 0.6, 0.45),
+    ('swoosh', A('hook', 'thieves.', -0.05), 0.42),
     ('pop', A('hook', 'small', -0.25), 0.3), ('pop', A('hook', 'vouches.', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3),
-    ('glitch', A('hook', 'disappear.'), 0.5), ('swoosh', LOGO - 0.05, 0.32),
+    ('pop', A('hook', 'photos.', 0.75) + 0.35, 0.3), ('pop', A('hook', 'photos.', 0.75) + 1.0, 0.3), ('send', A('hook', 'photos.', 0.75) + 1.65, 0.36),
+    ('glitch', A('hook', 'disappear.'), 0.5), ('thud', A('hook', 'disappear.') + 0.55, 0.4), ('swoosh', LOGO - 0.05, 0.32),
     ('chime', A('sell', 'match', -0.05), 0.3), ('glitch', A('sell', 'through,', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
     ('lock', A('buy', 'held', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),
     ('pop', A('deal', 'Already', 0.1), 0.3), ('send', A('deal', 'Instagram?', 0.15), 0.36),

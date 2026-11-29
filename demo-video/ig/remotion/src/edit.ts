@@ -73,11 +73,14 @@ export function shots(fmt: Fmt): Shot[] {
     { kind: 'mg', id: 'dm', mg: 'dm', from: A('deal', 'Already', -0.35), to: A('deal', 'Make', -0.3), chapter: 'Private deals' },
     {
       kind: 'ui', id: 'deal', from: A('deal', 'Make', -0.3), to: A('refs', 'And', -0.35), chapter: 'Private deals', strip: 'Seller', url: 'noditto.app/deals',
+      // One idea per screen, each held ~2.5 s: vo/pad.py opens a pause after every clause here.
       beats: [
-        { img: 'deal_terms', at: A('deal', 'Make', -0.3), rings: [{ box: 'price', at: A('deal', 'price,', -0.3), label: 'Your price' }], tap: { box: 'getlink', at: A('deal', 'send', -0.15) } },
-        { img: 'deal_link', at: A('deal', 'them', -0.05), rings: [{ box: 'link', at: A('deal', 'link.', -0.2), label: P ? 'Never listed. Only your buyer sees it.' : 'Send them the link' }] },
-        { img: 'deal_buyer', at: A('deal', 'They', -0.25), rings: [{ box: 'protect', at: A('deal', 'same', -0.1), label: 'Same protection as any sale' }] },
-        ...(P ? [] : [{ img: 'deal_private', at: A('deal', 'and', -0.2, 2), rings: [{ box: 'private', at: A('deal', 'never', -0.2), label: 'Never listed. Only your buyer sees it.' }] }]),
+        { img: 'deal_terms', at: A('deal', 'Make', -0.3), rings: [{ box: 'price', at: A('deal', 'price,', -0.3), label: 'Set your price' }], tap: { box: 'getlink', at: A('deal', 'send', -0.1) } },
+        { img: 'deal_link', at: A('deal', 'send', 0.25), rings: [{ box: 'link', at: A('deal', 'link.', -0.2), label: 'Your link, ready to send' }] },
+        { img: 'deal_buyer', at: A('deal', 'They', -0.35), rings: [{ box: 'protect', at: A('deal', 'same', -0.1), label: 'Same protection as any sale' }] },
+        P
+          ? { img: 'deal_link', at: A('deal', 'and', -0.35, 2), rings: [{ box: 'link', at: A('deal', 'never', -0.2), label: 'Never listed. Only your buyer sees it.' }] }
+          : { img: 'deal_private', at: A('deal', 'and', -0.35, 2), rings: [{ box: 'private', at: A('deal', 'never', -0.2), label: 'Never listed. Only your buyer sees it.' }] },
       ],
     },
     {
@@ -103,11 +106,17 @@ export function shots(fmt: Fmt): Shot[] {
 
 // ------------------------------------------------------------------ motion-graphic cues
 export const CUES = {
-  hook: {
-    gold: 1.2, card: A('hook', 'more', -0.1), thieves: A('hook', 'thieves.', -0.05),
-    profile: A('hook', 'small', -0.25), vouches: A('hook', 'vouches.', -0.25), photos: A('hook', 'Random', -0.1),
-    gone: A('hook', 'disappear.', 0),
-  },
+  hook: (() => {
+    const dm = A('hook', 'photos.', 0.75); // in the 1.5 s pause opened by vo/pad.py
+    const gone = A('hook', 'disappear.', 0);
+    return {
+      scale: A('hook', 'worth', -0.1), more: A('hook', 'more', -0.05), gold: A('hook', 'gold.', 0),
+      era: A('hook', 'And', 0), thieves: A('hook', 'thieves.', -0.05),
+      profile: A('hook', 'small', -0.25), vouches: A('hook', 'vouches.', -0.25), photos: A('hook', 'Random', -0.1),
+      dm, m1: dm + 0.35, m2: dm + 1.0, m3: dm + 1.65,
+      gone, nothing: gone + 0.55,
+    };
+  })(),
   logo: { icon: A('reveal', "That's", -0.4), word: A('reveal', 'NoDitto.', -0.2) },
   idcheck: {
     id: A('sell', 'ID', -0.1), stripe: A('sell', 'Stripe', -0.1), minute: A('sell', 'minute:', -0.25),

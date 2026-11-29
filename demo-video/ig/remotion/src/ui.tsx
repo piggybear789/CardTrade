@@ -53,7 +53,7 @@ const Chrome: React.FC<{ url: string; w: number; h: number }> = ({ url, w, h }) 
 function beatAt(shot: UiShot, t: number): { cur: number; prev: number; mix: number } {
   let cur = 0;
   shot.beats.forEach((b, i) => { if (t >= b.at) cur = i; });
-  const mix = cur > 0 ? E.inOut(p(t, shot.beats[cur].at, 0.4)) : 1;
+  const mix = cur > 0 ? E.inOut(p(t, shot.beats[cur].at, 0.55)) : 1;
   return { cur, prev: Math.max(0, cur - 1), mix };
 }
 

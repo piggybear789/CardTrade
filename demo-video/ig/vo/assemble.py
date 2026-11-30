@@ -40,7 +40,8 @@ BEATS = {
 }
 LEAD_IN = 0.55                    # silence before the first word
 # gap AFTER each paragraph (seconds of silence before the next one starts)
-PARA_GAP = {"hook": 1.10, "reveal": 0.70, "sell": 0.80, "buy": 0.80, "meet": 0.80, "trade": 0.90,
+PARA_GAP = {"hook": 3.20,   # v10: dead silence before "That's why we built NoDitto"
+            "reveal": 0.70, "sell": 0.80, "buy": 0.80, "meet": 0.80, "trade": 0.90,
             "deal": 0.70, "refs": 0.60, "dispute": 0.80, "ban": 1.00, "close": 2.40}
 
 

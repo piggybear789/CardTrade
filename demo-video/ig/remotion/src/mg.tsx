@@ -81,7 +81,8 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
   // slab that turns up fake; then the page that no longer exists. Panel coordinates are
   // 600 x 640 and scaled to the format.
   const n = Math.round(t * 30);
-  const fadeEnd = 1 - p(t, end - 0.25, 0.25);
+  // v10: the story fades to black on the silence before the reveal
+  const fadeEnd = (1 - p(t, end - 0.25, 0.25)) * (1 - E.inOut(p(t, C.hush, 0.9)));
   // v8: the panel fills the frame's height (desk 112-1021, phone 270-1518, above the Reels overlay)
   const PW = 600, PH = desk ? 640 : 780, sc = desk ? 1.42 : 1.6;
   const pLeft = (W - PW * sc) / 2, pTop = desk ? 112 : 270;

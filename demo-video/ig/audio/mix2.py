@@ -71,8 +71,13 @@ def put(src, v0, v1, m0, fi, fo):
     k = at(fi); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
     k = at(fo); env[len(env) - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
     bed[a_:b_] += seg * env[:, None]
-put(A_, 0.0, LOGO, max(0.0, 32.0 - LOGO), 0.4, 0.015)
-put(B_, LOGO, DUR, 32.0, 0.01, 2.5)
+# v10: A's riser peaks just after the hook's last word, then dead silence until the voice
+# says "That's why we built NoDitto"; B comes in with that line, 5 dB quieter (B_GAIN).
+HUSH = [w for w in TL['words'] if w['p'] == 'hook'][-1]['t1'] + 0.35
+REVEAL = A('reveal', "That's", -0.05)
+put(A_, 0.0, HUSH, max(0.0, 32.0 - HUSH), 0.4, 0.02)
+put(B_, REVEAL, DUR, 32.0, 0.25, 2.5)
+B_GAIN = 10 ** (-5 / 20)
 STAMP_SWEEP = False
 # the sweep before the stamp
 s0, s1 = (at(STAMP - 2.4), at(STAMP)) if STAMP_SWEEP else (0, 0)
@@ -87,7 +92,8 @@ for i in range(s0, s1, 256):
     for c in range(2):
         out[:, c], zi[:, :, c] = sosfilt(sos, bed[i:j, c], zi=zi[:, :, c])
     bed[i:j] = out * (1 - 0.5 * x)
-bed *= 10 ** ((-23.0 - lufs(bed)) / 20)
+bed *= 10 ** ((-23.0 - lufs(bed[:at(HUSH)])) / 20)   # level set on A; B sits under it
+bed[at(REVEAL):] *= B_GAIN
 bed[at(STAMP):at(CLOSE)] *= 10 ** (2 / 20)
 # duck 8 dB under the voice
 hop = 240
@@ -117,7 +123,7 @@ def fx(name):
 
 CUES = [
     ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3), ('stamp', A('hook', 'fake,', -0.05), 0.5),
-    ('glitch', A('hook', 'disappear.'), 0.5), ('impact', LOGO, 0.55), ('swoosh', LOGO - 0.05, 0.32),
+    ('glitch', A('hook', 'disappear.'), 0.5), 
     ('chime', A('sell', 'matches.', -0.05), 0.3), ('glitch', A('sell', 'through.', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
     ('lock', A('buy', 'money', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),
     ('pop', A('deal', 'Already', 0.1), 0.3), ('send', A('deal', 'Instagram?', 0.15), 0.36),

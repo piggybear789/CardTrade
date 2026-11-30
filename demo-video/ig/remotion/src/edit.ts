@@ -106,7 +106,7 @@ export const CUES = {
     // "Right now, if you buy a card on Instagram, you're trusting a profile like this."
     tag: A('hook', 'Right', -0.15), card0: A('hook', 'Instagram', -0.2), name: A('hook', 'means', -0.1),
     bio: A('hook', 'profile', -0.1), vouches: A('hook', 'Tons', -0.15), photos: A('hook', 'Random', -0.15),
-    pay: A('hook', 'pay.', -0.3), gone: A('hook', 'Sometimes', -0.1), vanish: A('hook', 'disappear.', 0),
+    pay: A('hook', 'pay.', -0.3), hush: A('hook', 'later.', 0.7), gone: A('hook', 'Sometimes', -0.1), vanish: A('hook', 'disappear.', 0),
     // the fake comes second now: the deleted page clears, and the delivered slab is stamped
     fake: A('hook', 'Other', -0.1), stamp: A('hook', 'fake,', -0.05),
   },

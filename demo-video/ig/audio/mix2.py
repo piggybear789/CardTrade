@@ -92,8 +92,11 @@ for i in range(s0, s1, 256):
     for c in range(2):
         out[:, c], zi[:, :, c] = sosfilt(sos, bed[i:j, c], zi=zi[:, :, c])
     bed[i:j] = out * (1 - 0.5 * x)
-bed *= 10 ** ((-23.0 - lufs(bed[:at(HUSH)])) / 20)   # level set on A; B sits under it
-bed[at(REVEAL):] *= B_GAIN
+# v11: each track levelled on its own. The voice is -16 LUFS; A builds at -24 under the hook,
+# B sits at -30 under the explanation (B_GAIN no longer used). The old way levelled A's
+# quiet riser and pushed B far above the voice.
+bed[:at(HUSH)] *= 10 ** ((-24.0 - lufs(bed[:at(HUSH)])) / 20)
+bed[at(REVEAL):] *= 10 ** ((-30.0 - lufs(bed[at(REVEAL):])) / 20)
 bed[at(STAMP):at(CLOSE)] *= 10 ** (2 / 20)
 # duck 8 dB under the voice
 hop = 240
@@ -139,6 +142,7 @@ for name, t, gain in CUES:
     k = min(len(x), N - a)
     sfx[a:a + k] += x[:k] * gain
 
+print(f'LEVELS: voice {lufs(vo):.1f} LUFS, music under the hook {lufs(bed[:at(HUSH)]):.1f}, music after the reveal {lufs(bed[at(REVEAL):]):.1f} (after ducking)')
 mix = vo + bed + sfx
 
 

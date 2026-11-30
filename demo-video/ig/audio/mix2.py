@@ -57,20 +57,25 @@ vo *= 10 ** ((-16.0 - lufs(vo)) / 20)
 LOGO = A('reveal', "That's", -0.5)
 STAMP = A('ban', 'banned.')
 CLOSE = A('close', 'Buy,', -0.45)
-# v8: opt_a_cinematic.mp3 (cinematic hybrid trailer). Its big hit (32.0 s in the track)
-# lands on the logo; from there it plays straight through, darker and heavier under the ban.
-music = load(HERE / 'opt_a_cinematic.mp3')
+# v9: two tracks. A (cinematic) builds under the hook, its riser peaking exactly on
+# "That's why we built NoDitto", where it cuts hard to B (indie electronic, the
+# solution): B enters at 32.0 (bass in) and lifts again at 48.0, under selling.
+A_ = load(HERE / 'opt_a_cinematic.mp3')
+B_ = load(HERE / 'opt_b_indie.mp3')
 bed = np.zeros((N, 2))
-OFF = 32.0 - LOGO
-a0 = at(max(0.0, -OFF)); m0 = at(max(0.0, OFF))
-seg = music[m0:m0 + (N - a0)]
-seg = np.pad(seg, ((0, (N - a0) - len(seg)), (0, 0)))
-env = np.ones(len(seg))
-k = at(0.4); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
-k = at(2.5); env[len(env) - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
-bed[a0:] += seg * env[:, None]
+def put(src, v0, v1, m0, fi, fo):
+    a_, b_ = at(v0), min(N, at(v1))
+    seg = src[at(m0):at(m0) + (b_ - a_)]
+    seg = np.pad(seg, ((0, (b_ - a_) - len(seg)), (0, 0)))
+    env = np.ones(len(seg))
+    k = at(fi); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+    k = at(fo); env[len(env) - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+    bed[a_:b_] += seg * env[:, None]
+put(A_, 0.0, LOGO, max(0.0, 32.0 - LOGO), 0.4, 0.015)
+put(B_, LOGO, DUR, 32.0, 0.01, 2.5)
+STAMP_SWEEP = False
 # the sweep before the stamp
-s0, s1 = at(STAMP - 2.4), at(STAMP)
+s0, s1 = (at(STAMP - 2.4), at(STAMP)) if STAMP_SWEEP else (0, 0)
 zi = None
 for i in range(s0, s1, 256):
     j = min(s1, i + 256)
@@ -112,7 +117,7 @@ def fx(name):
 
 CUES = [
     ('pop', A('hook', 'profile', -0.25), 0.3), ('pop', A('hook', 'vouches', -0.25), 0.3), ('pop', A('hook', 'Random', -0.1), 0.3), ('pop', A('hook', 'pay.', -0.15), 0.3), ('stamp', A('hook', 'fake,', -0.05), 0.5),
-    ('glitch', A('hook', 'disappear.'), 0.5), ('swoosh', LOGO - 0.05, 0.32),
+    ('glitch', A('hook', 'disappear.'), 0.5), ('impact', LOGO, 0.55), ('swoosh', LOGO - 0.05, 0.32),
     ('chime', A('sell', 'matches.', -0.05), 0.3), ('glitch', A('sell', 'through.', -0.1), 0.4), ('stamp', A('sell', 'anyone', 0.05, 2), 0.45),
     ('lock', A('buy', 'money', -0.1), 0.42), ('lock', A('trade', 'hold', -0.1), 0.42),
     ('pop', A('deal', 'Already', 0.1), 0.3), ('send', A('deal', 'Instagram?', 0.15), 0.36),

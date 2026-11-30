@@ -28,7 +28,7 @@ export const LAYOUT = {
     screen: { x: 120, y: 96, w: 1680, h: 945, r: 0 },
     frame: { x: 120, y: 60, w: 1680, h: 981, r: 14, chrome: 36 },
     chip: { x: 120, y: 18, cx: 0 },
-    caption: { cy: 1000, font: 34, maxChars: 44, maxW: 1360 },
+    caption: { cy: 1014, font: 32, maxChars: 48, maxW: 1400 },
   },
   phone: {
     // Reels safe zones: top ~180 px, bottom ~400 px, right-hand buttons x > 950 from y ~1050
@@ -37,7 +37,7 @@ export const LAYOUT = {
     screen: { x: 218, y: 262, w: 644, h: 1288, r: 62 },
     frame: { x: 204, y: 248, w: 672, h: 1316, r: 76, chrome: 0 },
     chip: { x: 0, y: 206, cx: 540 },
-    caption: { cy: 1446, font: 48, maxChars: 29, maxW: 820 },
+    caption: { cy: 1636, font: 40, maxChars: 34, maxW: 900 },
   },
 };
 

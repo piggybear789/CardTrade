@@ -34,8 +34,8 @@ export const LAYOUT = {
     // Reels safe zones: top ~180 px, bottom ~400 px, right-hand buttons x > 950 from y ~1050
     W: 1080, H: 1920, vw: 390,
     // no subtitles (v7): the phone grows to 620 x 1240, still clear of the Reels overlays
-    screen: { x: 230, y: 270, w: 620, h: 1240, r: 60 },
-    frame: { x: 216, y: 256, w: 648, h: 1268, r: 74, chrome: 0 },
+    screen: { x: 218, y: 262, w: 644, h: 1288, r: 62 },
+    frame: { x: 204, y: 248, w: 672, h: 1316, r: 76, chrome: 0 },
     chip: { x: 0, y: 206, cx: 540 },
     caption: { cy: 1446, font: 48, maxChars: 29, maxW: 820 },
   },

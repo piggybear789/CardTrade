@@ -1,22 +1,21 @@
-hook: ends at 23.381 (-90 dB)
-hook:when gap 0.16 keep (not quiet, -26 dB)
-hook:than gap 0.16 keep (not quiet, -35 dB)
-hook:gram? gap 0.08 -> 0.45
-hook:The gap 0.12 keep (not quiet, -35 dB)
-hook:bad gap 0.20 keep (not quiet, -24 dB)
-hook:out. gap 0.12 -> 0.85
-hook:profile gap 0.12 keep (not quiet, -35 dB)
+hook:than gap 0.16 keep (not quiet, -40 dB)
+hook:gram. gap 0.40 -> 0.45
+hook:noticed. gap 0.28 -> 0.85
+hook:Right gap 0.12 keep (not quiet, -25 dB)
+hook:on gap 0.28 keep (not quiet, -18 dB)
 hook:this. gap 0.20 -> 0.55
-hook:vouches gap 0.16 keep (not quiet, -25 dB)
-hook:can gap 0.16 keep (not quiet, -35 dB)
-hook:check. gap 0.16 -> 0.40
-hook:photos. gap 0.04 -> 0.40
-hook:they gap 0.24 keep (not quiet, -26 dB)
-hook:card. gap 0.08 -> 0.70
-hook:pay. gap 0.28 -> 0.60
-hook:disappear. gap 0.08 -> 0.45
-hook:times, gap 0.04 -> 0.10
-hook:fake, gap 0.04 -> 0.10
+hook:vouches gap 0.16 keep (not quiet, -26 dB)
+hook:can gap 0.16 keep (not quiet, -36 dB)
+hook:check. gap 0.20 -> 0.40
+hook:photos. gap 0.16 -> 0.40
+hook:they gap 0.24 keep (not quiet, -28 dB)
+hook:card. gap 0.40 -> 0.70
+hook:You gap 0.16 keep (not quiet, -32 dB)
+hook:pay. gap 0.40 -> 0.60
+hook:they gap 0.12 keep (not quiet, -26 dB)
+hook:disappear. gap 0.20 -> 0.45
+hook:Other gap 0.20 keep (not quiet, -24 dB)
+hook:times, gap 0.04 keep (no silence to open, -41 dB)
 reveal: starts at 23.381 (-90 dB)
 reveal: ends at 30.053 (-91 dB)
 reveal:we gap 0.12 keep (not quiet, -26 dB)

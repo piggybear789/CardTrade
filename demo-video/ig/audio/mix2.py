@@ -57,23 +57,18 @@ vo *= 10 ** ((-16.0 - lufs(vo)) / 20)
 LOGO = A('reveal', "That's", -0.5)
 STAMP = A('ban', 'banned.')
 CLOSE = A('close', 'Buy,', -0.45)
-# v6b: a driving track (ambient3.mp3). Its drop (32.0 s in the track) lands on the logo, so
-# the film starts 3.75 s into it; its breakdown then falls under the trade explanation and
-# the groove returns for the private deal. The track ends at 130 s, so the groove from
-# 98.0 restarts on the BANNED stamp and runs under the ban and the end card.
-music = load(HERE / 'ambient3.mp3')
+# v8: opt_a_cinematic.mp3 (cinematic hybrid trailer). Its big hit (32.0 s in the track)
+# lands on the logo; from there it plays straight through, darker and heavier under the ban.
+music = load(HERE / 'opt_a_cinematic.mp3')
 bed = np.zeros((N, 2))
 OFF = 32.0 - LOGO
-def put(v0, v1, m0, fi, fo):
-    a_, b_ = at(v0), min(N, at(v1))
-    seg = music[at(m0):at(m0) + (b_ - a_)]
-    seg = np.pad(seg, ((0, (b_ - a_) - len(seg)), (0, 0)))
-    env = np.ones(len(seg))
-    k = at(fi); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
-    k = at(fo); env[len(env) - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
-    bed[a_:b_] += seg * env[:, None]
-put(0.0, STAMP + 0.04, OFF, 0.3, 0.04)
-put(STAMP, DUR, 98.0, 0.01, 2.5)
+a0 = at(max(0.0, -OFF)); m0 = at(max(0.0, OFF))
+seg = music[m0:m0 + (N - a0)]
+seg = np.pad(seg, ((0, (N - a0) - len(seg)), (0, 0)))
+env = np.ones(len(seg))
+k = at(0.4); env[:k] = np.sin(np.linspace(0, np.pi / 2, k)) ** 2
+k = at(2.5); env[len(env) - k:] *= np.cos(np.linspace(0, np.pi / 2, k)) ** 2
+bed[a0:] += seg * env[:, None]
 # the sweep before the stamp
 s0, s1 = at(STAMP - 2.4), at(STAMP)
 zi = None

@@ -82,8 +82,9 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
   // 600 x 640 and scaled to the format.
   const n = Math.round(t * 30);
   const fadeEnd = 1 - p(t, end - 0.25, 0.25);
-  const PW = 600, PH = 640, sc = desk ? 1.12 : 1.4;
-  const pLeft = (W - PW * sc) / 2, pTop = desk ? 188 : 318;
+  // v8: the panel fills the frame's height (desk 112-1021, phone 270-1518, above the Reels overlay)
+  const PW = 600, PH = desk ? 640 : 780, sc = desk ? 1.42 : 1.6;
+  const pLeft = (W - PW * sc) / 2, pTop = desk ? 112 : 270;
   const tagIn = E.out5(p(t, C.tag, 0.5));
   const cardIn = E.out5(p(t, C.card0, 0.6));
   const part = (t0: number) => { const a = E.out5(p(t, t0, 0.45)); return { opacity: a, transform: `translateY(${(1 - a) * 16}px)` }; };
@@ -142,7 +143,7 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
       )}
       {t >= C.tag - 0.1 && (
         <>
-          <div style={{ position: 'absolute', left: 0, right: 0, top: desk ? 112 : 200, display: 'flex', justifyContent: 'center', opacity: tagIn * fadeEnd, transform: `translateY(${(1 - tagIn) * 14}px)` }}>
+          <div style={{ position: 'absolute', left: 0, right: 0, top: desk ? 38 : 182, display: 'flex', justifyContent: 'center', opacity: tagIn * fadeEnd, transform: `translateY(${(1 - tagIn) * 14}px)` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 14, background: 'linear-gradient(90deg,#f58529,#dd2a7b 50%,#8134af)', borderRadius: 999, padding: desk ? '10px 30px 10px 14px' : '12px 32px 12px 16px', fontSize: desk ? 30 : 32, fontWeight: 700, letterSpacing: '.08em', boxShadow: '0 10px 40px rgba(221,42,123,.45)', whiteSpace: 'nowrap' }}>
               <svg width={desk ? 34 : 38} height={desk ? 34 : 38} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none" /></svg>
               BUYING A CARD ON INSTAGRAM TODAY
@@ -172,6 +173,9 @@ export const Hook: React.FC<{ fmt: Fmt; t: number; shot: MgShot }> = ({ fmt, t, 
               ))}
               <div style={abs(0, 566, { width: PW, height: 2, background: '#1e1e28', opacity: part(C.bio + 0.6).opacity })} />
               <div style={abs(PW / 2 - 14, 580, { opacity: part(C.bio + 0.6).opacity })}><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2" /><path d="M3 9h18M3 15h18M9 3v18M15 3v18" /></svg></div>
+              {PH > 640 && [0, 1, 2].map((i) => (
+                <div key={`post${i}`} style={abs(i * 201, 622, { width: 198, height: PH - 622, borderRadius: 2, background: ['linear-gradient(135deg,#f59e0b,#b45309)', 'linear-gradient(135deg,#60a5fa,#1e3a8a)', 'linear-gradient(135deg,#f472b6,#831843)'][i], display: 'grid', placeItems: 'center', fontSize: 64, ...part(C.bio + 0.75 + i * 0.1) })}>{['🃏', '📦', '🔥'][i]}</div>
+              ))}
             </div>
             {/* the highlights, played as stories: vouches, then family */}
             {storyIn > 0.001 && (

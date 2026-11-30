@@ -19,13 +19,14 @@ SR = 48000
 
 # Mike (Voice Library), eleven_v4, stability 0.35. One take throughout: splicing takes
 # changes his pitch by up to 25 Hz between paragraphs.
-CHOICE = {p: "take2" for p in ["hook", "reveal", "sell", "buy", "meet", "trade", "deal", "refs", "dispute", "ban", "close"]}
+CHOICE = {p: "take2" for p in ["reveal", "sell", "buy", "meet", "trade", "deal", "refs", "dispute", "ban", "close"]}
+CHOICE["hook"] = "hook6_2"   # v8 hook, recorded alone by make-para.mjs
 TEMPO = 1.0                       # no time-stretch: it adds artefacts that read as synthetic
 SENTENCE_GAP = 0.40               # pause after . ? ! (only ever lengthened)
 COMMA_GAP = 0.0                   # leave commas as spoken
 # Pauses after specific words (paragraph id, word as written incl. punctuation) -> seconds
 BEATS = {
-    ("hook", "gram?"): 0.45, ("hook", "out."): 0.85, ("hook", "this."): 0.55, ("hook", "check."): 0.40, ("hook", "photos."): 0.40,
+    ("hook", "gram."): 0.45, ("hook", "noticed."): 0.85, ("hook", "this."): 0.55, ("hook", "check."): 0.40, ("hook", "photos."): 0.40,
     ("hook", "card."): 0.70, ("hook", "pay."): 0.60, ("hook", "disappear."): 0.45,
     ("reveal", "NoDitto."): 0.40,
     ("sell", "Identity."): 0.40, ("sell", "minute."): 0.35, ("sell", "matches."): 0.45, ("sell", "through."): 0.30,

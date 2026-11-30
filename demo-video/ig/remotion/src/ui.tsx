@@ -24,16 +24,18 @@ const MANIFEST: Record<Fmt, Manifest> = { desk: manifestDesk as Manifest, phone:
 export const LAYOUT = {
   desk: {
     W: 1920, H: 1080, vw: 1280,
-    screen: { x: 240, y: 106, w: 1440, h: 810, r: 0 },
-    frame: { x: 240, y: 70, w: 1440, h: 846, r: 14, chrome: 36 },
-    chip: { x: 240, y: 24, cx: 0 },
+    // no subtitles (v7): the window takes the space they used, 1680 wide instead of 1440
+    screen: { x: 120, y: 96, w: 1680, h: 945, r: 0 },
+    frame: { x: 120, y: 60, w: 1680, h: 981, r: 14, chrome: 36 },
+    chip: { x: 120, y: 18, cx: 0 },
     caption: { cy: 1000, font: 34, maxChars: 44, maxW: 1360 },
   },
   phone: {
     // Reels safe zones: top ~180 px, bottom ~400 px, right-hand buttons x > 950 from y ~1050
     W: 1080, H: 1920, vw: 390,
-    screen: { x: 274, y: 294, w: 532, h: 1064, r: 54 },
-    frame: { x: 260, y: 280, w: 560, h: 1092, r: 68, chrome: 0 },
+    // no subtitles (v7): the phone grows to 620 x 1240, still clear of the Reels overlays
+    screen: { x: 230, y: 270, w: 620, h: 1240, r: 60 },
+    frame: { x: 216, y: 256, w: 648, h: 1268, r: 74, chrome: 0 },
     chip: { x: 0, y: 206, cx: 540 },
     caption: { cy: 1446, font: 48, maxChars: 29, maxW: 820 },
   },

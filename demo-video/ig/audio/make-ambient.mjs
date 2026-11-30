@@ -9,6 +9,12 @@ const env = fs.readFileSync(path.join(here, '..', '..', '..', '.env'), 'utf8');
 const key = (env.match(/^\s*ELEVENLABS_API_KEY\s*=\s*(.+)$/m)?.[1] ?? '').trim().replace(/^['"]|['"]$/g, '');
 const [secs = '150', a = '1', b = '2'] = process.argv.slice(2);
 const PROMPTS = {
+  3: 'Instrumental upbeat electronic track for an energetic startup launch video under a voice-over, 118 bpm. Punchy tight drums with a driving kick and crisp hi-hats, '
+    + 'pulsing synth bass, bright plucky synth chords, confident and exciting like a modern tech brand reel. Tense and dark for the first 25 seconds with a ticking pulse, '
+    + 'then a big energetic drop that keeps driving, with a heavier, darker section around 120 seconds and an uplifting finish. Mix sits under speech, no lead melody, no vocals, no choir.',
+  4: 'Instrumental hype hip-hop and trap influenced beat for a bold product launch reel with a narrator, 95 bpm half-time feel. Hard 808 bass, snappy snares, rolling hi-hats, '
+    + 'dark cinematic synth stabs and a subtle piano loop, swagger and attitude, high energy but leaves room for the voice. Builds tension at the start, hits hard around 28 seconds, '
+    + 'darker and heavier around 120 seconds, triumphant ending. No vocals, no vocal chops, no choir.',
   1: 'Instrumental ambient electronic bed for a calm, premium product video with a voice-over. Warm evolving synth pads, soft felt piano motifs, '
     + 'gentle sub bass, a light brushed pulse around 90 bpm, airy and spacious, steady low energy that never competes with speech. '
     + 'Slightly tense and dark for the first 25 seconds, then it opens up warm and hopeful and stays even throughout. '

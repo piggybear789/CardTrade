@@ -36,7 +36,7 @@ export const Film: React.FC<{ fmt: Fmt }> = ({ fmt }) => {
       {shots.filter((s): s is MgShot => s.kind === 'mg').map((s) => { const C = MG[s.mg]; return <C key={s.id} fmt={fmt} t={t} shot={s} />; })}
       <DealRail fmt={fmt} t={t} from={CUES.deal.s1} s2={CUES.deal.s2} s3={CUES.deal.s3} to={CUES.deal.end} />
       <Chips fmt={fmt} shots={shots} t={t} />
-      <Captions fmt={fmt} caps={caps} t={t} hideAfter={close.from + 0.2} />
+      {/* v7: no subtitles; the voice and the on-screen labels carry it */}
     </AbsoluteFill>
   );
 };

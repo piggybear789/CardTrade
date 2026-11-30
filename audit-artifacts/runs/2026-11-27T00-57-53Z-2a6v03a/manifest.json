@@ -1,0 +1,1603 @@
+{
+  "runId": "2026-11-27T00-57-53Z-2a6v03a",
+  "startedAt": "2026-11-27T00:57:53.516Z",
+  "durationMs": 170815,
+  "commit": "3824b1f5d0d6bd49a0e18993a0591fbfda1a5262",
+  "schema": "cardtrade_dev",
+  "servers": [
+    {
+      "name": "main",
+      "port": 3100,
+      "paymentsMode": "stripe-test"
+    },
+    {
+      "name": "aux",
+      "port": 3101,
+      "paymentsMode": "mock"
+    }
+  ],
+  "results": [
+    {
+      "declaration": {
+        "id": "journeys.trade-lifecycle",
+        "title": "Trade start to finish: propose, agree, collateral, handover, accept, holds voided",
+        "area": "journeys",
+        "kind": "happy",
+        "provider": "stripe",
+        "members": {
+          "proposer": "seed:carol",
+          "counterpart": "seed:dave"
+        },
+        "viewports": "both",
+        "knownFindings": [
+          "F73",
+          "F74",
+          "F76"
+        ]
+      },
+      "viewport": "desktop",
+      "runId": "2026-11-27T00-57-53Z-2a6v03a",
+      "status": "passed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Dave lists a card worth A$120.00",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:05.646Z",
+          "status": "passed",
+          "durationMs": 4352,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-01.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 1
+        },
+        {
+          "name": "Carol lists a card of equal value to offer",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:10.000Z",
+          "status": "passed",
+          "durationMs": 4257,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-02.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 2
+        },
+        {
+          "name": "Carol proposes a swap from Dave's listing",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:14.257Z",
+          "status": "passed",
+          "durationMs": 2185,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-03.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/39f4426e-cb2f-4592-89d6-393146c89cb3",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/39f4426e-cb2f-4592-89d6-393146c89cb3",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 3
+        },
+        {
+          "name": "Carol sets where and when they meet",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:16.443Z",
+          "status": "passed",
+          "durationMs": 3052,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-04.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 4
+        },
+        {
+          "name": "Dave opens the offer",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:19.496Z",
+          "status": "passed",
+          "durationMs": 1352,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-05.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 5
+        },
+        {
+          "name": "Both are negotiating the same terms",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:20.849Z",
+          "status": "passed",
+          "durationMs": 110,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-05.counterpart.png"
+            }
+          ],
+          "observations": [],
+          "index": 6
+        },
+        {
+          "name": "Dave reads what accepting costs: no fee, trade collateral as a temporary card hold",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:20.960Z",
+          "status": "passed",
+          "durationMs": 269,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-07.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 7
+        },
+        {
+          "name": "Dave accepts the terms",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:21.230Z",
+          "status": "passed",
+          "durationMs": 1122,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-08.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 8
+        },
+        {
+          "name": "The terms are agreed and both cards wait for their hold",
+          "kind": "assert",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:22.354Z",
+          "status": "passed",
+          "durationMs": 332,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-09.proposer.png"
+            }
+          ],
+          "observations": [],
+          "index": 9
+        },
+        {
+          "name": "The hourly trade job places the holds a day before the meeting (called on demand, as Vercel Cron would)",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T00:59:22.687Z",
+          "status": "passed",
+          "durationMs": 11463,
+          "screenshots": [],
+          "observations": [],
+          "index": 10
+        },
+        {
+          "name": "Collateral locks, and Dave sees it live",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:34.151Z",
+          "status": "passed",
+          "durationMs": 341,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-11.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 11
+        },
+        {
+          "name": "Each card carries a live temporary hold in Stripe",
+          "kind": "assert",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:34.494Z",
+          "status": "passed",
+          "durationMs": 879,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-12.proposer.png"
+            }
+          ],
+          "observations": [],
+          "index": 12
+        },
+        {
+          "name": "They meet; Carol confirms the handover",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:35.375Z",
+          "status": "passed",
+          "durationMs": 511,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-13.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 13
+        },
+        {
+          "name": "Dave confirms the handover",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:35.888Z",
+          "status": "passed",
+          "durationMs": 1428,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-14.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 14
+        },
+        {
+          "name": "The 72-hour inspection window opens",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:37.318Z",
+          "status": "passed",
+          "durationMs": 92,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-14.counterpart.png"
+            }
+          ],
+          "observations": [],
+          "index": 15
+        },
+        {
+          "name": "Carol accepts the card she received",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:37.412Z",
+          "status": "passed",
+          "durationMs": 587,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-16.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 16
+        },
+        {
+          "name": "Dave accepts the card he received",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:38.001Z",
+          "status": "passed",
+          "durationMs": 708,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-17.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 17
+        },
+        {
+          "name": "The trade completes for both",
+          "kind": "assert",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:38.710Z",
+          "status": "passed",
+          "durationMs": 590,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-18.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 18
+        },
+        {
+          "name": "Both holds are released: voided in Stripe, nothing charged",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:39.301Z",
+          "status": "passed",
+          "durationMs": 1288,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/step-19.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/77156550-1176-4398-849b-22c26b9e48bd",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 19
+        }
+      ],
+      "videos": [
+        {
+          "member": "proposer",
+          "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/video.proposer.0.webm",
+          "masked": true
+        },
+        {
+          "member": "counterpart",
+          "path": "audit-artifacts/journeys.trade-lifecycle/desktop/2026-11-27T00-57-53Z-2a6v03a/video.counterpart.0.webm",
+          "masked": true
+        }
+      ],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    },
+    {
+      "declaration": {
+        "id": "journeys.trade-lifecycle",
+        "title": "Trade start to finish: propose, agree, collateral, handover, accept, holds voided",
+        "area": "journeys",
+        "kind": "happy",
+        "provider": "stripe",
+        "members": {
+          "proposer": "seed:carol",
+          "counterpart": "seed:dave"
+        },
+        "viewports": "both",
+        "knownFindings": [
+          "F73",
+          "F74",
+          "F76"
+        ]
+      },
+      "viewport": "phone",
+      "runId": "2026-11-27T00-57-53Z-2a6v03a",
+      "status": "passed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Dave lists a card worth A$120.00",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:06.044Z",
+          "status": "passed",
+          "durationMs": 7167,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-01.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 1
+        },
+        {
+          "name": "Carol lists a card of equal value to offer",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:13.212Z",
+          "status": "passed",
+          "durationMs": 6901,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-02.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 2
+        },
+        {
+          "name": "Carol proposes a swap from Dave's listing",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:20.114Z",
+          "status": "passed",
+          "durationMs": 5842,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-03.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/06a18ba5-dbd5-4a16-bd4b-1fd07b3d2229",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "proposer",
+              "url": "http://localhost:3100/listings/06a18ba5-dbd5-4a16-bd4b-1fd07b3d2229",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 3
+        },
+        {
+          "name": "Carol sets where and when they meet",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:25.957Z",
+          "status": "passed",
+          "durationMs": 15598,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-04.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 4
+        },
+        {
+          "name": "Dave opens the offer",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:41.555Z",
+          "status": "passed",
+          "durationMs": 1473,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-05.counterpart.png"
+            }
+          ],
+          "observations": [],
+          "index": 5
+        },
+        {
+          "name": "Both are negotiating the same terms",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:43.029Z",
+          "status": "passed",
+          "durationMs": 393,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-06.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 6
+        },
+        {
+          "name": "Dave reads what accepting costs: no fee, trade collateral as a temporary card hold",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:43.422Z",
+          "status": "passed",
+          "durationMs": 883,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-07.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 7
+        },
+        {
+          "name": "Dave accepts the terms",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:44.306Z",
+          "status": "passed",
+          "durationMs": 1903,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-08.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 8
+        },
+        {
+          "name": "The terms are agreed and both cards wait for their hold",
+          "kind": "assert",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:46.210Z",
+          "status": "passed",
+          "durationMs": 331,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-09.proposer.png"
+            }
+          ],
+          "observations": [],
+          "index": 9
+        },
+        {
+          "name": "The hourly trade job places the holds a day before the meeting (called on demand, as Vercel Cron would)",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T00:59:46.542Z",
+          "status": "passed",
+          "durationMs": 10632,
+          "screenshots": [],
+          "observations": [],
+          "index": 10
+        },
+        {
+          "name": "Collateral locks, and Dave sees it live",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T00:59:57.176Z",
+          "status": "passed",
+          "durationMs": 653,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-11.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 11
+        },
+        {
+          "name": "Each card carries a live temporary hold in Stripe",
+          "kind": "assert",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T00:59:57.829Z",
+          "status": "passed",
+          "durationMs": 2246,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-12.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 12
+        },
+        {
+          "name": "They meet; Carol confirms the handover",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T01:00:00.076Z",
+          "status": "passed",
+          "durationMs": 1551,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-13.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 13
+        },
+        {
+          "name": "Dave confirms the handover",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T01:00:01.628Z",
+          "status": "passed",
+          "durationMs": 2225,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-14.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 14
+        },
+        {
+          "name": "The 72-hour inspection window opens",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T01:00:03.854Z",
+          "status": "passed",
+          "durationMs": 474,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-15.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 15
+        },
+        {
+          "name": "Carol accepts the card she received",
+          "kind": "action",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T01:00:04.329Z",
+          "status": "passed",
+          "durationMs": 2094,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-16.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 16
+        },
+        {
+          "name": "Dave accepts the card he received",
+          "kind": "action",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T01:00:06.424Z",
+          "status": "passed",
+          "durationMs": 2765,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-17.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 17
+        },
+        {
+          "name": "The trade completes for both",
+          "kind": "assert",
+          "members": [
+            "proposer"
+          ],
+          "startedAt": "2026-11-27T01:00:09.190Z",
+          "status": "passed",
+          "durationMs": 643,
+          "screenshots": [
+            {
+              "member": "proposer",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-18.proposer.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"(unnamed)\" animates opacity on (element), outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "(unnamed)",
+                "properties": "opacity",
+                "target": "(element)"
+              },
+              "member": "proposer",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 18
+        },
+        {
+          "name": "Both holds are released: voided in Stripe, nothing charged",
+          "kind": "assert",
+          "members": [
+            "counterpart"
+          ],
+          "startedAt": "2026-11-27T01:00:09.833Z",
+          "status": "passed",
+          "durationMs": 2121,
+          "screenshots": [
+            {
+              "member": "counterpart",
+              "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/step-19.counterpart.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "counterpart",
+              "url": "http://localhost:3100/trades/5771b6d2-0623-4ec5-b161-45163d0134ae",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 19
+        }
+      ],
+      "videos": [
+        {
+          "member": "proposer",
+          "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/video.proposer.0.webm",
+          "masked": true
+        },
+        {
+          "member": "counterpart",
+          "path": "audit-artifacts/journeys.trade-lifecycle/phone/2026-11-27T00-57-53Z-2a6v03a/video.counterpart.0.webm",
+          "masked": true
+        }
+      ],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    }
+  ],
+  "leftInStripe": [
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgDVfKEPlyX260L0rRwAVHd",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgDVgKEPlyX260L1jpoxRBo",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgDW2KEPlyX260L0Hcj6REX",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgDW4KEPlyX260L06QxldF2",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    }
+  ]
+}

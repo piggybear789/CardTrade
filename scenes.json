@@ -1,0 +1,48 @@
+{
+  "url": "http://localhost:3001/",
+  "brand": "#4f46e5",
+  "storage_state": "c:/dev/Marketplace/demo-video/noditto/auth/bob.json",
+  "hide": ["nextjs-portal", "[data-sonner-toaster]"],
+  "camera": {"click_zoom": 1.25, "type_zoom": 1.4, "max_zoom": 1.6},
+  "scenes": [
+    {
+      "id": "intro",
+      "voice": "Buying a card on NoDitto. Your money is held until you accept the card.",
+      "card": {"title": "Buying a card", "subtitle": "Your money is held until you accept the card.", "url": "noditto.app"}
+    },
+    {
+      "id": "browse",
+      "voice": "Start in the marketplace. Every seller here has had their ID checked by Stripe.",
+      "min": 6,
+      "actions": [
+        {"goto": "/"},
+        {"wait_for": {"text": "All listings"}},
+        {"pause": 0.8},
+        {"focus": {"text": "Every seller ID-checked by Stripe"}, "zoom": 1.5, "for": 3},
+        {"pause": 1.5}
+      ]
+    },
+    {
+      "id": "filter",
+      "voice": "Pick a game to narrow the listings. Here, Pok\u00e9mon.",
+      "min": 5,
+      "actions": [
+        {"click": {"role": "button", "name": "Pok\u00e9mon"}, "at": "Pok\u00e9mon"},
+        {"wait_for": 1200},
+        {"pause": 1.2}
+      ]
+    },
+    {
+      "id": "listing",
+      "voice": "Open a listing to see the photos, the condition and the seller.",
+      "min": 6,
+      "actions": [
+        {"click": {"text": "1999 Pok\u00e9mon Base Set Charizard"}, "at": "listing"},
+        {"wait_for": {"text": "Charizard"}},
+        {"pause": 1.5},
+        {"scroll_by": 300},
+        {"pause": 1.5}
+      ]
+    }
+  ]
+}

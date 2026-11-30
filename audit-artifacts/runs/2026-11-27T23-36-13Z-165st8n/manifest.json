@@ -1,0 +1,51 @@
+{
+  "runId": "2026-11-27T23-36-13Z-165st8n",
+  "startedAt": "2026-11-27T23:36:13.000Z",
+  "commit": "unknown",
+  "schema": "cardtrade_dev",
+  "durationMs": 0,
+  "servers": [],
+  "results": [],
+  "leftInStripe": [
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYhzKEPlyX260L1NmQuNpQ",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYi3KEPlyX260L0mmL9Skm",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYi4KEPlyX260L1x3X8dYw",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYitKEPlyX260L0L6jhmKC",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYjcKEPlyX260L1b2m8bUT",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYjdKEPlyX260L1W69o0XX",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYjeKEPlyX260L1p9qWm3z",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    },
+    {
+      "type": "payment_intent",
+      "id": "pi_3UgYjfKEPlyX260L0HnaHzpv",
+      "reason": "PaymentIntent is succeeded; Stripe keeps it"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "runId": "2026-11-26T15-55-19Z-atgrhcg",
+  "startedAt": "2026-11-26T15:55:19.980Z",
+  "durationMs": 105167,
+  "commit": "4667fedd1c6bd60d4b08317e18396f60a387a497",
+  "schema": "cardtrade_dev",
+  "servers": [
+    {
+      "name": "main",
+      "port": 3100,
+      "paymentsMode": "stripe-test"
+    },
+    {
+      "name": "aux",
+      "port": 3101,
+      "paymentsMode": "mock"
+    }
+  ],
+  "results": [
+    {
+      "declaration": {
+        "id": "listings.create-single-and-shopfront",
+        "title": "Verified seller creates SINGLE and Multiple items listings and edits them",
+        "area": "listings",
+        "kind": "happy",
+        "provider": "stripe",
+        "members": {
+          "seller": "seed:alice"
+        },
+        "viewports": "both"
+      },
+      "viewport": "desktop",
+      "runId": "2026-11-26T15-55-19Z-atgrhcg",
+      "status": "passed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Open /listings/new and create a SINGLE listing",
+          "kind": "action",
+          "members": [
+            "seller"
+          ],
+          "startedAt": "2026-11-26T15:56:27.764Z",
+          "status": "passed",
+          "durationMs": 4362,
+          "screenshots": [
+            {
+              "member": "seller",
+              "path": "audit-artifacts/listings.create-single-and-shopfront/desktop/2026-11-26T15-55-19Z-atgrhcg/step-01.seller.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 1
+        },
+        {
+          "name": "Create a Multiple items listing with shopfront copy",
+          "kind": "action",
+          "members": [
+            "seller"
+          ],
+          "startedAt": "2026-11-26T15:56:32.128Z",
+          "status": "passed",
+          "durationMs": 3161,
+          "screenshots": [
+            {
+              "member": "seller",
+              "path": "audit-artifacts/listings.create-single-and-shopfront/desktop/2026-11-26T15-55-19Z-atgrhcg/step-02.seller.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 2
+        }
+      ],
+      "videos": [],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    },
+    {
+      "declaration": {
+        "id": "listings.create-single-and-shopfront",
+        "title": "Verified seller creates SINGLE and Multiple items listings and edits them",
+        "area": "listings",
+        "kind": "happy",
+        "provider": "stripe",
+        "members": {
+          "seller": "seed:alice"
+        },
+        "viewports": "both"
+      },
+      "viewport": "phone",
+      "runId": "2026-11-26T15-55-19Z-atgrhcg",
+      "status": "passed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Open /listings/new and create a SINGLE listing",
+          "kind": "action",
+          "members": [
+            "seller"
+          ],
+          "startedAt": "2026-11-26T15:56:28.160Z",
+          "status": "passed",
+          "durationMs": 5517,
+          "screenshots": [
+            {
+              "member": "seller",
+              "path": "audit-artifacts/listings.create-single-and-shopfront/phone/2026-11-26T15-55-19Z-atgrhcg/step-01.seller.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 1
+        },
+        {
+          "name": "Create a Multiple items listing with shopfront copy",
+          "kind": "action",
+          "members": [
+            "seller"
+          ],
+          "startedAt": "2026-11-26T15:56:33.679Z",
+          "status": "passed",
+          "durationMs": 5349,
+          "screenshots": [
+            {
+              "member": "seller",
+              "path": "audit-artifacts/listings.create-single-and-shopfront/phone/2026-11-26T15-55-19Z-atgrhcg/step-02.seller.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "seller",
+              "url": "http://localhost:3100/listings/new",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 2
+        }
+      ],
+      "videos": [],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    }
+  ],
+  "leftInStripe": []
+}

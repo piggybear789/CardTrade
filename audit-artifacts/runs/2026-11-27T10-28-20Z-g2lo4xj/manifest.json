@@ -1,0 +1,21 @@
+{
+  "runId": "2026-11-27T10-28-20Z-g2lo4xj",
+  "startedAt": "2026-11-27T10:28:20.844Z",
+  "durationMs": 50847,
+  "commit": "a455202f5c50c2db8eff3d82bc2c6ee1263799ab",
+  "schema": "cardtrade_dev",
+  "servers": [
+    {
+      "name": "main",
+      "port": 3100,
+      "paymentsMode": "stripe-test"
+    },
+    {
+      "name": "aux",
+      "port": 3101,
+      "paymentsMode": "mock"
+    }
+  ],
+  "results": [],
+  "leftInStripe": []
+}

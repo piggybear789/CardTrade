@@ -1,0 +1,608 @@
+{
+  "runId": "2026-11-27T22-30-34Z-v9cmqgs",
+  "startedAt": "2026-11-27T22:30:34.246Z",
+  "durationMs": 162339,
+  "commit": "12654df8a682a7ba3c5229149117ddc1f395e16d",
+  "schema": "cardtrade_dev",
+  "servers": [
+    {
+      "name": "main",
+      "port": 3100,
+      "paymentsMode": "stripe-test"
+    },
+    {
+      "name": "aux",
+      "port": 3101,
+      "paymentsMode": "mock"
+    }
+  ],
+  "results": [
+    {
+      "declaration": {
+        "id": "trades.shopfront.refused-as-offering-side",
+        "title": "A Multiple items listing cannot be put up as the offering side",
+        "area": "trades",
+        "kind": "refusal",
+        "provider": "stripe",
+        "members": {
+          "alice": "seed:alice"
+        },
+        "viewports": "both",
+        "requiresSeed": [
+          "alice",
+          "bob",
+          "trade-pair-a-alice"
+        ]
+      },
+      "viewport": "desktop",
+      "runId": "2026-11-27T22-30-34Z-v9cmqgs",
+      "status": "passed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Seed records present: alice, bob, trade-pair-a-alice",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:52.480Z",
+          "status": "passed",
+          "durationMs": 363,
+          "screenshots": [],
+          "observations": [],
+          "index": 1
+        },
+        {
+          "name": "Alice lists Multiple items; Bob lists a card",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:52.850Z",
+          "status": "passed",
+          "durationMs": 139,
+          "screenshots": [],
+          "observations": [],
+          "index": 2
+        },
+        {
+          "name": "The offer form does not list Alice's Multiple items listing",
+          "kind": "action",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:52.990Z",
+          "status": "passed",
+          "durationMs": 2083,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.refused-as-offering-side/desktop/2026-11-27T22-30-34Z-v9cmqgs/step-03.alice.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/af3c5b7d-0fc3-4ca5-9758-13acdf2d5f65",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/af3c5b7d-0fc3-4ca5-9758-13acdf2d5f65",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/af3c5b7d-0fc3-4ca5-9758-13acdf2d5f65",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/af3c5b7d-0fc3-4ca5-9758-13acdf2d5f65",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/af3c5b7d-0fc3-4ca5-9758-13acdf2d5f65",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/af3c5b7d-0fc3-4ca5-9758-13acdf2d5f65",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 3
+        },
+        {
+          "name": "Offering it from the mobile app is refused",
+          "kind": "assert",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:55.074Z",
+          "status": "passed",
+          "durationMs": 382,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.refused-as-offering-side/desktop/2026-11-27T22-30-34Z-v9cmqgs/step-03.alice.png"
+            }
+          ],
+          "observations": [],
+          "index": 4
+        }
+      ],
+      "videos": [],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    },
+    {
+      "declaration": {
+        "id": "trades.shopfront.refused-as-offering-side",
+        "title": "A Multiple items listing cannot be put up as the offering side",
+        "area": "trades",
+        "kind": "refusal",
+        "provider": "stripe",
+        "members": {
+          "alice": "seed:alice"
+        },
+        "viewports": "both",
+        "requiresSeed": [
+          "alice",
+          "bob",
+          "trade-pair-a-alice"
+        ]
+      },
+      "viewport": "phone",
+      "runId": "2026-11-27T22-30-34Z-v9cmqgs",
+      "status": "passed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Seed records present: alice, bob, trade-pair-a-alice",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:57.197Z",
+          "status": "passed",
+          "durationMs": 290,
+          "screenshots": [],
+          "observations": [],
+          "index": 1
+        },
+        {
+          "name": "Alice lists Multiple items; Bob lists a card",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:57.492Z",
+          "status": "passed",
+          "durationMs": 98,
+          "screenshots": [],
+          "observations": [],
+          "index": 2
+        },
+        {
+          "name": "The offer form does not list Alice's Multiple items listing",
+          "kind": "action",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:57.591Z",
+          "status": "passed",
+          "durationMs": 4885,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.refused-as-offering-side/phone/2026-11-27T22-30-34Z-v9cmqgs/step-03.alice.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/0ca186b1-f938-4d62-b555-a193ad715d52",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/0ca186b1-f938-4d62-b555-a193ad715d52",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/0ca186b1-f938-4d62-b555-a193ad715d52",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/0ca186b1-f938-4d62-b555-a193ad715d52",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/0ca186b1-f938-4d62-b555-a193ad715d52",
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"exit\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "exit",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/0ca186b1-f938-4d62-b555-a193ad715d52",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 3
+        },
+        {
+          "name": "Offering it from the mobile app is refused",
+          "kind": "assert",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:32:02.477Z",
+          "status": "passed",
+          "durationMs": 228,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.refused-as-offering-side/phone/2026-11-27T22-30-34Z-v9cmqgs/step-03.alice.png"
+            }
+          ],
+          "observations": [],
+          "index": 4
+        }
+      ],
+      "videos": [],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    },
+    {
+      "declaration": {
+        "id": "trades.shopfront.side-valued-at-offer",
+        "title": "Trading for cards out of a Multiple items listing values that side at the offer",
+        "area": "trades",
+        "kind": "happy",
+        "provider": "stripe",
+        "members": {
+          "alice": "seed:alice",
+          "bob": "seed:bob"
+        },
+        "viewports": "both",
+        "requiresSeed": [
+          "alice",
+          "bob",
+          "trade-pair-a-alice"
+        ]
+      },
+      "viewport": "desktop",
+      "runId": "2026-11-27T22-30-34Z-v9cmqgs",
+      "status": "failed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Seed records present: alice, bob, trade-pair-a-alice",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:52.530Z",
+          "status": "passed",
+          "durationMs": 337,
+          "screenshots": [],
+          "observations": [],
+          "index": 1
+        },
+        {
+          "name": "Alice lists a card; Bob lists Multiple items with a A$500.00 \"from\" price",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:52.872Z",
+          "status": "passed",
+          "durationMs": 114,
+          "screenshots": [],
+          "observations": [],
+          "index": 2
+        },
+        {
+          "name": "Alice: opens the offer",
+          "kind": "action",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:52.988Z",
+          "status": "passed",
+          "durationMs": 1720,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.side-valued-at-offer/desktop/2026-11-27T22-30-34Z-v9cmqgs/step-03.alice.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/e5cf7f2a-91fd-4e52-83c1-68bbb2c205c2",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/e5cf7f2a-91fd-4e52-83c1-68bbb2c205c2",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/e5cf7f2a-91fd-4e52-83c1-68bbb2c205c2",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 3
+        },
+        {
+          "name": "Alice: sends the offer",
+          "kind": "action",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:54.710Z",
+          "status": "failed",
+          "durationMs": 45177,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.side-valued-at-offer/desktop/2026-11-27T22-30-34Z-v9cmqgs/step-04.alice.png"
+            }
+          ],
+          "observations": [],
+          "error": "expect(locator).toBeHidden() failed\n\nLocator:  getByRole('dialog').filter({ has: getByRole('heading', { name: 'Propose a trade' }) })\nExpected: hidden\nReceived: visible\nTimeout:  45000ms\n\nCall log:\n  - Expect \"toBeHidden\" with timeout 45000ms\n  - waiting for getByRole('dialog').filter({ has: getByRole('heading', { name: 'Propose a trade' }) })\n    92 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" data-state=\"open\" id=\"radix-_R_imejl5fiv5ubqpfidb_\" aria-labelledby=\"radix-_R_imejl5fiv5ubqpfidbH1_\" aria-describedby=\"radix-_R_imejl5fiv5ubqpfidbH2_\" class=\"fixed z-50 flex w-full flex-col border bg-card text-card-foreground shadow-lg outline-none duration-200 focus-visible:border-ring inset-x-0 bottom-[var(--keyboard-inset,0px)] top-auto max-h-[min(92dvh,calc(100dvh-env(safe-area-inset-top)-var(--keyboard-inset,0px)))] translate-x-0 translate-y-0 overscroll-contai…>…</div>\n       - unexpected value \"visible\"\n",
+          "index": 4
+        }
+      ],
+      "videos": [],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    },
+    {
+      "declaration": {
+        "id": "trades.shopfront.side-valued-at-offer",
+        "title": "Trading for cards out of a Multiple items listing values that side at the offer",
+        "area": "trades",
+        "kind": "happy",
+        "provider": "stripe",
+        "members": {
+          "alice": "seed:alice",
+          "bob": "seed:bob"
+        },
+        "viewports": "both",
+        "requiresSeed": [
+          "alice",
+          "bob",
+          "trade-pair-a-alice"
+        ]
+      },
+      "viewport": "phone",
+      "runId": "2026-11-27T22-30-34Z-v9cmqgs",
+      "status": "failed",
+      "retries": 0,
+      "steps": [
+        {
+          "name": "Seed records present: alice, bob, trade-pair-a-alice",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:53.086Z",
+          "status": "passed",
+          "durationMs": 332,
+          "screenshots": [],
+          "observations": [],
+          "index": 1
+        },
+        {
+          "name": "Alice lists a card; Bob lists Multiple items with a A$500.00 \"from\" price",
+          "kind": "arrange",
+          "members": [],
+          "startedAt": "2026-11-27T22:31:53.426Z",
+          "status": "passed",
+          "durationMs": 104,
+          "screenshots": [],
+          "observations": [],
+          "index": 2
+        },
+        {
+          "name": "Alice: opens the offer",
+          "kind": "action",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:53.533Z",
+          "status": "passed",
+          "durationMs": 4188,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.side-valued-at-offer/phone/2026-11-27T22-30-34Z-v9cmqgs/step-03.alice.png"
+            }
+          ],
+          "observations": [
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/7a3d8b3f-d45c-427d-8c5b-bc332c5465a2",
+              "message": "HTTP 404: http://localhost:3100/_vercel/insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "network",
+              "member": "alice",
+              "url": "http://localhost:3100/listings/7a3d8b3f-d45c-427d-8c5b-bc332c5465a2",
+              "message": "HTTP 404: http://localhost:3100/_vercel/speed-insights/script.js",
+              "detail": {
+                "kind": "response",
+                "status": 404,
+                "requestUrl": "http://localhost:3100/_vercel/speed-insights/script.js"
+              },
+              "severity": "advisory",
+              "source": "automated"
+            },
+            {
+              "check": "motion",
+              "message": "Decorative motion: \"enter\" animates opacity, transform on .fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0, outside any dialog, sheet, menu, popover, tooltip, toast or spinner.",
+              "detail": {
+                "animation": "enter",
+                "properties": "opacity,transform",
+                "target": ".fixed.inset-0.z-50.bg-obsidian/80.data-[state=open]:animate-in.data-[state=open]:fade-in-0"
+              },
+              "member": "alice",
+              "url": "http://localhost:3100/listings/7a3d8b3f-d45c-427d-8c5b-bc332c5465a2",
+              "severity": "advisory",
+              "source": "automated"
+            }
+          ],
+          "index": 3
+        },
+        {
+          "name": "Alice: sends the offer",
+          "kind": "action",
+          "members": [
+            "alice"
+          ],
+          "startedAt": "2026-11-27T22:31:57.722Z",
+          "status": "failed",
+          "durationMs": 46115,
+          "screenshots": [
+            {
+              "member": "alice",
+              "path": "audit-artifacts/trades.shopfront.side-valued-at-offer/phone/2026-11-27T22-30-34Z-v9cmqgs/step-04.alice.png"
+            }
+          ],
+          "observations": [],
+          "error": "expect(locator).toBeHidden() failed\n\nLocator:  getByRole('dialog').filter({ has: getByRole('heading', { name: 'Propose a trade' }) })\nExpected: hidden\nReceived: visible\nTimeout:  45000ms\n\nCall log:\n  - Expect \"toBeHidden\" with timeout 45000ms\n  - waiting for getByRole('dialog').filter({ has: getByRole('heading', { name: 'Propose a trade' }) })\n    92 × locator resolved to <div role=\"dialog\" tabindex=\"-1\" data-state=\"open\" id=\"radix-_R_15l5fiv5ubqpfidb_\" aria-labelledby=\"radix-_R_15l5fiv5ubqpfidbH1_\" aria-describedby=\"radix-_R_15l5fiv5ubqpfidbH2_\" class=\"fixed z-50 flex w-full flex-col border bg-card text-card-foreground shadow-lg outline-none duration-200 focus-visible:border-ring inset-x-0 bottom-[var(--keyboard-inset,0px)] top-auto max-h-[min(92dvh,calc(100dvh-env(safe-area-inset-top)-var(--keyboard-inset,0px)))] translate-x-0 translate-y-0 overscroll-contain roun…>…</div>\n       - unexpected value \"visible\"\n",
+          "index": 4
+        }
+      ],
+      "videos": [],
+      "forced": [],
+      "paymentsMode": "stripe-test",
+      "simulated": false
+    }
+  ],
+  "leftInStripe": []
+}

@@ -8,7 +8,7 @@
 // A trade has no single cover photo, because its subject is an exchange rather than an
 // object, so the thumbnail slot carries the swap glyph instead.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { ArrowsLeftRightIcon } from '@/components/ui/icons';
 

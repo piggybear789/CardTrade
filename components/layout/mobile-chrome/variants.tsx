@@ -1,7 +1,7 @@
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { HeaderSearch } from '@/components/layout/HeaderSearch';
 import { LogoMark } from '@/components/layout/Logo';

@@ -11,7 +11,7 @@
 // decides anything itself.
 
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 

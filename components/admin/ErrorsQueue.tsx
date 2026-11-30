@@ -14,7 +14,7 @@
 // here is shown to a member, and no member data beyond a display name is rendered.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { ErrorGroupActions } from '@/components/admin/ErrorGroupActions';
 import { Badge } from '@/components/ui/badge';

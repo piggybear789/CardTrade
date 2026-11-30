@@ -18,22 +18,13 @@ import {
 import { ContractImageLightbox } from '@/components/contract/ContractImageLightbox';
 import { ListingPhotoEmpty } from '@/components/listings/ListingPhotoEmpty';
 import { StorageImage } from '@/components/ui/storage-image';
+import { FRAME_SIZES, SLIDE_SIZES } from '@/components/listings/galleryImageSizes';
 import { cn } from '@/lib/utils';
 import type { ImageDim } from '@/lib/images/dimensions';
 
-/**
- * Painted width of the main frame, for `srcset` selection.
- *
- * The desktop listing pane is one of two `lg:flex-1` columns, so the frame is
- * about half the content box once the thumbnail rail is taken off it. Below `lg`
- * the only caller of `stage` is a contract panel at full width.
- */
-const FRAME_SIZES = '(max-width: 1023px) 100vw, 45vw';
-
-/**
- * Painted width of one carousel slide: a phone, edge to edge.
- */
-const SLIDE_SIZES = '100vw';
+// The frame and slide widths (`FRAME_SIZES`, `SLIDE_SIZES`) live in
+// `galleryImageSizes.ts`, shared with the catalog tile's photo preload, which must ask
+// for exactly what this gallery will draw.
 
 /** Painted width of a filmstrip thumbnail — `size-14`, i.e. 3.5rem. */
 const THUMB_SIZES = '56px';

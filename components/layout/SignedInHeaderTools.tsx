@@ -7,7 +7,7 @@
 // Sell, then Messages and the bell, then the avatar. The look and the reasons for it
 // are in `HeaderControls`.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import { ChatCircleIcon } from '@/components/ui/icons';

@@ -63,6 +63,8 @@ export interface UseNotificationsResult {
   markReadLocal: (id: string) => void;
   /** Optimistically mark all notifications read in local state. */
   markAllReadLocal: () => void;
+  /** Roll an optimistic read back: these rows are unread again (the save failed). */
+  markUnreadLocal: (ids: readonly string[]) => void;
 }
 
 /** Base delay (ms) for the reconnect backoff. */
@@ -258,6 +260,14 @@ export function useNotifications(
     );
   }, []);
 
+  const markUnreadLocal = useCallback((ids: readonly string[]) => {
+    if (ids.length === 0) return;
+    const rollback = new Set(ids);
+    setNotifications((prev) =>
+      prev.map((n) => (rollback.has(n.id) ? { ...n, read_at: null } : n)),
+    );
+  }, []);
+
   useEffect(() => {
     const supabase = supabaseRef.current;
     if (!supabase || !meId) return;
@@ -404,5 +414,6 @@ export function useNotifications(
     connectionStatus,
     markReadLocal,
     markAllReadLocal,
+    markUnreadLocal,
   };
 }

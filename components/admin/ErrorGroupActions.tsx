@@ -7,11 +7,11 @@
 // itself when the error happens again, so the only decision an operator makes is "this
 // is fixed", and the error log checks that claim for them.
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
-import { CheckIcon, CircleNotchIcon } from '@/components/ui/icons';
+import { CheckIcon } from '@/components/ui/icons';
 
 import { Button } from '@/components/ui/button';
 import { resolveErrorGroup } from '@/lib/actions/admin';
@@ -26,9 +26,13 @@ const ERROR_MESSAGES: Record<string, string> = {
 
 export function ErrorGroupActions({ fingerprint }: { fingerprint: string }) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
+  // OPTIMISTIC: the group reads as resolved on the press, and the save runs behind it.
+  // A refusal puts the button back with the reason.
+  const [resolved, setResolved] = useState(false);
 
   function resolve() {
+    setResolved(true);
     startTransition(async () => {
       const result = await resolveErrorGroup(fingerprint);
       if (result.ok) {
@@ -40,17 +44,23 @@ export function ErrorGroupActions({ fingerprint }: { fingerprint: string }) {
         router.refresh();
         return;
       }
+      setResolved(false);
       toast.error(ERROR_MESSAGES[result.error] ?? result.message ?? 'Action failed.');
     });
   }
 
-  return (
-    <Button type="button" size="sm" disabled={isPending} onClick={resolve}>
-      {isPending ? (
-        <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-      ) : (
+  if (resolved) {
+    return (
+      <span className="inline-flex min-h-9 items-center gap-tight text-body font-medium text-muted-foreground">
         <Icon icon={CheckIcon} aria-hidden />
-      )}
+        Resolved
+      </span>
+    );
+  }
+
+  return (
+    <Button type="button" size="sm" onClick={resolve}>
+      <Icon icon={CheckIcon} aria-hidden />
       Mark resolved
     </Button>
   );

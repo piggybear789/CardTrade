@@ -8,7 +8,8 @@ import type { ReactNode } from 'react';
  * gold grid left over from an earlier palette. Under the dark desktop header that read
  * as one dark slab; under the light phone chrome it read as a modal over a blacked-out
  * page. Signing in is a page of the product, so it wears the product's own surface,
- * lifted by a soft pastel mesh (`.auth-backdrop` in globals.css) rather than a stage.
+ * with the References landing's soft iris glow behind the form (`.auth-backdrop` in
+ * globals.css) rather than a stage.
  *
  * The height subtracts `--chrome-top` (see globals.css) so a short form centres in
  * the visible space without leaving a permanent sliver of document scroll.

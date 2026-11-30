@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { ArrowsLeftRightIcon, HandCoinsIcon, SignInIcon } from '@/components/ui/icons';
 

@@ -1,11 +1,13 @@
 import type { CSSProperties } from 'react';
 import { memo } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
+import { ListingLink } from '@/components/listings/ListingLink';
 import Image from 'next/image';
 import { Icon } from '@/components/ui/icon';
 import { CardsThreeIcon, HeartIcon, StarIcon } from '@/components/ui/icons';
 import { ListingPhotoEmpty } from '@/components/listings/ListingPhotoEmpty';
 import { NewListingPill } from '@/components/listings/NewListingPill';
+import { PHOTO_LABEL } from '@/components/listings/photoLabel';
 import { TrustedSellerBadge } from '@/components/identity/TrustedSellerBadge';
 
 import { Card } from '@/components/ui/card';
@@ -93,7 +95,7 @@ function unavailableLabelFor(item: CatalogItem): string | undefined {
  * Compact browse tile. 3:4 cover at md and up, unchanged; below md it is square
  * by default, or the photo's own shape when the caller passes
  * {@link ItemCardProps.coverDim}, which is what staggers the phone
- * mosaic. Title, iris price, seller. Location stays off the phone tile.
+ * mosaic. Game, title, price, seller. Location stays off the phone tile.
  * Marketplace grid, My Listings, Saved, and seller shops.
  *
  * Memoised because the marketplace grid re-renders on every browse-state change
@@ -163,7 +165,12 @@ export const CatalogItemCard = memo(function CatalogItemCard({
       />
       <div
         className={cn(
-          'relative overflow-hidden bg-muted',
+          // `border-b`, the card's own hairline (2026-11-30): a scan on a white
+          // background had no bottom edge, so the photo ran into the text block and
+          // the game line read as part of the picture. Under a dark photo it is not
+          // seen. Inside the square: `box-sizing: border-box` keeps the cover's
+          // aspect ratio on the border box, so the tile is no taller.
+          'relative overflow-hidden border-b border-border bg-muted',
           // `pointer-events-none` SO THE PHOTO IS ACTUALLY PART OF THE LINK.
           //
           // The hit area is `absolute inset-0 z-0`. This container is a LATER,
@@ -232,10 +239,14 @@ export const CatalogItemCard = memo(function CatalogItemCard({
           </span>
         ) : null}
         {/* THE TOP-LEFT STACK: what kind of listing, then how fresh. One column so
-            the two never overlap and the heart keeps the top-right corner. */}
-        <div className="absolute left-1.5 top-1.5 z-[1] flex flex-col items-start gap-1">
+            the two never overlap and the heart keeps the top-right corner.
+
+            10px in, not the heart's 6px: a 24px label there sits on the same centre
+            line as the 32px heart chip. Both labels are one style (`photoLabel.ts`);
+            "Multiple items" was a dark tint beside a white "New". */}
+        <div className="absolute left-2.5 top-2.5 z-[1] flex flex-col items-start gap-1">
           {isShopfront ? (
-            <span className="inline-flex items-center gap-0.5 rounded-sm bg-obsidian/75 px-1.5 py-0.5 text-meta font-medium text-mist">
+            <span className={PHOTO_LABEL}>
               <Icon icon={CardsThreeIcon} className="size-3" aria-hidden />
               Multiple items
             </span>
@@ -283,7 +294,10 @@ export const CatalogItemCard = memo(function CatalogItemCard({
               )}
             />
           ) : (
-            <span className="absolute right-1.5 top-1.5 z-10 inline-flex h-8 items-center gap-0.5 rounded-md bg-card/90 px-2 text-meta font-medium tabular-nums text-foreground shadow-[0_1px_3px_hsl(var(--obsidian)/0.18)] backdrop-blur-sm">
+            // The SAME chip as the button above, edge and fill included. It was still
+            // the old translucent, blurred, shadowed pill, so a guest (who never gets
+            // the button) saw a different chip from a member.
+            <span className="absolute right-1.5 top-1.5 z-10 inline-flex h-8 items-center gap-0.5 rounded-md border border-foreground/10 bg-card px-2 text-meta font-medium tabular-nums text-foreground">
               <Icon icon={HeartIcon} className="size-[18px] translate-y-px" aria-hidden />
               {item.watch_count}
               <span className="sr-only"> saves</span>
@@ -296,44 +310,56 @@ export const CatalogItemCard = memo(function CatalogItemCard({
           padding, so the whole block read as one crushed paragraph rather than
           four distinct facts. */}
       <div className="pointer-events-none relative flex min-w-0 flex-col gap-tight px-cozy pb-2.5 pt-snug">
-        {/* TWO LINES AT EVERY WIDTH. This used to add `md:truncate`, so the
-            WIDER screen showed less of the string — and for a graded card the
-            set, year and grade all live in the tail that got cut. */}
-        {/* `min-h-[2lh]`: always TWO lines tall. A one-line title made its tile 22px
-            shorter than the next, so a grid row's height (and the mosaic column's)
-            depended on how long sellers' titles happened to be. That still holds
-            in the uniform grid, so the floor is kept wherever the tile is NOT in the
-            phone mosaic. In the mosaic (2026-11-29) the title takes its own height,
-            as on Xianyu: the columns are meant to fall out of step. */}
-        {/* The tile's hover: the title underlines, on a pointer that can hover. */}
-        <h3
-          className={cn(
-            'line-clamp-2 text-body font-medium text-foreground underline-offset-2 [@media(hover:hover)]:group-hover:underline',
-            inMosaic ? 'md:min-h-[2lh]' : 'min-h-[2lh]',
-          )}
-        >
-          {item.title}
-        </h3>
-        {/* THE GAME ONLY. Condition used to follow it behind a hairline — the
-            reasoning was that condition is the largest block in the filter rail
-            and the grid never confirmed it, so filtering to "Graded" showed
-            nothing that said graded.
-            
-            Dropped because the title already carries it where it matters. A
-            graded card is titled "BGS 10 Black Label Mimikyu": the grader, the
-            grade and the label are right there, and "| Graded" underneath added a
-            coarser restatement of a fact the buyer had already read. For the
-            ungraded conditions it was competing for a row that has about 125px
-            to spend, against a category that is the more useful sort key.
-            
-            The filter-confirmation argument is real but belongs to a surface with
-            room — the listing page states condition in full. */}
-        {/* THE GAME ONLY, again (2026-11-23, product decision). Condition and grade
-            are off the tile: a graded card's grade is already in its title, and the
-            listing page states condition in full. */}
-        <p className="min-w-0 truncate text-body leading-tight text-muted-foreground">
-          {item.category}
-        </p>
+        {/* THE GAME, THEN THE TITLE, as one group with no gap between them. */}
+        <div className="flex min-w-0 flex-col">
+          {/* ABOVE THE TITLE, AT `meta` (2026-11-30). The game sat between the title
+              and the price at the title's own size, so the block read as four equal
+              facts and "Pokémon" competed with the card's name. Set small over the
+              title, as Skillshare, GetYourGuide and the Unity Asset Store set a
+              category (Mobbin), it reads as context, and the title runs straight
+              into its price. */}
+          {/* THE GAME ONLY. Condition used to follow it behind a hairline — the
+              reasoning was that condition is the largest block in the filter rail
+              and the grid never confirmed it, so filtering to "Graded" showed
+              nothing that said graded.
+
+              Dropped because the title already carries it where it matters. A
+              graded card is titled "BGS 10 Black Label Mimikyu": the grader, the
+              grade and the label are right there, and "| Graded" underneath added a
+              coarser restatement of a fact the buyer had already read. For the
+              ungraded conditions it was competing for a row that has about 125px
+              to spend, against a category that is the more useful sort key.
+
+              The filter-confirmation argument is real but belongs to a surface with
+              room — the listing page states condition in full. */}
+          {/* THE GAME ONLY, again (2026-11-23, product decision). Condition and grade
+              are off the tile: a graded card's grade is already in its title, and the
+              listing page states condition in full. */}
+          <p className="min-w-0 truncate text-meta font-medium text-muted-foreground">
+            {item.category}
+          </p>
+          {/* TWO LINES AT EVERY WIDTH. This used to add `md:truncate`, so the
+              WIDER screen showed less of the string — and for a graded card the
+              set, year and grade all live in the tail that got cut. */}
+          {/* `min-h-[2lh]`: always TWO lines tall. A one-line title made its tile 22px
+              shorter than the next, so a grid row's height (and the mosaic column's)
+              depended on how long sellers' titles happened to be. That still holds
+              in the uniform grid, so the floor is kept wherever the tile is NOT in the
+              phone mosaic. In the mosaic (2026-11-29) the title takes its own height,
+              as on Xianyu: the columns are meant to fall out of step. */}
+          {/* `leading-snug` (2026-11-30), the sanctioned leading for a dense two-line
+              row inside a card. At the body token's 1.6 a wrapped title read as two
+              loose lines rather than one name. */}
+          {/* The tile's hover: the title underlines, on a pointer that can hover. */}
+          <h3
+            className={cn(
+              'line-clamp-2 text-body font-medium leading-snug text-foreground underline-offset-2 [@media(hover:hover)]:group-hover:underline',
+              inMosaic ? 'md:min-h-[2lh]' : 'min-h-[2lh]',
+            )}
+          >
+            {item.title}
+          </h3>
+        </div>
         {/* THE PRICE. No "incl. fees" note on the tile (2026-11-23, product
             decision); the listing page states the fee. */}
         <div className="flex min-w-0 items-center gap-snug">
@@ -456,8 +482,11 @@ function ItemCardHitArea({
   className?: string;
 }) {
   return (
-    <Link
+    // On intent this warms the listing page AND its first photo at the gallery's size,
+    // the same URL the listing page builds (`itemImageUrl(image_paths[0])`).
+    <ListingLink
       href={`/listings/${item.id}`}
+      cover={itemImageUrl(item.image_paths?.[0] ?? null)}
       transitionTypes={['nav-forward']}
       className={cn(
         'absolute inset-0 z-0 rounded-xl border border-transparent focus:outline-none focus-visible:border-ring',
@@ -465,7 +494,7 @@ function ItemCardHitArea({
       )}
     >
       <span className="sr-only">{label}</span>
-    </Link>
+    </ListingLink>
   );
 }
 

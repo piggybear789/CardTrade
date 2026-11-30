@@ -11,7 +11,7 @@
 // decided today), then pending reviews still waiting on the ID check, then decided
 // ones, newest decision first.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { TrustedSellerActions } from '@/components/admin/TrustedSellerActions';
 import { Badge } from '@/components/ui/badge';

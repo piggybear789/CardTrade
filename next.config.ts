@@ -64,6 +64,15 @@ const nextConfig: NextConfig = {
     // The icon barrel re-exports the whole set. Without this, a single
     // `Search01Icon` import pulls the package entry into the client compile.
     optimizePackageImports: ['@hugeicons/core-free-icons', '@hugeicons/react'],
+    // HOW LONG A PREFETCHED PAGE IS REUSED, at the schema's floor (30s, default 5 min).
+    // `IntentLink` (components/ui/intent-link.tsx) fetches whole pages on hover, focus
+    // and touch, and Next keeps a full prefetch for this long: a contract room hovered
+    // and then opened four minutes later must not paint a four-minute-old state. 30s
+    // still covers every hover-then-click. `dynamic` stays at its default of 0, so a
+    // page that was visited, rather than prefetched, is always fetched fresh.
+    staleTimes: {
+      static: 30,
+    },
   },
   // The circular Next badge sits on the Account hub on phones. Production
   // builds have no indicator; this only affects `next dev`.

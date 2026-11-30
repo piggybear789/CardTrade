@@ -19,7 +19,7 @@
 // real messages instead of placeholders.
 
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import { CaretLeftIcon, CaretRightIcon, ShieldCheckIcon } from '@/components/ui/icons';

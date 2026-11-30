@@ -25,7 +25,7 @@ import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { navigateWithType } from '@/lib/motion/navigate';
 import { toast } from 'sonner';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { HandCoinsIcon, ImageBrokenIcon } from '@/components/ui/icons';
 
@@ -327,8 +327,15 @@ function OfferNegotiation({
   const [confirming, setConfirming] = useState<'accept' | 'decline' | 'withdraw' | null>(
     null,
   );
+  // OPTIMISTIC DECLINE AND WITHDRAW. Both end the offer and move no money, so the row
+  // shows the outcome the moment it is confirmed and the save runs behind it; a refusal
+  // puts the offer back to PENDING with the reason. Accept stays a wait on purpose: it
+  // opens a sale and reserves the card, and the server can refuse it for reasons the
+  // member has to act on (no saved card, the card already sold).
+  const [settledAs, setSettledAs] = useState<OfferStatus | null>(null);
+  const shownStatus = settledAs ?? offer.status;
 
-  const status = OFFER_STATUS_BADGE[offer.status];
+  const status = OFFER_STATUS_BADGE[shownStatus];
   const counterparty = offer.counterpartyName ?? 'Unknown user';
   const roleLabel = offer.role === 'buyer' ? 'You are buying' : 'You are selling';
   const latestNote = offer.chain[offer.chain.length - 1]?.message ?? null;
@@ -392,6 +399,21 @@ function OfferNegotiation({
     });
   }
 
+  /** Decline or withdraw: shown at once, saved behind, undone if the server refuses. */
+  function settle(action: 'decline' | 'withdraw') {
+    setConfirming(null);
+    setSettledAs(action === 'decline' ? 'DECLINED' : 'WITHDRAWN');
+    startTransition(async () => {
+      const result = await respondToOffer(offer.offerId, action);
+      if (result.ok) {
+        router.refresh();
+        return;
+      }
+      setSettledAs(null);
+      toast.error(result.detail ?? 'Could not update the offer. Please try again.');
+    });
+  }
+
   return (
     <div className="min-w-0">
       <div className="flex flex-wrap items-baseline justify-between gap-snug">
@@ -411,7 +433,7 @@ function OfferNegotiation({
         </Badge>
       </div>
 
-      {offer.status === 'PENDING' ? (
+      {shownStatus === 'PENDING' ? (
         <p className="mt-0.5 text-body font-medium">{outcome}</p>
       ) : null}
 
@@ -438,7 +460,7 @@ function OfferNegotiation({
           moment it becomes a consequence rather than context. */}
 
       {/* Inline actions when it's the caller's turn. */}
-      {(offer.isMyTurn || offer.canWithdraw) && (
+      {(offer.isMyTurn || offer.canWithdraw) && settledAs === null && (
         <div className="mt-cozy flex flex-wrap gap-snug">
           {offer.isMyTurn && (
             <>
@@ -498,11 +520,7 @@ function OfferNegotiation({
                 description={`This offer of ${money(offer.amountCents)} for "${itemTitle}" will be declined. They can send a new one.`}
                 confirmLabel="Decline offer"
                 confirmVariant="destructive"
-                pending={isPending}
-                onConfirm={async () => {
-                  const ok = await respond('decline');
-                  if (ok) setConfirming(null);
-                }}
+                onConfirm={() => settle('decline')}
               />
             </>
           )}
@@ -527,11 +545,7 @@ function OfferNegotiation({
                 title="Withdraw this offer?"
                 description={`Your offer of ${money(offer.amountCents)} for "${itemTitle}" will be withdrawn. You can make a new one later.`}
                 confirmLabel="Withdraw offer"
-                pending={isPending}
-                onConfirm={async () => {
-                  const ok = await respond('withdraw');
-                  if (ok) setConfirming(null);
-                }}
+                onConfirm={() => settle('withdraw')}
               />
             </>
           )}

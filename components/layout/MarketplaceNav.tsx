@@ -7,7 +7,7 @@
 // (primaryExtras) still render here so they mount once under Marketplace.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useSyncExternalStore } from 'react';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';

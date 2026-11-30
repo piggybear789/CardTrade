@@ -5,7 +5,7 @@
 // attention. URL-driven (`?show=`) so a view is linkable and survives a reload,
 // which also keeps these pages server-rendered.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { TabIndicator } from '@/components/motion/TabIndicator';
 import { cn } from '@/lib/utils';

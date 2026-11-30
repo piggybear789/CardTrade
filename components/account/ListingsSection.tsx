@@ -19,7 +19,7 @@
 // counts now live on URL tabs that filter the table, the same strip every other hub
 // uses, so "Hidden 3" is a place you can go.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { PlusSquareIcon } from '@/components/ui/icons';
 

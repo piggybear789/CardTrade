@@ -30,7 +30,7 @@
 // is not a row-party to other members' reports, sales or trades. Every mutating control
 // is a small client island under `components/admin/*` calling an admin-gated action.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { redirect } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import { ScalesIcon, ShieldWarningIcon } from '@/components/ui/icons';

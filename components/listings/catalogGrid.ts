@@ -90,10 +90,10 @@ export const CATALOG_MOSAIC_COLUMNS = 2;
  *
  * A constant, because the block is the same rows on every tile and its height
  * is set by the type scale rather than the tile width. Measured term for term
- * from `CatalogItemCard` (padding, a two-line `text-body` title, the category,
- * the `text-head` price line, the 24px seller row and the gaps between them) it
- * is ~142px, or ~120px when the title fits one line, under a column that is
- * roughly 176px wide on a 390pt phone. It was 0.48 (~85px), a figure that
+ * from `CatalogItemCard` (padding, the `text-meta` game line, a two-line
+ * `text-body` title at `leading-snug`, the price line, the 24px seller row and the
+ * gaps between them) it is ~132px, or ~110px when the title fits one line, under a
+ * column that is roughly 176px wide on a 390pt phone. It was 0.48 (~85px), a figure that
  * predated the seller row and the two-line title, so every estimated tile was
  * ~50px short — which mattered less for the balance than for
  * {@link tileIntrinsicHeight}, where it under-reserved every skipped tile.
@@ -103,14 +103,16 @@ export const CATALOG_MOSAIC_COLUMNS = 2;
  * change which column is shorter unless the columns hold different numbers of
  * tiles — which is exactly when it should count.
  */
-// The base is the block with a ONE-line title (~120px): in the mosaic the title
+// The base is the block with a ONE-line title (~110px): in the mosaic the title
 // no longer reserves a second line, and every row that comes and goes is counted
-// by `catalogTileExtraRows` instead (2026-11-29).
-const TILE_TEXT_RATIO = 0.68;
+// by `catalogTileExtraRows` instead (2026-11-29). 0.68 (~120px) until the game line
+// went to `meta` and the title to `leading-snug` (2026-11-30).
+const TILE_TEXT_RATIO = 0.625;
 
 /**
- * One optional text row in the mosaic (a title's second line, the Trusted Seller
- * tag), with its gap, as a fraction of the tile's width: ~22px under ~176px.
+ * One optional text row in the mosaic, as a fraction of the tile's width: ~22px
+ * under ~176px, between a title's second line (~19px at `leading-snug`) and the
+ * taller Trusted Seller tag row with its gap.
  */
 const TILE_EXTRA_ROW_RATIO = 0.125;
 

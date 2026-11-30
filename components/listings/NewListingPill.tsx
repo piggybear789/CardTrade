@@ -16,6 +16,7 @@
 
 import { useSyncExternalStore } from 'react';
 
+import { PHOTO_LABEL } from '@/components/listings/photoLabel';
 import { cn } from '@/lib/utils';
 
 /** How long a listing counts as new. */
@@ -57,9 +58,9 @@ export function NewListingPill({
   return (
     <span
       className={cn(
-        // The heart chip's family: opaque card, `foreground/10` edge, ink label. On a
-        // photo it has to hold its own edge, which a tint would not.
-        'inline-flex items-center rounded-sm border border-foreground/10 bg-card px-1.5 py-0.5 text-meta font-semibold text-foreground',
+        // The label style "Multiple items" shares, in the heart chip's family
+        // (`photoLabel.ts`).
+        PHOTO_LABEL,
         className,
       )}
     >

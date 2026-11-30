@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode, Ref } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon, type IconGlyph } from '@/components/ui/icon';
 
 import { cn } from '@/lib/utils';

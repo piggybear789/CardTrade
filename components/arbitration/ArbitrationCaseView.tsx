@@ -7,7 +7,7 @@
 // On mobile everything stacks naturally. The arbitrator reads left-to-right:
 // understand what happened, then act.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import {
   ArrowCounterClockwiseIcon,

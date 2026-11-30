@@ -24,7 +24,7 @@
 // notifications, the same red count the desktop bell shows; without them a phone
 // gave no sign that anything was waiting.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 

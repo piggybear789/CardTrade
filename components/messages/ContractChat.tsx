@@ -18,7 +18,7 @@ import {
   type ReactNode,
   type UIEvent,
 } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { CaretDownIcon, CaretLeftIcon, SealCheckIcon } from '@/components/ui/icons';
 import { Avatar } from '@/components/ui/avatar';

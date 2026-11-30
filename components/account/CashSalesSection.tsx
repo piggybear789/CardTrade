@@ -13,7 +13,7 @@
 // shared cell in `ContractRow.tsx`.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { ShoppingBagIcon, TagIcon } from '@/components/ui/icons';
 

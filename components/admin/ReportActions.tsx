@@ -10,11 +10,11 @@
 // For item reports the moderator can hide the listing; every report can be
 // marked actioned or dismissed.
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
-import { CheckIcon, CircleNotchIcon, EyeSlashIcon, XIcon } from '@/components/ui/icons';
+import { CheckIcon, EyeSlashIcon, XIcon } from '@/components/ui/icons';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -45,68 +45,81 @@ export interface ReportActionsProps {
 
 export function ReportActions({ reportId, targetType, targetId }: ReportActionsProps) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
+  // OPTIMISTIC, per decision. Hiding the listing and closing the report are separate
+  // calls, so each shows its own outcome on the press and undoes only itself if the
+  // server refuses it.
+  const [hidden, setHidden] = useState(false);
+  const [settled, setSettled] = useState<'ACTIONED' | 'DISMISSED' | null>(null);
 
-  function run(action: () => Promise<AdminActionResult>) {
+  function run(
+    action: () => Promise<AdminActionResult>,
+    show: () => void,
+    undo: () => void,
+  ) {
+    show();
     startTransition(async () => {
       const result = await action();
       if (result.ok) {
         router.refresh();
         return;
       }
+      undo();
       toast.error(reportError(result));
     });
   }
 
+  function decide(status: 'ACTIONED' | 'DISMISSED') {
+    run(
+      () => setReportStatus(reportId, status),
+      () => setSettled(status),
+      () => setSettled(null),
+    );
+  }
+
   return (
-    <div className="flex flex-wrap gap-snug">
-      {targetType === 'item' && (
-        <Button
-          type="button"
-          variant="secondary"
-          disabled={isPending}
-          onClick={() => run(() => hideItem(targetId))}
-        >
-          {isPending ? (
-            <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-          ) : (
+    <div className="flex flex-wrap items-center gap-snug">
+      {targetType === 'item' &&
+        (hidden ? (
+          <span className="inline-flex min-h-9 items-center gap-tight text-body font-medium text-muted-foreground">
             <Icon icon={EyeSlashIcon} aria-hidden />
-          )}
-          Hide listing
-        </Button>
+            Listing hidden
+          </span>
+        ) : (
+          <Button
+            type="button"
+            variant="secondary"
+            onClick={() =>
+              run(
+                () => hideItem(targetId),
+                () => setHidden(true),
+                () => setHidden(false),
+              )
+            }
+          >
+            <Icon icon={EyeSlashIcon} aria-hidden />
+            Hide listing
+          </Button>
+        ))}
+
+      {settled ? (
+        <span className="inline-flex min-h-9 items-center gap-tight text-body font-medium text-muted-foreground">
+          <Icon icon={settled === 'ACTIONED' ? CheckIcon : XIcon} aria-hidden />
+          {settled === 'ACTIONED' ? 'Actioned' : 'Dismissed'}
+        </span>
+      ) : (
+        <>
+          <Button type="button" variant="default" onClick={() => decide('ACTIONED')}>
+            <Icon icon={CheckIcon} aria-hidden />
+            Mark actioned
+          </Button>
+
+          <Button type="button" variant="ghost" onClick={() => decide('DISMISSED')}>
+            <Icon icon={XIcon} aria-hidden />
+            Dismiss
+          </Button>
+        </>
       )}
-
-      <Button
-        type="button"
-        variant="default"
-        disabled={isPending}
-        onClick={() =>
-          run(() => setReportStatus(reportId, 'ACTIONED'))
-        }
-      >
-        {isPending ? (
-          <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-        ) : (
-          <Icon icon={CheckIcon} aria-hidden />
-        )}
-        Mark actioned
-      </Button>
-
-      <Button
-        type="button"
-        variant="ghost"
-        disabled={isPending}
-        onClick={() =>
-          run(() => setReportStatus(reportId, 'DISMISSED'))
-        }
-      >
-        {isPending ? (
-          <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-        ) : (
-          <Icon icon={XIcon} aria-hidden />
-        )}
-        Dismiss
-      </Button>
     </div>
   );
 }

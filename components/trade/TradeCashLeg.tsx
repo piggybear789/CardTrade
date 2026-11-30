@@ -13,7 +13,7 @@
 // A trade agreed before the switch has no cash leg row; for those the legacy notice
 // (payout setup) still renders.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { useTransition } from 'react';
 import { toast } from 'sonner';

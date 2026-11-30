@@ -17,10 +17,11 @@
 // moment a field took focus. Only the bar sits inside `WorkspaceChromeProvider`, for its
 // unread counts; the pages keep the default context they always had.
 //
-// NO `.auth-backdrop` HERE. The pastel mesh belongs to the credentials screens
-// (`AuthScreen`). This layout wore it too, so References, Help, Safety and the policies
-// sat on a violet/blue/rose wash while the catalog, sales and every other page use the
-// plain `--background`. The column now inherits the page surface like the rest of the app.
+// NO `.auth-backdrop` HERE. It belongs to the credentials screens (`AuthScreen`). This
+// layout once wore the old pastel mesh too, so References, Help, Safety and the policies
+// sat on a violet/blue/rose wash while every other page used the plain `--background`.
+// The column now inherits the page surface like the rest of the app. (Since 2026-11-28
+// the credentials backdrop is the References landing's own glow, so the two match.)
 
 import type { ReactNode } from 'react';
 

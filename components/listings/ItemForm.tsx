@@ -284,6 +284,8 @@ function ItemFormInner({
   // The saved draft this form is editing, once it has one (0131).
   const [draftId, setDraftId] = React.useState<string | null>(serverDraft?.id ?? null);
   const [savingDraft, startSavingDraft] = React.useTransition();
+  // Set on a successful create; retires the session draft for good (see below).
+  const [published, setPublished] = React.useState(false);
 
   // EVERY INITIALISER PREFERS THE ROW, THEN THE DRAFT, THEN EMPTY. The row can only be
   // present in edit mode and the draft only in create mode, so the two never compete; the
@@ -428,7 +430,10 @@ function ItemFormInner({
     },
     // `draftDecided`: never write before the restore decision is made, or the empty
     // hydration render would CLEAR the stored draft before it could be restored.
-    draftEnabled && draftDecided && !isSubmitting,
+    // `!published`: once created, never write again. `finally` resets `isSubmitting`
+    // while the form is still mounted mid-navigation, and that re-enabled this hook,
+    // which wrote the published listing back as a draft for the next one.
+    draftEnabled && draftDecided && !isSubmitting && !published,
   );
 
   // RECORDS LEAVING A FORM WITH UNSAVED INPUT (0121). On its own an abandonment is
@@ -645,6 +650,7 @@ function ItemFormInner({
           // The listing exists now, so the draft is spent. Cleared BEFORE navigating: the
           // unmount that follows must not leave a stored copy of a listing that was
           // published, or the next visit to this form restores work already done.
+          setPublished(true);
           clearItemFormDraft();
           // Published, so the saved draft it came from is spent too.
           if (draftId) void deleteListingDraft(draftId);

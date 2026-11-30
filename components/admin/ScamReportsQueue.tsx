@@ -11,7 +11,7 @@
 // Nothing on this tab happens by itself. A match is a lead for a person to check, a
 // member is told before anything is decided against them, and a ban needs two admins.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { ScamMatchActions, ScamReportActions } from '@/components/admin/ScamReportActions';
 import { Badge } from '@/components/ui/badge';

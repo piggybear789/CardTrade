@@ -146,7 +146,10 @@ export function CatalogResults() {
           // an empty-catalog state. A grid child keeps its natural height.
           'flex min-h-0 flex-1 flex-col',
           'motion-safe:transition-opacity motion-safe:duration-150',
-          isPending && 'opacity-70 pointer-events-none',
+          // Dimmed, NOT frozen: the tiles under it are real listings, and the controls
+          // stay live so a second filter can follow the first without waiting (stale
+          // answers are dropped by `fetchGen` in `CatalogView`).
+          isPending && 'opacity-70',
         )}
       >
         {/* No cross-fade between filter results: the grid swaps instantly.
@@ -282,7 +285,7 @@ function EmptyRegion({ regionCode }: { regionCode: string }) {
 const ESCAPE_GAMES = CARD_GAMES.slice(0, 4);
 
 function NoMatches({ regionCode }: { regionCode: string | null }) {
-  const { apply, reset, settled, isPending, selectGame } = useCatalogView();
+  const { apply, reset, settled, selectGame } = useCatalogView();
   const scope = regionCode ? ` in ${regionLabel(regionCode)}` : '';
   const isSearch = settled.q !== '';
   const onlySearch =
@@ -314,7 +317,6 @@ function NoMatches({ regionCode }: { regionCode: string | null }) {
                   type="button"
                   variant="secondary"
                   size="sm"
-                  disabled={isPending}
                   onClick={() => selectGame(game.name)}
                 >
                   {game.name}
@@ -327,7 +329,6 @@ function NoMatches({ regionCode }: { regionCode: string | null }) {
       action={{
         label: onlySearch ? 'Clear search' : 'Clear filters',
         onClick: onlySearch ? () => apply({ q: null }) : reset,
-        disabled: isPending,
         variant: 'secondary',
       }}
       compact

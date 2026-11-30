@@ -15,7 +15,7 @@
 // saves, offers, their listings), then their contracts. The rows are the rail's own groups
 // (`CONTRACT_LINKS`), so the two cannot drift.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import type { ReactNode } from 'react';
 import { Icon, type IconGlyph } from '@/components/ui/icon';
 import {

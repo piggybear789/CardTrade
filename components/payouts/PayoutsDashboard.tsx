@@ -19,7 +19,7 @@
 // once the provider has it, the timing belongs to the bank.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import {
   ArrowUpRightIcon,

@@ -254,7 +254,6 @@ export function CatalogFilters() {
               </div>
               <CatalogPhoneRefineFields
                 current={current}
-                isPending={isPending}
                 onToggleCondition={toggleCondition}
                 onToggleSold={() => pushWith({ sold: current.includeSold ? null : '1' })}
                 onToggleReserved={() =>
@@ -275,7 +274,7 @@ export function CatalogFilters() {
                 as a link in the header. */}
             <SheetFooter className="flex-row gap-snug border-t border-border p-group">
               {hasActiveFilters ? (
-                <Button type="button" variant="ghost" onClick={clearFilters} disabled={isPending}>
+                <Button type="button" variant="ghost" onClick={clearFilters}>
                   Clear all
                 </Button>
               ) : null}
@@ -306,7 +305,6 @@ export function CatalogFilters() {
               <button
                 type="button"
                 onClick={clearFilters}
-                disabled={isPending}
                 className="text-meta font-medium text-iris-ink hover:underline focus:outline-none focus-visible:underline disabled:opacity-50"
               >
                 Reset
@@ -315,7 +313,6 @@ export function CatalogFilters() {
           </div>
           <CatalogPropertyRows
             current={current}
-            isPending={isPending}
             onToggleCategory={toggleCategory}
             onToggleCondition={toggleCondition}
             onToggleSold={() => pushWith({ sold: current.includeSold ? null : '1' })}
@@ -357,7 +354,6 @@ function categorySummary(categories: readonly string[]): string {
  */
 function CatalogPropertyRows({
   current,
-  isPending,
   onToggleCategory,
   onToggleCondition,
   onToggleSold,
@@ -374,7 +370,6 @@ function CatalogPropertyRows({
     CatalogFilterState,
     'categories' | 'conditions' | 'includeSold' | 'includeReserved'
   >;
-  isPending: boolean;
   onToggleCategory: (name: string) => void;
   onToggleCondition: (condition: string) => void;
   onToggleSold: () => void;
@@ -439,7 +434,6 @@ function CatalogPropertyRows({
               label={game.name}
               pressed={current.categories.includes(game.name)}
               onClick={() => onToggleCategory(game.name)}
-              disabled={isPending}
               compact
             />
           ))}
@@ -467,7 +461,6 @@ function CatalogPropertyRows({
               label={condition}
               pressed={current.conditions.includes(condition)}
               onClick={() => onToggleCondition(condition)}
-              disabled={isPending}
             />
           ))}
         </div>
@@ -490,7 +483,6 @@ function CatalogPropertyRows({
             topStop={topStop}
             ceilingCents={ceilingCents}
             histogram={histogram}
-            disabled={isPending}
           />
         </div>
       </CatalogPropertyRow>
@@ -507,13 +499,11 @@ function CatalogPropertyRows({
             label="Include reserved listings"
             pressed={current.includeReserved}
             onClick={onToggleReserved}
-            disabled={isPending}
           />
           <FilterCheckRow
             label="Include sold listings"
             pressed={current.includeSold}
             onClick={onToggleSold}
-            disabled={isPending}
           />
         </div>
       </CatalogPropertyRow>
@@ -601,7 +591,6 @@ function CatalogPropertyRow({
  */
 function CatalogPhoneRefineFields({
   current,
-  isPending,
   onToggleCondition,
   onToggleSold,
   onToggleReserved,
@@ -617,7 +606,6 @@ function CatalogPhoneRefineFields({
     CatalogFilterState,
     'conditions' | 'includeSold' | 'includeReserved'
   >;
-  isPending: boolean;
   onToggleCondition: (condition: string) => void;
   onToggleSold: () => void;
   onToggleReserved: () => void;
@@ -649,7 +637,6 @@ function CatalogPhoneRefineFields({
                 label={condition}
                 pressed={current.conditions.includes(condition)}
                 onClick={() => onToggleCondition(condition)}
-                disabled={isPending}
               />
             ))}
           </div>
@@ -666,7 +653,6 @@ function CatalogPhoneRefineFields({
           topStop={topStop}
           ceilingCents={ceilingCents}
           histogram={histogram}
-          disabled={isPending}
         />
       </div>
 
@@ -689,13 +675,11 @@ function CatalogPhoneRefineFields({
             label="Include reserved"
             pressed={current.includeReserved}
             onClick={onToggleReserved}
-            disabled={isPending}
           />
           <FilterSquare
             label="Include sold"
             pressed={current.includeSold}
             onClick={onToggleSold}
-            disabled={isPending}
           />
         </div>
       </div>
@@ -719,7 +703,6 @@ function PriceRefineBlock({
   topStop,
   ceilingCents,
   histogram,
-  disabled,
 }: {
   priceStops: [number, number];
   onPriceStopsChange: (next: [number, number]) => void;
@@ -728,7 +711,6 @@ function PriceRefineBlock({
   topStop: number;
   ceilingCents: number;
   histogram: number[];
-  disabled: boolean;
 }) {
   return (
     <>
@@ -768,7 +750,6 @@ function PriceRefineBlock({
         ladder={priceLadder}
         stops={priceStops}
         topStop={topStop}
-        disabled={disabled}
         onCommit={onPriceCommit}
       />
     </>
@@ -779,13 +760,11 @@ function FilterCheckRow({
   label,
   pressed,
   onClick,
-  disabled,
   compact = false,
 }: {
   label: string;
   pressed: boolean;
   onClick: () => void;
-  disabled: boolean;
   /** Tighter rows for a long list (the game list). */
   compact?: boolean;
 }) {
@@ -793,7 +772,6 @@ function FilterCheckRow({
     <button
       type="button"
       onClick={onClick}
-      disabled={disabled}
       aria-pressed={pressed}
       className={cn(
         'flex w-full items-center gap-cozy rounded-lg px-cozy text-left text-body transition-colors border border-transparent focus:outline-none focus-visible:border-ring disabled:opacity-60',
@@ -984,13 +962,11 @@ function PriceBoundsFields({
   ladder,
   stops,
   topStop,
-  disabled,
   onCommit,
 }: {
   ladder: number[];
   stops: [number, number];
   topStop: number;
-  disabled: boolean;
   onCommit: (next: [number, number]) => void;
 }) {
   const [minStop, maxStop] = stops;
@@ -1032,7 +1008,6 @@ function PriceBoundsFields({
         type="text"
         inputMode="numeric"
         value={draft.min}
-        disabled={disabled}
         aria-label="Minimum price in dollars"
         placeholder="Min"
         onChange={(event) => setDraft((d) => ({ ...d, min: event.target.value }))}
@@ -1050,7 +1025,6 @@ function PriceBoundsFields({
         type="text"
         inputMode="numeric"
         value={draft.max}
-        disabled={disabled}
         aria-label="Maximum price in dollars"
         placeholder="Any"
         onChange={(event) => setDraft((d) => ({ ...d, max: event.target.value }))}

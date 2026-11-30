@@ -277,16 +277,23 @@
        the reserved strip is painted with the canvas colour, and nothing else can draw
        into it (tested: gradients, a wider header, a fixed band), so on any page too
        short to scroll it stood as a pale bar beside the dark header. The slide is the
-       accepted cost. With the gutter gone, the `body[data-scroll-locked] { margin-right:
-       0 }` override that sat here went too: `react-remove-scroll-bar` needs its
-       margin again to stop dialogs nudging the page. `InboxTwoPane` keeps its own
-       internal gutter, which is inside the page and painted with it. */
-    /* THIN SCROLLBARS (2026-11-27). Under classic scrollbars (Windows, macOS
-       "always show") the page slid sideways by the scrollbar's width between pages
-       that scroll and pages that do not. A thin bar halves that slide without the
-       painted gutter described above. Not inherited: this sets the page's own
-       scrollbar, which is the one that causes the slide. */
+       accepted cost until 2026-11-29, when the `100vw` body below removed the slide
+       without a gutter. `react-remove-scroll-bar`'s lock margin on body is now
+       harmless (body's width is fixed at 100vw, so the margin only adds clipped
+       overflow). `InboxTwoPane` keeps its own internal gutter, which is inside the
+       page and painted with it. */
+    /* THIN SCROLLBARS (2026-11-27). Not inherited: this sets the page's own
+       scrollbar. */
     scrollbar-width: thin;
+    /* NO SCROLLBAR LAYOUT SHIFT, WITHOUT A GUTTER. `body` is laid out at `100vw`
+       (below), which is the viewport INCLUDING any classic scrollbar, so every page
+       centres and wraps against the same width whether it scrolls or not. The
+       scrollbar is then drawn OVER the page's right edge (the dark header runs
+       under it) instead of taking width from it, and a short page has no strip at
+       all. The extra scrollbar-width of body is clipped here; `clip`, not `hidden`,
+       so no scroll container is created and sticky chrome keeps working. Overlay
+       scrollbars (phones, macOS default) have zero width, so nothing changes there. */
+    overflow-x: clip;
     /* The grey flash just looks broken on Android/iOS. */
     -webkit-tap-highlight-color: transparent;
   }
@@ -337,6 +344,8 @@
        their own tracking and are unaffected. */
     /* NO BACKGROUND BLOOM. A flat page is the SaaS baseline; the violet radial
        wash that sat here was decoration on every screen. */
+    /* Full-viewport width, scrollbar included: see the root rule above. */
+    width: 100vw;
     @apply min-h-dvh overflow-x-clip bg-background font-sans text-body text-foreground antialiased;
   }
 
@@ -433,34 +442,32 @@
     background-color: hsl(var(--iris) / 0.1);
   }
 
-  /* The credentials screens' backdrop: a soft pastel mesh behind the form, the way
-     Gumloop, Hume and Craft frame sign-up. Iris anchors it so it reads as NoDitto;
-     a sky blue and a rose keep it from being one flat violet wash. Decorative only,
-     drawn behind the content and never under body text at an opacity that costs
-     contrast (the cards are opaque). Dark mode uses the same shape at lower alpha so
-     it glows rather than tints. */
+  /* The credentials screens' backdrop: the References landing's (2026-11-28). The plain
+     page colour with one soft iris light centred behind the form, the same gradient,
+     stops and size as the glow behind the References search (`GLOW` in
+     app/(marketing)/references/page.tsx), so signing in and checking a seller look like
+     one product. It replaced a four-colour pastel mesh (iris, sky, rose, lilac) that no
+     other page wore. `closest-side` fades it to nothing at its box's edge, so there is no
+     rim. Decorative only; the cards are opaque, so it never sits under body text. */
   .auth-backdrop {
     background-color: hsl(var(--background));
-    background-image:
-      radial-gradient(60% 55% at 12% 18%, hsl(var(--iris) / 0.28), transparent 70%),
-      radial-gradient(50% 50% at 88% 12%, hsl(205 90% 70% / 0.24), transparent 70%),
-      radial-gradient(55% 60% at 82% 88%, hsl(330 85% 75% / 0.22), transparent 70%),
-      radial-gradient(45% 45% at 20% 92%, hsl(265 80% 78% / 0.2), transparent 70%);
-  }
-
-  .dark .auth-backdrop {
-    background-image:
-      radial-gradient(60% 55% at 12% 18%, hsl(var(--iris) / 0.18), transparent 70%),
-      radial-gradient(50% 50% at 88% 12%, hsl(205 90% 55% / 0.12), transparent 70%),
-      radial-gradient(55% 60% at 82% 88%, hsl(330 80% 60% / 0.12), transparent 70%),
-      radial-gradient(45% 45% at 20% 92%, hsl(265 80% 60% / 0.12), transparent 70%);
+    background-image: radial-gradient(
+      closest-side,
+      hsl(var(--iris) / 0.12),
+      hsl(var(--iris) / 0.08) 35%,
+      hsl(var(--iris) / 0.035) 65%,
+      hsl(var(--iris) / 0.01) 85%,
+      transparent
+    );
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: clamp(40rem, 72vw, 96rem) clamp(30rem, 40vw, 48rem);
   }
   /* PHONES GET THE PLAIN PAGE (2026-11-23). Below `sm` the form is full-bleed (see
      `AuthScreen`), so a mesh behind it would sit under the fields themselves rather
      than around a card. */
   @media (max-width: 639px) {
-    .auth-backdrop,
-    .dark .auth-backdrop {
+    .auth-backdrop {
       background-image: none;
     }
   }

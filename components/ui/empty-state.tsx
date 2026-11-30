@@ -7,7 +7,7 @@
 // only thing on its page, which is every empty hub.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';

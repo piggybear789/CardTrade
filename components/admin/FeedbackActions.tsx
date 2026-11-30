@@ -10,11 +10,11 @@
 // the backlog. Anything that actually happens as a result of this row happens in a repo,
 // not here.
 
-import { useTransition } from 'react';
+import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
-import { CheckIcon, CircleNotchIcon, XIcon } from '@/components/ui/icons';
+import { CheckIcon, XIcon } from '@/components/ui/icons';
 
 import { Button } from '@/components/ui/button';
 import { setFeedbackStatus, type AdminActionResult } from '@/lib/actions/admin';
@@ -37,46 +37,42 @@ export interface FeedbackActionsProps {
 
 export function FeedbackActions({ feedbackId }: FeedbackActionsProps) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
+  // OPTIMISTIC: the row says what was decided on the press; the save runs behind it,
+  // and a refusal brings the two buttons back with the reason.
+  const [settled, setSettled] = useState<'ACTIONED' | 'DISMISSED' | null>(null);
 
   function run(status: 'ACTIONED' | 'DISMISSED') {
+    setSettled(status);
     startTransition(async () => {
       const result = await setFeedbackStatus(feedbackId, status);
       if (result.ok) {
         router.refresh();
         return;
       }
+      setSettled(null);
       toast.error(reportError(result));
     });
   }
 
+  if (settled) {
+    return (
+      <span className="inline-flex min-h-9 items-center gap-tight text-body font-medium text-muted-foreground">
+        <Icon icon={settled === 'ACTIONED' ? CheckIcon : XIcon} aria-hidden />
+        {settled === 'ACTIONED' ? 'Handled' : 'Dismissed'}
+      </span>
+    );
+  }
+
   return (
     <div className="flex flex-wrap gap-snug">
-      <Button
-        type="button"
-        variant="default"
-        disabled={isPending}
-        onClick={() => run('ACTIONED')}
-      >
-        {isPending ? (
-          <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-        ) : (
-          <Icon icon={CheckIcon} aria-hidden />
-        )}
+      <Button type="button" variant="default" onClick={() => run('ACTIONED')}>
+        <Icon icon={CheckIcon} aria-hidden />
         Mark handled
       </Button>
 
-      <Button
-        type="button"
-        variant="ghost"
-        disabled={isPending}
-        onClick={() => run('DISMISSED')}
-      >
-        {isPending ? (
-          <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-        ) : (
-          <Icon icon={XIcon} aria-hidden />
-        )}
+      <Button type="button" variant="ghost" onClick={() => run('DISMISSED')}>
+        <Icon icon={XIcon} aria-hidden />
         Dismiss
       </Button>
     </div>

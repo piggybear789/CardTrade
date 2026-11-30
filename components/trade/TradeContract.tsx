@@ -21,7 +21,7 @@
 // shown only while degraded) and the fraud outcome (Req 8.4).
 
 import { useCallback, useEffect, useMemo, useRef, useState, useTransition } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { toast } from 'sonner';
 
 import { formatContractDateTime, formatMoney, itemImageUrl } from '@/lib/format';

@@ -12,7 +12,7 @@
 // or from a shared URL, and keeps the `nav-back` view transition.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { ArrowLeftIcon } from '@/components/ui/icons';
 

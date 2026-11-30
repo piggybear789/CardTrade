@@ -11,7 +11,7 @@
 // `aria-current="page"` with no visible style is half a fix — it tells assistive
 // tech something sighted users cannot see.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 
 import { StartDealButton } from '@/components/deals/StartDealButton';

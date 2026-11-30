@@ -99,16 +99,19 @@ export function NotificationsProvider({
 
 /** The unread count and "Mark all as read", for the section header. */
 export function NotificationsToolbar() {
-  const { notifications, unreadCount, markAllReadLocal } = useNotificationsState();
+  const { notifications, unreadCount, markAllReadLocal, markUnreadLocal } = useNotificationsState();
   const [isPending, startTransition] = useTransition();
 
   if (notifications.length === 0) return null;
 
   function handleMarkAll() {
+    // The dots clear on the press; a failed save puts back exactly the rows it cleared.
+    const cleared = notifications.filter((row) => row.read_at === null).map((row) => row.id);
     markAllReadLocal();
     startTransition(async () => {
       const result = await markAllNotificationsRead();
       if (!result.ok) {
+        markUnreadLocal(cleared);
         toast.error('Could not mark notifications as read.');
       }
     });
@@ -149,7 +152,7 @@ export function NotificationCenter({
   const router = useRouter();
   const [, startTransition] = useTransition();
 
-  const { notifications, markReadLocal } = useNotificationsState();
+  const { notifications, markReadLocal, markUnreadLocal } = useNotificationsState();
 
   const [typeFilter, setTypeFilter] = useState<NotificationRow['type'] | 'ALL' | 'UNREAD'>('ALL');
 
@@ -159,7 +162,9 @@ export function NotificationCenter({
     if (unread.length > 0) {
       for (const row of unread) markReadLocal(row.id);
       startTransition(async () => {
-        await Promise.all(unread.map((row) => markNotificationRead(row.id)));
+        const results = await Promise.all(unread.map((row) => markNotificationRead(row.id)));
+        // Put the dot back on any row the server did not record as read.
+        markUnreadLocal(unread.filter((_, index) => !results[index]?.ok).map((row) => row.id));
       });
     }
     // A removed contract is reported in the row; following it would land on a 404.

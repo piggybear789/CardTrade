@@ -9,7 +9,7 @@
 // below is desktop-only (`md+`). Both are the page colour; the bar's surface
 // and edge live in `SiteHeaderBar`.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { getCachedAuthUser, getCachedProfile } from '@/lib/supabase/cachedAuth';
 import { listMyNotifications } from '@/lib/actions/notifications';

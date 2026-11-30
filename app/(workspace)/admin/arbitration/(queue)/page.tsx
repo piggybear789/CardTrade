@@ -15,7 +15,7 @@
 // priority comes from hard deadlines, fraud allegations and SLA — deliberately not
 // from amount, because weighting by money parks small disputes forever.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { redirect } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import {

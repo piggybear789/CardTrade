@@ -16,7 +16,7 @@
 // Escape, and every route change.
 
 import { useEffect, useRef, useState } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import {

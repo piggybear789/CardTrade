@@ -24,7 +24,7 @@
 // on top, and "See all notifications" at the foot.
 
 import { useId, useRef, useState, useTransition } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { BellIcon } from '@/components/ui/icons';
 import { toast } from 'sonner';
@@ -69,7 +69,7 @@ export function NotificationBell({
   // TWO TRANSITIONS, ON PURPOSE. "Mark all as read" used to wait on the one the list
   // refresh runs in, so it greyed out for a moment every time the panel opened.
   const [, startBackground] = useTransition();
-  const [isMarkingAll, startMarkAll] = useTransition();
+  const [, startMarkAll] = useTransition();
   const [notifications, setNotifications] = useState(initialNotifications);
   // The instant the panel opened, which its rows are grouped by age against. Taken on
   // open, so a group never changes under the reader while the panel is up.
@@ -103,6 +103,17 @@ export function NotificationBell({
     );
   }
 
+  /** Roll an optimistic read back on these rows: the save failed. */
+  function markUnreadLocal(ids: readonly string[]) {
+    if (ids.length === 0) return;
+    const rollback = new Set(ids);
+    setNotifications((current) =>
+      current.map((notification) =>
+        rollback.has(notification.id) ? { ...notification, read_at: null } : notification,
+      ),
+    );
+  }
+
   function handleOpenChange(next: boolean) {
     setOpen(next);
     if (!next) return;
@@ -131,6 +142,7 @@ export function NotificationBell({
       startBackground(async () => {
         const res = await markNotificationRead(notification.id);
         if (!res.ok) {
+          markUnreadLocal([notification.id]);
           toast.error('Could not mark notification as read.');
         }
       });
@@ -140,11 +152,20 @@ export function NotificationBell({
 
   function handleMarkAll() {
     const at = Date.now();
+    const previousMarkedAll = markedAllAt.current;
+    const cleared = notifications
+      .filter((notification) => notification.read_at === null)
+      .map((notification) => notification.id);
     markedAllAt.current = at;
     markAllReadLocal(new Date(at).toISOString());
     startMarkAll(async () => {
       const result = await markAllNotificationsRead();
       if (!result.ok) {
+        // Nothing was recorded, so the badge must not keep saying 0: the dots come
+        // back on exactly the rows this press cleared, and a later list refresh is
+        // no longer told to hide them.
+        markedAllAt.current = previousMarkedAll;
+        markUnreadLocal(cleared);
         toast.error('Could not mark notifications as read.');
       }
     });
@@ -225,7 +246,7 @@ export function NotificationBell({
           <button
             type="button"
             onClick={handleMarkAll}
-            disabled={isMarkingAll || unreadCount === 0}
+            disabled={unreadCount === 0}
             className="inline-flex min-h-9 items-center rounded-md border border-transparent px-snug text-body text-muted-foreground transition-colors hover:text-foreground focus:outline-none focus-visible:border-ring disabled:pointer-events-none disabled:opacity-50"
           >
             Mark all as read

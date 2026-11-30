@@ -4,7 +4,7 @@
 //
 // The "⋯" on a My listings row: the rarer actions, so the row keeps one visible verb.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
 import { DotsThreeIcon, EyeIcon, LinkIcon, PencilSimpleIcon } from '@/components/ui/icons';

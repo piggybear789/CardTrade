@@ -16,7 +16,7 @@
 // Visibility (authenticated, non-owner) is decided by the caller; the action
 // re-enforces authentication, so this component only drives the interaction.
 
-import { useState, useTransition } from 'react';
+import { useRef, useState, useTransition } from 'react';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
 import { HeartIcon } from '@/components/ui/icons';
@@ -64,25 +64,38 @@ export function WatchButton({
 }: WatchButtonProps) {
   const [watching, setWatching] = useState(initialWatching);
   const [isPending, startTransition] = useTransition();
+  // NEVER DISABLED WHILE SAVING. The heart flips on the tap and the request runs
+  // behind it; greying the button out for the round trip was the only visible lag.
+  // A second tap before the first answer is fine: Server Actions run one at a time,
+  // in order, so two toggles land as two toggles. Only the NEWEST request's answer
+  // is applied, so an older reply can never flip the heart back under the member.
+  const latestRequest = useRef(0);
+  // What the server last CONFIRMED, from every successful reply, older ones included.
+  // A failure rolls back to this, never to the value an earlier tap showed, which the
+  // server may never have saved.
+  const confirmed = useRef(initialWatching);
+  // A failure inside a burst of taps whose last reply succeeded still has to be said:
+  // `toggleWatch` toggles, so a lost tap changes what the heart ends up meaning.
+  const burstError = useRef<string | null>(null);
 
   function handleToggle() {
-    // Optimistically flip so the UI responds immediately.
-    const previous = watching;
-    const next = !previous;
-    setWatching(next);
+    setWatching((current) => !current);
+    const request = ++latestRequest.current;
 
     startTransition(async () => {
       const result = await toggleWatch(itemId);
-      if (result.ok) {
-        setWatching(result.watching);
-        
-        return;
+      if (result.ok) confirmed.current = result.watching;
+      else burstError.current = result.error;
+      if (request !== latestRequest.current) return;
+
+      const failure = burstError.current;
+      burstError.current = null;
+      // The newest reply settles it: the server's answer on success, the last
+      // confirmed state on failure.
+      setWatching(result.ok ? result.watching : confirmed.current);
+      if (failure !== null) {
+        toast.error(ERROR_MESSAGES[failure] ?? 'Unable to update your saved items.');
       }
-      // Roll back the optimistic change and report the failure.
-      setWatching(previous);
-      toast.error(
-        ERROR_MESSAGES[result.error] ?? 'Unable to update your saved items.',
-      );
     });
   }
 
@@ -94,7 +107,6 @@ export function WatchButton({
         icon={HeartIcon}
         label={label}
         onClick={handleToggle}
-        disabled={isPending}
         aria-pressed={watching}
         aria-label={watching ? 'Remove from saved items' : 'Save item'}
         aria-busy={isPending}
@@ -117,7 +129,6 @@ export function WatchButton({
           event.stopPropagation();
           handleToggle();
         }}
-        disabled={isPending}
         aria-pressed={watching}
         aria-label={`${watching ? 'Remove from saved items' : 'Save item'}${
           shown > 0 ? `, saved by ${shown}` : ''
@@ -163,7 +174,6 @@ export function WatchButton({
       size="lg"
       className={cn('w-full sm:w-auto', className)}
       onClick={handleToggle}
-      disabled={isPending}
       aria-pressed={watching}
       aria-busy={isPending}
     >

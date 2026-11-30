@@ -16,7 +16,7 @@
 // No `'use client'`: everything here is static markup, so it can be rendered from
 // a server or a client module alike.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';

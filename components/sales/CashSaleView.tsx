@@ -25,7 +25,7 @@
 
 import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
 import { HandshakeIcon, TruckIcon, WarningIcon } from '@/components/ui/icons';

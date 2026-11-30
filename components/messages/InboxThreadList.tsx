@@ -33,7 +33,7 @@
 // retired in 0115.
 
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { ArrowsLeftRightIcon } from '@/components/ui/icons';
 

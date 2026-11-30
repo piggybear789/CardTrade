@@ -18,7 +18,7 @@
 //
 // Server Component. Nothing here is interactive except links.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import type {
   AccountStatement as AccountStatementModel,

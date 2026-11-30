@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { CaretRightIcon } from '@/components/ui/icons';
 import { ExpandableDescription } from '@/components/listings/ExpandableDescription';

@@ -15,7 +15,7 @@
 // nobody picks a region and then learns at checkout that it cannot complete a deal.
 // The contract guards (`checkRegionCompatibility`) refuse regardless.
 
-import { useState, useTransition, type ReactNode } from 'react';
+import { useRef, useState, useTransition, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import { CheckIcon, GlobeIcon, MapPinIcon } from '@/components/ui/icons';
@@ -49,13 +49,27 @@ export interface BrowseRegionSettingRowProps {
 }
 
 export function BrowseRegionSettingRow({
-  choice,
+  choice: savedChoice,
   automatic,
   tradingRegion,
 }: BrowseRegionSettingRowProps) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [isPending, startTransition] = useTransition();
+  const [isSaving, startTransition] = useTransition();
+  // OPTIMISTIC. The row shows the new region and the dialog closes on the tap; the
+  // save runs behind it. Only the browse scope changes here, never the trading region,
+  // so nothing waits on it.
+  //
+  // The local choice stands in front of the SERVER's choice it was made against
+  // (`base`), and only until the server moves: once a refresh brings a different
+  // saved choice, that wins. While a save is still running it holds regardless, so a
+  // refresh from an earlier save in the same burst cannot flash the older region.
+  // A refusal never rolls back to an earlier tap's guess (which may never have been
+  // saved): it drops the local choice and re-reads the server's.
+  const [override, setOverride] = useState<{ base: string; value: string } | null>(null);
+  const latestRequest = useRef(0);
+  const choice =
+    override !== null && (isSaving || override.base === savedChoice) ? override.value : savedChoice;
 
   const automaticLabel = automatic.code ? regionLabel(automatic.code) : 'All regions';
   const automaticReason =
@@ -73,17 +87,19 @@ export function BrowseRegionSettingRow({
         : regionLabel(choice);
 
   function select(next: string) {
-    if (next === choice) {
-      setOpen(false);
-      return;
-    }
+    setOpen(false);
+    if (next === choice) return;
+    setOverride({ base: savedChoice, value: next });
+    const request = ++latestRequest.current;
     startTransition(async () => {
       const result = await setBrowseRegion(next);
+      if (request !== latestRequest.current) return;
       if (!result.ok) {
+        setOverride(null);
+        router.refresh();
         toast.error(result.message ?? 'Your browsing region could not be saved.');
         return;
       }
-      setOpen(false);
       router.refresh();
     });
   }
@@ -100,7 +116,6 @@ export function BrowseRegionSettingRow({
       }
       tag={region.code === tradingRegion ? 'Your region' : null}
       selected={choice === region.code}
-      disabled={isPending}
       onSelect={() => select(region.code)}
     />
   );
@@ -131,7 +146,6 @@ export function BrowseRegionSettingRow({
               hint={`${automaticLabel}, from ${automaticReason}`}
               tag={null}
               selected={choice === AUTOMATIC_REGION}
-              disabled={isPending}
               onSelect={() => select(AUTOMATIC_REGION)}
             />
             <RegionOption
@@ -140,7 +154,6 @@ export function BrowseRegionSettingRow({
               hint="Every listing, in its own currency"
               tag={null}
               selected={choice === ALL_REGIONS}
-              disabled={isPending}
               onSelect={() => select(ALL_REGIONS)}
             />
 
@@ -203,7 +216,6 @@ interface RegionOptionProps {
   /** A short marker beside the label, e.g. "Your region". */
   tag: string | null;
   selected: boolean;
-  disabled: boolean;
   onSelect: () => void;
 }
 
@@ -213,7 +225,6 @@ function RegionOption({
   hint,
   tag,
   selected,
-  disabled,
   onSelect,
 }: RegionOptionProps) {
   return (
@@ -222,9 +233,8 @@ function RegionOption({
       role="radio"
       aria-checked={selected}
       onClick={onSelect}
-      disabled={disabled}
       className={cn(
-        'flex w-full items-center gap-cozy rounded-md border border-transparent px-cozy py-snug text-left transition-colors focus:outline-none focus-visible:border-ring disabled:opacity-50',
+        'flex w-full items-center gap-cozy rounded-md border border-transparent px-cozy py-snug text-left transition-colors focus:outline-none focus-visible:border-ring',
         selected
           ? 'bg-accent text-accent-foreground'
           : 'hover:border-foreground/10 hover:bg-muted/40',

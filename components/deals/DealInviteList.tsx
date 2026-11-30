@@ -6,7 +6,7 @@
 // / CashSalesSection, with a waiting badge instead of a contract state.
 
 import { useState, useTransition } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { useRouter } from 'next/navigation';
 import { Icon } from '@/components/ui/icon';
 import { HandshakeIcon } from '@/components/ui/icons';
@@ -35,26 +35,37 @@ function inviteTitle(invite: DealInviteSummary): string {
 
 export function DealInviteList({ invites }: { invites: DealInviteSummary[] }) {
   const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
   const [pendingId, setPendingId] = useState<string | null>(null);
+  // OPTIMISTIC CANCEL. Once confirmed, the row goes at once and the revoke runs
+  // behind it; a refusal brings the row back with the reason. Local state, not
+  // `useOptimistic`, so the row cannot flash back before the refreshed list lands.
+  const [revoked, setRevoked] = useState<ReadonlySet<string>>(() => new Set());
 
   function revoke(id: string) {
+    setPendingId(null);
+    setRevoked((current) => new Set(current).add(id));
     startTransition(async () => {
       const result = await revokeDealInvite(id);
       if (!result.ok) {
+        setRevoked((current) => {
+          const next = new Set(current);
+          next.delete(id);
+          return next;
+        });
         toast.error(result.message);
         return;
       }
-      
-      setPendingId(null);
       router.refresh();
     });
   }
 
+  const shown = invites.filter((invite) => !revoked.has(invite.id));
+
   return (
     <>
       <MobileList variant="cards">
-        {invites.map((invite) => (
+        {shown.map((invite) => (
           <MobileListItem key={invite.id}>
             <div className="flex flex-col gap-cozy py-3.5 md:py-0 sm:flex-row sm:items-center sm:gap-group">
               <Link
@@ -88,7 +99,6 @@ export function DealInviteList({ invites }: { invites: DealInviteSummary[] }) {
                   type="button"
                   variant="ghost"
                   size="sm"
-                  disabled={isPending}
                   onClick={() => setPendingId(invite.id)}
                 >
                   Cancel
@@ -111,7 +121,7 @@ export function DealInviteList({ invites }: { invites: DealInviteSummary[] }) {
             <Button
               type="button"
               variant="destructive"
-              disabled={isPending || pendingId == null}
+              disabled={pendingId == null}
               onClick={() => pendingId && revoke(pendingId)}
             >
               Cancel link

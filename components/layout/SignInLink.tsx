@@ -6,7 +6,7 @@
 // so the user lands back where they were after authenticating rather than
 // falling through to the default /listings destination.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { usePathname } from 'next/navigation';
 
 export function SignInLink({

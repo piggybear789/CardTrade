@@ -21,7 +21,7 @@
 import { useMemo, useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
 import { navigateWithType } from '@/lib/motion/navigate';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { toast } from 'sonner';
 import { Icon } from '@/components/ui/icon';
 import { LockIcon, PencilSimpleIcon, XIcon } from '@/components/ui/icons';

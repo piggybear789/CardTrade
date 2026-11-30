@@ -18,7 +18,7 @@
 
 import { useState, useTransition } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 
 import { ContractOverflowMenu } from '@/components/contract/ContractActionCard';
 import { ContractMoneyTable } from '@/components/contract/ContractMoneyTable';

@@ -16,7 +16,7 @@
 // at two weights and made the pane read as busy. The protection line says the one
 // promise and links to the rest.
 
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { Icon } from '@/components/ui/icon';
 import { ShieldCheckIcon } from '@/components/ui/icons';
 

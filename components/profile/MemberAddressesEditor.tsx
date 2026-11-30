@@ -34,6 +34,37 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 
+/**
+ * Undo one optimistic change (`before` → `after`) on the list as it is NOW.
+ *
+ * Fields this change altered go back to their old values on the current rows, and rows
+ * it removed are put back where they were. Anything else in `current` (another change
+ * still saving) is left alone.
+ */
+function revertChange(
+  current: SavedAddress[],
+  before: SavedAddress[],
+  after: SavedAddress[],
+): SavedAddress[] {
+  const beforeById = new Map(before.map((entry) => [entry.id, entry]));
+  const afterById = new Map(after.map((entry) => [entry.id, entry]));
+  const reverted = current.map((entry) => {
+    const old = beforeById.get(entry.id);
+    const changed = afterById.get(entry.id);
+    if (!old || !changed) return entry;
+    return {
+      ...entry,
+      ...(changed.label !== old.label ? { label: old.label } : {}),
+      ...(changed.isDefault !== old.isDefault ? { isDefault: old.isDefault } : {}),
+    };
+  });
+  before.forEach((old, index) => {
+    if (afterById.has(old.id) || reverted.some((entry) => entry.id === old.id)) return;
+    reverted.splice(Math.min(index, reverted.length), 0, old);
+  });
+  return reverted;
+}
+
 /** True for a place the server would accept: resolved, with real coordinates. */
 function isResolved(place: PlaceValue | null): place is PlaceValue {
   return Boolean(
@@ -82,6 +113,26 @@ export function MemberAddressesEditor({ onSaved }: { onSaved?: () => void }) {
     router.refresh();
   }
 
+  /**
+   * Apply a change to the list NOW, before the server answers, and hand back the undo.
+   * Default, remove and relabel are all shown on the tap; the row calls the undo only
+   * if the save is refused.
+   *
+   * THE UNDO REVERTS THIS CHANGE ONLY, never a snapshot of the whole list: a snapshot
+   * taken while another change was still saving would put that one back too, and show
+   * an address book the server never held. It then re-reads the book from the server,
+   * which is the answer either way.
+   */
+  function applyOptimistic(update: (list: SavedAddress[]) => SavedAddress[]): () => void {
+    const before = addresses ?? [];
+    const after = update(before);
+    setAddresses((current) => (current ? update(current) : current));
+    return () => {
+      setAddresses((current) => (current ? revertChange(current, before, after) : current));
+      refresh();
+    };
+  }
+
   if (loadFailed) {
     return (
       <SettingsPlaceholder>
@@ -123,6 +174,7 @@ export function MemberAddressesEditor({ onSaved }: { onSaved?: () => void }) {
               key={address.id}
               address={address}
               onChanged={refresh}
+              onOptimistic={applyOptimistic}
               onSavedLabel={onSaved}
             />
           ))}
@@ -154,23 +206,30 @@ export function MemberAddressesEditor({ onSaved }: { onSaved?: () => void }) {
 function SavedAddressRow({
   address,
   onChanged,
+  onOptimistic,
   onSavedLabel,
 }: {
   address: SavedAddress;
   onChanged: () => void;
+  /** Show a change at once; returns the undo for a refused save. */
+  onOptimistic: (update: (list: SavedAddress[]) => SavedAddress[]) => () => void;
   onSavedLabel?: () => void;
 }) {
   const [label, setLabel] = useState(address.label ?? '');
-  const [pending, startTransition] = useTransition();
+  const [, startTransition] = useTransition();
 
   const labelDirty = (address.label ?? '') !== label.trim();
 
   function saveLabel() {
     if (!labelDirty) return;
+    const nextLabel = label.trim() || null;
+    const undo = onOptimistic((list) =>
+      list.map((entry) => (entry.id === address.id ? { ...entry, label: nextLabel } : entry)),
+    );
     startTransition(async () => {
       const result = await saveAddress({
         id: address.id,
-        label: label.trim() || null,
+        label: nextLabel,
         place: {
           label: address.addressLabel,
           placeId: address.placeId,
@@ -180,6 +239,7 @@ function SavedAddressRow({
         },
       });
       if (!result.ok) {
+        undo();
         toast.error(result.message ?? 'That address could not be saved.');
         return;
       }
@@ -189,9 +249,13 @@ function SavedAddressRow({
   }
 
   function makeDefault() {
+    const undo = onOptimistic((list) =>
+      list.map((entry) => ({ ...entry, isDefault: entry.id === address.id })),
+    );
     startTransition(async () => {
       const result = await setDefaultAddress(address.id);
       if (!result.ok) {
+        undo();
         toast.error(result.message ?? 'Could not set the default address.');
         return;
       }
@@ -200,9 +264,11 @@ function SavedAddressRow({
   }
 
   function remove() {
+    const undo = onOptimistic((list) => list.filter((entry) => entry.id !== address.id));
     startTransition(async () => {
       const result = await deleteAddress(address.id);
       if (!result.ok) {
+        undo();
         toast.error(result.message ?? 'Could not remove that address.');
         return;
       }
@@ -231,8 +297,7 @@ function SavedAddressRow({
             <button
               type="button"
               onClick={makeDefault}
-              disabled={pending}
-              className="text-meta font-medium text-muted-foreground hover:text-foreground disabled:opacity-65"
+              className="text-meta font-medium text-muted-foreground hover:text-foreground"
             >
               Set default
             </button>
@@ -240,9 +305,8 @@ function SavedAddressRow({
           <button
             type="button"
             onClick={remove}
-            disabled={pending}
             aria-label="Remove address"
-            className="flex size-8 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:border-ring disabled:opacity-65"
+            className="flex size-8 items-center justify-center rounded-md border border-transparent text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:border-ring"
           >
             <Icon icon={XIcon} className="size-4" aria-hidden />
           </button>
@@ -254,17 +318,12 @@ function SavedAddressRow({
           onChange={(event) => setLabel(event.target.value)}
           placeholder="Label (e.g. Home)"
           maxLength={120}
-          disabled={pending}
           aria-label="Address label"
           className="h-9"
         />
         {labelDirty ? (
-          <Button type="button" size="sm" onClick={saveLabel} disabled={pending} aria-busy={pending}>
-            {pending ? (
-              <Icon icon={CircleNotchIcon} className="animate-spin" aria-hidden />
-            ) : (
-              <Icon icon={CheckIcon} aria-hidden />
-            )}
+          <Button type="button" size="sm" onClick={saveLabel}>
+            <Icon icon={CheckIcon} aria-hidden />
             Save
           </Button>
         ) : null}

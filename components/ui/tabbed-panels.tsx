@@ -48,7 +48,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import Link from 'next/link';
+import { IntentLink as Link } from '@/components/ui/intent-link';
 import { m } from 'motion/react';
 
 import { MotionRoot } from '@/components/motion/MotionRoot';

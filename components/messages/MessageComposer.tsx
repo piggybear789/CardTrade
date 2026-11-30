@@ -149,7 +149,14 @@ export function MessageComposer({
   const [file, setFile] = useState<File | null>(null);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // TWO KINDS OF SEND. A text message with `optimistic` wiring is echoed into the thread
+  // on Enter, so nothing about it is worth waiting for: it runs in the background and
+  // the field is free for the next message at once (Server Actions run in order, so
+  // messages arrive in the order they were typed). A send that is NOT echoed (an
+  // attachment, or a composer with no optimistic wiring) is the only one that holds the
+  // field and shows the spinner, because until it lands there is nothing on screen.
   const [isPending, startTransition] = useTransition();
+  const [, startBackground] = useTransition();
   const fileRef = useRef<HTMLInputElement | null>(null);
   const fieldRef = useRef<HTMLTextAreaElement | null>(null);
 
@@ -253,7 +260,8 @@ export function MessageComposer({
         : null;
     if (placeholderMessage && optimistic) optimistic.add(placeholderMessage);
 
-    startTransition(async () => {
+    const run = placeholderMessage ? startBackground : startTransition;
+    run(async () => {
       let attachment:
         | { path: string; name: string; mime: string; bytes: number }
         | undefined;
@@ -280,10 +288,14 @@ export function MessageComposer({
         return;
       }
       // Take the placeholder back out and hand the draft to the composer, so a
-      // failed send never silently eats what someone typed.
+      // failed send never silently eats what someone typed. A background send may
+      // fail after the field already holds something (the next message, or an
+      // earlier failed one), so the text is ADDED on a new line rather than written
+      // over it: nothing is lost, and several failed sends come back in the order
+      // they were typed, because sends settle in order.
       if (placeholderMessage && optimistic) optimistic.settle(placeholderMessage.id, null);
-      setDraft(body);
-      setFile(pending);
+      setDraft((current) => (current.trim() ? `${current}\n${body}` : body));
+      setFile((current) => current ?? pending);
       setError(SEND_ERROR_MESSAGES[result.error] ?? SEND_ERROR_FALLBACK);
     });
   }

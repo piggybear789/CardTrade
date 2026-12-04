@@ -51,6 +51,7 @@ import {
   parseEbaySaleTitle,
   parseInstagramBio,
 } from '@/domain/references/footprintPresentation';
+import { formatAsOf } from '@/domain/references/externalSeller';
 import type { FacebookIndexReport } from '@/domain/references/facebookIndex';
 import type { ClaimPlatform } from '@/domain/references/reference';
 import { cn } from '@/lib/utils';
@@ -666,6 +667,12 @@ export function BackgroundCheckPanel({
               sentence are the reading; the rows are the proof. A scan still running
               says so on its own row and on the Refresh button, not here as well. */}
           <p className="mt-1.5 text-body text-muted-foreground">{summaryText}</p>
+          {/* A stored check is shown for up to a week (domain/references/checkReuse.ts),
+              so the day it ran is always on the card. In UTC, so server and browser agree;
+              the row is kept even without a date so the card does not move. */}
+          <p className="mt-tight text-meta text-muted-foreground">
+            {dossier.checkedAt ? `Checked ${formatAsOf(dossier.checkedAt)}` : '\u00a0'}
+          </p>
         </div>
 
         {/* 2. WARNINGS BAND (LLM-judged / verified red flags & caution signals — hidden when clean) */}

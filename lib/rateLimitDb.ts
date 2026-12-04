@@ -16,13 +16,22 @@ import 'server-only';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { logBackgroundFailure } from '@/lib/errors/errorLog';
 
-/** The guarded money paths and their per-member hourly limits (design ESC-03). */
+/**
+ * The guarded paths and their limits: the money paths per member per hour (design
+ * ESC-03), and new background checks per visitor and for the whole site per day.
+ */
 export const DB_RATE_LIMITS = {
   beginCardSetup: { limit: 5, windowSeconds: 3_600 },
   acceptCashSaleTerms: { limit: 10, windowSeconds: 3_600 },
   createDealInvite: { limit: 10, windowSeconds: 3_600 },
   claimDealInvite: { limit: 10, windowSeconds: 3_600 },
   initiateCashSale: { limit: 20, windowSeconds: 3_600 },
+  // A NEW background check is a web search plus two model calls (about 47k input
+  // tokens), so new ones are capped per visitor (member id, else IP, hashed by the
+  // route) and for the whole site (key `all`). The window is a UTC day. Reading a
+  // stored check is free and never counted (`domain/references/checkReuse.ts`).
+  referenceCheckVisitor: { limit: 15, windowSeconds: 86_400 },
+  referenceCheckSite: { limit: 100, windowSeconds: 86_400 },
 } as const;
 
 export type DbRateLimitName = keyof typeof DB_RATE_LIMITS;
@@ -37,7 +46,8 @@ export interface RateLimitRpcClient {
 
 /**
  * Count one attempt for `memberId` on `name`. True while within the limit, and true
- * (logged) when the count could not be taken.
+ * (logged) when the count could not be taken. `memberId` is any stable identifier: the
+ * background-check limits pass a hashed visitor, or `all` for the site-wide count.
  */
 export async function consumeDbRateLimit(
   name: DbRateLimitName,

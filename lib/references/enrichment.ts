@@ -30,6 +30,7 @@ import {
   type VectorMatchView,
   type WebMentionView,
 } from '@/domain/references/enrichment';
+import { CHECK_REUSE_MS, decideCheckRun } from '@/domain/references/checkReuse';
 import { analyzePaymentRail } from '@/domain/references/paymentForensics';
 import {
   analyzeDmScriptHeuristic,
@@ -70,8 +71,35 @@ import { scamFingerprintSecret } from '@/lib/risk/scamMatching';
 import { createAdminClient } from '@/lib/supabase/admin';
 import type { Json } from '@/lib/supabase/database.types';
 
-const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours for completed check runs
 const SIGNAL_TTL_MS = 7 * 24 * 60 * 60 * 1000;
+
+/** What the daily caps said about one more new, paid check. */
+export type FreshRunBudget = 'allowed' | 'visitor' | 'site';
+
+/**
+ * The cost rules a caller applies to a NEW check (the public route does; scripts do not).
+ * See `domain/references/checkReuse.ts` for why a new check is worth guarding.
+ */
+export interface FreshRunPolicy {
+  /** A stored check younger than this is shown even when Refresh was asked for. */
+  minRefreshAgeMs: number;
+  /** Asked once, only when a new check is about to start paying for searches and models. */
+  allow: () => Promise<FreshRunBudget>;
+}
+
+/**
+ * A new check was needed, the daily cap said no, and nothing is stored to show instead.
+ * Expected, not a failure: the route answers it with the cap's own message.
+ */
+export class BackgroundCheckBudgetError extends Error {
+  readonly scope: Exclude<FreshRunBudget, 'allowed'>;
+
+  constructor(scope: Exclude<FreshRunBudget, 'allowed'>) {
+    super(`[enrichment] daily cap on new checks reached (${scope})`);
+    this.name = 'BackgroundCheckBudgetError';
+    this.scope = scope;
+  }
+}
 
 export interface StartCheckInput {
   /** Handle, profile UUID, social URL, or full name (e.g. from Facebook Marketplace). */
@@ -663,10 +691,14 @@ async function findLookalikeClaims(
  * `onStep` is told as each part of a fresh check finishes (eBay, Instagram, the open web,
  * the scam database, then the summary), so a caller can show the check filling in. A run
  * reused from the cache reports no steps: nothing was checked again.
+ *
+ * `freshRunPolicy` holds Refresh to a floor and asks a daily budget before a new check.
+ * When the budget says no, the newest stored check is shown whatever its age, and with
+ * nothing stored it throws `BackgroundCheckBudgetError`.
  */
 export async function startOrLoadBackgroundCheck(
   input: StartCheckInput,
-  options: { onStep?: (result: CheckStepResult) => void } = {},
+  options: { onStep?: (result: CheckStepResult) => void; freshRunPolicy?: FreshRunPolicy } = {},
 ): Promise<BackgroundCheckDossier | null> {
   const target = await resolveTarget(input);
   if (!target) return null;
@@ -735,40 +767,69 @@ export async function startOrLoadBackgroundCheck(
     queryName: target.queryName,
   });
 
-  // Reuse a fresh cached run unless the caller attached profile figures (they change the
+  // Reuse a stored run unless the caller attached profile figures (they change the
   // forensics, which are stored with the run). Evidence brought to this check alone (a DM,
   // payment details, a PSA cert, a price) is judged again on top of the stored footprint
   // below, which costs one ~1.5k-token model call instead of a ~45k-token web search.
-  if (!input.forceRefresh && !input.visibleProfile) {
-    const { data: cachedRun } = await admin
-      .from('identity_check_runs')
-      .select('*')
-      .eq('target_key', target.targetKey)
-      .gt('expires_at', new Date().toISOString())
-      .in('status', ['QUEUED', 'RUNNING', 'COMPLETED'])
-      .order('created_at', { ascending: false })
-      .limit(1)
-      .maybeSingle();
+  //
+  // Which stored run is reused, and when Refresh may replace it, is `decideCheckRun`
+  // (`domain/references/checkReuse.ts`). The expiry is applied there, not in the query,
+  // so a run past it can still be shown when the daily budget refuses a new one.
+  const policy = options.freshRunPolicy;
+  const newestRun = input.visibleProfile
+    ? null
+    : (
+        await admin
+          .from('identity_check_runs')
+          .select('*')
+          .eq('target_key', target.targetKey)
+          .in('status', ['QUEUED', 'RUNNING', 'COMPLETED'])
+          .order('created_at', { ascending: false })
+          .limit(1)
+          .maybeSingle()
+      ).data;
 
-    if (cachedRun) {
-      const [scamRisk, psaCert, priceComp] = await Promise.all([
-        scamRiskPromise,
-        psaCertPromise,
-        priceCompPromise,
-      ]);
-      return buildDossierFromRun(cachedRun, target, scamRisk, {
-        paymentForensicsOverride: paymentForensics,
-        psaCertOverride: psaCert,
-        priceCompOverride: priceComp,
-        ...(dmAnalysis ? { dmAnalysisOverride: dmAnalysis } : {}),
-        // The stored verdict never saw this evidence, and its tier is the one shown.
-        rejudge: Boolean(paymentForensics || psaCert || priceComp || dmAnalysis),
-      });
+  const showStored = async (run: NonNullable<typeof newestRun>): Promise<BackgroundCheckDossier> => {
+    const [scamRisk, psaCert, priceComp] = await Promise.all([
+      scamRiskPromise,
+      psaCertPromise,
+      priceCompPromise,
+    ]);
+    return buildDossierFromRun(run, target, scamRisk, {
+      paymentForensicsOverride: paymentForensics,
+      psaCertOverride: psaCert,
+      priceCompOverride: priceComp,
+      ...(dmAnalysis ? { dmAnalysisOverride: dmAnalysis } : {}),
+      // The stored verdict never saw this evidence, and its tier is the one shown.
+      rejudge: Boolean(paymentForensics || psaCert || priceComp || dmAnalysis),
+    });
+  };
+
+  if (
+    newestRun &&
+    decideCheckRun({
+      newest: { createdAt: newestRun.created_at, expiresAt: newestRun.expires_at },
+      now: new Date(),
+      forceRefresh: Boolean(input.forceRefresh),
+      minRefreshAgeMs: policy?.minRefreshAgeMs ?? 0,
+    }) === 'reuse'
+  ) {
+    return showStored(newestRun);
+  }
+
+  // A new check from here on: ask the budget before anything is paid for.
+  if (policy) {
+    const budget = await policy.allow();
+    if (budget !== 'allowed') {
+      if (newestRun) return showStored(newestRun);
+      // Started above and no longer wanted; settled so a rejection is not left unhandled.
+      void Promise.allSettled([scamRiskPromise, psaCertPromise, priceCompPromise]);
+      throw new BackgroundCheckBudgetError(budget);
     }
   }
 
   const now = new Date();
-  const expiresAt = new Date(now.getTime() + CACHE_TTL_MS).toISOString();
+  const expiresAt = new Date(now.getTime() + CHECK_REUSE_MS).toISOString();
   const signalExpiresAt = new Date(now.getTime() + SIGNAL_TTL_MS).toISOString();
 
   const workerUrl = process.env.OSINT_WORKER_URL?.trim().replace(/\/+$/, '');
@@ -988,12 +1049,15 @@ export async function startOrLoadBackgroundCheck(
       target_claim_id: target.subjectClaimId,
       status: hasWorker ? 'QUEUED' : 'COMPLETED',
       sources_status: sources as unknown as Json,
+      // A run is shown to everyone who looks this person up. A DM pasted into one check is
+      // that caller's evidence: it can hold bank details and could be invented, so it is
+      // not kept with the run. The stored verdict can still reflect evidence brought to
+      // the check that created it, which is why the public route accepts none.
       summary: {
         matchedMemberCount: matchedMembers.length,
         ebayFound: Boolean(ebaySummary?.found),
         forensics,
         lookalikes,
-        dmAnalysis,
         judge,
       } as unknown as Json,
       requested_by: input.requestedBy ?? null,
@@ -1291,7 +1355,6 @@ async function buildDossierFromRun(
   const storedSummary = (runRow.summary ?? {}) as {
     forensics?: ProfileForensicsReport;
     lookalikes?: LookalikeClaimView[];
-    dmAnalysis?: DmScamAnalysis | null;
     judge?: FootprintJudgeVerdict | null;
   };
 
@@ -1370,10 +1433,9 @@ async function buildDossierFromRun(
       ebayFound: Boolean(ebay?.found),
     });
 
-  const dmAnalysis: DmScamAnalysis | null =
-    preloaded?.dmAnalysisOverride !== undefined
-      ? preloaded.dmAnalysisOverride
-      : (storedSummary.dmAnalysis ?? null);
+  // Only a DM brought to THIS check. A stored run may still carry one from before runs
+  // stopped keeping them; it was another caller's evidence and is never read back.
+  const dmAnalysis: DmScamAnalysis | null = preloaded?.dmAnalysisOverride ?? null;
   const paymentForensics: PaymentForensicsReport | null =
     preloaded?.paymentForensicsOverride ?? null;
   const psaCert: PsaCertCheckResult | null = preloaded?.psaCertOverride ?? null;

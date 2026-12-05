@@ -291,6 +291,7 @@ export function CashSaleReturnPanel({
         pending={pending}
         recipientName={counterpartyName}
         recipientAddressKnown={Boolean(returnAddressLabel)}
+        currency={currency}
         title="Add return tracking"
         description={`Add the carrier and tracking number for the item you are posting back to ${counterpartyName}. Your refund releases when the carrier confirms it arrived.`}
         submitLabel="Add tracking"

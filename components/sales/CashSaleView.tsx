@@ -1145,6 +1145,19 @@ function CashSaleRoom({
                         >
                           Set delivery details
                         </Button>
+                      ) : iAmBuyer && !deliveryReady ? (
+                        // The one thing between the buyer and Pay is their address, and
+                        // it was reachable only through "Edit terms". Say it and open it.
+                        <Button
+                          type="button"
+                          variant="action"
+                          size="sm"
+                          disabled={isPending}
+                          aria-haspopup="dialog"
+                          onClick={() => setDetailsFor('DELIVERY')}
+                        >
+                          Add delivery address
+                        </Button>
                       ) : iAmBuyer ? (
                         <Button
                           type="button"
@@ -1526,7 +1539,9 @@ function CashSaleRoom({
                       {deliveryAddress?.label ??
                         (sale.delivery_address_configured
                           ? 'Address confirmed. Shared with the seller once payment is collected.'
-                          : 'Buyer must select an address before paying.')}
+                          : iAmBuyer
+                            ? 'Add your delivery address to pay. The seller sees it only after you pay.'
+                            : 'Buyer must select an address before paying.')}
                     </p>
                     {sale.shipping_notes ? (
                       <p className="text-meta text-muted-foreground">{sale.shipping_notes}</p>
@@ -1582,7 +1597,7 @@ function CashSaleRoom({
                     className="mt-snug"
                     onClick={() => setDetailsFor(sale.fulfillment_method!)}
                   >
-                    Edit terms
+                    {iAmBuyer && !deliveryReady ? 'Add delivery address' : 'Edit terms'}
                   </Button>
                 ) : null}
               </SummaryRow>
@@ -1851,6 +1866,7 @@ function CashSaleRoom({
         onOpenChange={setShipOpen}
         pending={busy('ship')}
         recipientName={them.name}
+        currency={sale.currency}
         onSubmit={({ carrier, trackingNumber }) =>
           run(
             'ship',

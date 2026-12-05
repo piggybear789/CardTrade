@@ -27,7 +27,11 @@ import {
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
-import { CARRIER_OPTIONS, OTHER_CARRIER } from '@/domain/services/tracking/carriers';
+import {
+  CARRIER_OPTIONS,
+  OTHER_CARRIER,
+  carrierOptionsForCurrency,
+} from '@/domain/services/tracking/carriers';
 
 export interface CarrierFieldProps {
   /** The picked option — a carrier label, or `Other`. */
@@ -38,6 +42,11 @@ export interface CarrierFieldProps {
   onCustomCarrierChange: (name: string) => void;
   /** Unique per instance: two of these can be on one page. */
   idPrefix: string;
+  /**
+   * The contract's currency. Narrows the list to carriers that post from that region,
+   * plus the global ones. Absent, every carrier is offered.
+   */
+  currency?: string | null;
   disabled?: boolean;
 }
 
@@ -58,9 +67,11 @@ export function CarrierField({
   customCarrier,
   onCustomCarrierChange,
   idPrefix,
+  currency,
   disabled = false,
 }: CarrierFieldProps) {
   const other = carrier === OTHER_CARRIER;
+  const options = currency ? carrierOptionsForCurrency(currency) : CARRIER_OPTIONS;
 
   return (
     <>
@@ -71,7 +82,7 @@ export function CarrierField({
             <SelectValue placeholder="Select carrier" />
           </SelectTrigger>
           <SelectContent>
-            {CARRIER_OPTIONS.map((option) => (
+            {options.map((option) => (
               <SelectItem key={option} value={option}>
                 {option}
               </SelectItem>

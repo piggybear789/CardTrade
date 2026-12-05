@@ -17,10 +17,17 @@
 // that starts the inspection clock. Nothing errors; the parcel just stops being
 // followable.
 //
-// REGION. These are the couriers an Australian collectibles seller actually uses, plus
-// the four global integrators. `product.md` is explicit that a second trading region
-// turns several AU-only constants into per-region lookups, and this is one of them —
-// when that happens, give `Carrier` a region field rather than starting a second list.
+// REGION. A national carrier lists the countries it posts from (`countries`); the four
+// global integrators list none and are offered everywhere. The picker narrows by the
+// CONTRACT's currency (`carrierOptionsForCurrency`), which is the seller's region
+// (0068): a US seller was offered Australia Post, StarTrack and Sendle but not USPS.
+// Lookups (`findCarrier`) never narrow, because stored rows from any region must keep
+// their Track link.
+//
+// SHIP24 CODES are given only where they are known. Without one, Ship24 detects the
+// courier from the number itself, which beats a guessed code it would reject.
+
+import { REGIONS } from '@/domain/region/regions';
 
 /** One carrier a member can name on a posted contract. */
 export interface Carrier {
@@ -35,6 +42,11 @@ export interface Carrier {
   /** The carrier's public tracking page for a number. */
   trackingUrl?: (trackingNumber: string) => string;
   /**
+   * ISO 3166-1 alpha-2 codes this carrier posts from. Absent means global: offered in
+   * every region.
+   */
+  countries?: readonly string[];
+  /**
    * Other spellings that must resolve to this carrier — legacy free-text rows and the
    * obvious abbreviations. Matched case-insensitively.
    */
@@ -44,6 +56,7 @@ export interface Carrier {
 export const CARRIERS: readonly Carrier[] = [
   {
     label: 'Australia Post',
+    countries: ['AU'],
     ship24: 'australia-post',
     aliases: ['auspost', 'australia-post'],
     trackingUrl: (n) =>
@@ -52,6 +65,7 @@ export const CARRIERS: readonly Carrier[] = [
   {
     // StarTrack is Australia Post's courier arm and shares its tracking page.
     label: 'StarTrack',
+    countries: ['AU'],
     ship24: 'startrack',
     aliases: ['star track'],
     trackingUrl: (n) =>
@@ -59,11 +73,13 @@ export const CARRIERS: readonly Carrier[] = [
   },
   {
     label: 'Sendle',
+    countries: ['AU'],
     ship24: 'sendle',
     trackingUrl: (n) => `https://track.sendle.com/tracking?ref=${encodeURIComponent(n)}`,
   },
   {
     label: 'Aramex',
+    countries: ['AU'],
     ship24: 'aramex',
     // Fastway became Aramex in Australia; sellers still say Fastway.
     aliases: ['fastway'],
@@ -72,10 +88,38 @@ export const CARRIERS: readonly Carrier[] = [
   },
   {
     label: 'Couriers Please',
+    countries: ['AU'],
     ship24: 'couriers-please',
     aliases: ['couriersplease', 'couriers-please'],
     trackingUrl: (n) =>
       `https://www.couriersplease.com.au/tools-track?con=${encodeURIComponent(n)}`,
+  },
+  {
+    label: 'USPS',
+    countries: ['US'],
+    aliases: ['us postal service', 'united states postal service', 'us post'],
+    trackingUrl: (n) =>
+      `https://tools.usps.com/go/TrackConfirmAction?tLabels=${encodeURIComponent(n)}`,
+  },
+  {
+    label: 'Canada Post',
+    countries: ['CA'],
+    aliases: ['postes canada'],
+    trackingUrl: (n) =>
+      `https://www.canadapost-postescanada.ca/track-reperage/en#/search?searchFor=${encodeURIComponent(n)}`,
+  },
+  {
+    label: 'Royal Mail',
+    countries: ['GB'],
+    trackingUrl: (n) =>
+      `https://www.royalmail.com/track-your-item#/tracking-results/${encodeURIComponent(n)}`,
+  },
+  {
+    label: 'Evri',
+    countries: ['GB'],
+    // Hermes UK became Evri in 2022; sellers still say Hermes.
+    aliases: ['hermes'],
+    trackingUrl: (n) => `https://www.evri.com/track/parcel/${encodeURIComponent(n)}`,
   },
   {
     label: 'DHL',
@@ -111,11 +155,27 @@ export const CARRIERS: readonly Carrier[] = [
  */
 export const OTHER_CARRIER = 'Other';
 
-/** Labels for a picker, with {@link OTHER_CARRIER} last. */
+/** Labels for a picker, with {@link OTHER_CARRIER} last. Every carrier, every region. */
 export const CARRIER_OPTIONS: readonly string[] = [
   ...CARRIERS.map((carrier) => carrier.label),
   OTHER_CARRIER,
 ];
+
+/**
+ * The picker for a contract in `currency`: carriers that post from a country whose
+ * region uses that currency, then the global ones, then {@link OTHER_CARRIER}.
+ *
+ * Falls back to every carrier when the currency matches no region, so an unknown
+ * value never leaves a seller with only "Other".
+ */
+export function carrierOptionsForCurrency(currency: string | null | undefined): readonly string[] {
+  const code = currency?.trim().toLowerCase();
+  const countries = new Set<string>(REGIONS.filter((region) => region.currency === code).map((region) => region.code));
+  if (countries.size === 0) return CARRIER_OPTIONS;
+  const local = CARRIERS.filter((carrier) => carrier.countries?.some((country) => countries.has(country)));
+  const global = CARRIERS.filter((carrier) => !carrier.countries);
+  return [...local, ...global].map((carrier) => carrier.label).concat(OTHER_CARRIER);
+}
 
 /** Resolve a stored or typed carrier string to a known carrier, or `null`. */
 export function findCarrier(input: string | null | undefined): Carrier | null {

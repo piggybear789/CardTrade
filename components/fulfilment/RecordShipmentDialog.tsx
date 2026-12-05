@@ -57,6 +57,8 @@ export interface RecordShipmentDialogProps {
   title?: string;
   description?: string;
   submitLabel?: string;
+  /** The contract's currency, which picks the carriers offered (see `CarrierField`). */
+  currency?: string | null;
 }
 
 /** Tracking numbers vary wildly; two characters is the only safe floor. */
@@ -72,6 +74,7 @@ export function RecordShipmentDialog({
   title,
   description,
   submitLabel,
+  currency,
 }: RecordShipmentDialogProps) {
   const [carrier, setCarrier] = useState('');
   const [customCarrier, setCustomCarrier] = useState('');
@@ -124,6 +127,7 @@ export function RecordShipmentDialog({
               bindings that have to recognise whatever is stored. */}
           <CarrierField
             idPrefix="ship"
+            currency={currency}
             carrier={carrier}
             onCarrierChange={setCarrier}
             customCarrier={customCarrier}
